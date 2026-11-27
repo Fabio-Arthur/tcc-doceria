@@ -1,0 +1,17 @@
+# Segredos: NUNCA vão pro Git
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Editor e sistema
+.DS_Store
+*.log

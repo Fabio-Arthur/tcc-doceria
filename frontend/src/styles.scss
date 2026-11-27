@@ -1,0 +1,139 @@
+/* Estilo global do Confeite-se: cores, letras e os "blocos de montar" (botão, cartão, chip).
+   Visual cartoon, na linha do EduSinal: contorno marcado, cantos bem redondos e
+   "sombra 3D" embaixo dos botões (aperta e afunda). As telas usam as variáveis daqui. */
+
+:root {
+  /* Paleta de doceria */
+  --creme: #fff6ec;          /* fundo */
+  --branco: #ffffff;
+  --chocolate: #3b2418;      /* texto e contornos */
+  --chocolate-suave: #7a5a4a;
+  --linha: #f0dccb;
+
+  --morango: #ff6fa3;        /* cor principal (botões) */
+  --morango-escuro: #d94a80; /* sombra 3D do morango */
+  --morango-claro: #ffe0ec;
+
+  --menta: #5cc9a7;
+  --menta-escuro: #3a9e80;
+  --menta-claro: #dcf5ec;
+
+  --baunilha: #ffc94d;
+  --baunilha-escuro: #d9a22a;
+  --baunilha-claro: #fff1cc;
+
+  --cereja: #ff4d6d;
+
+  --contorno: 3px solid var(--chocolate);
+  --raio: 20px;
+  --raio-grande: 28px;
+
+  --fonte-titulo: "Fredoka", "Nunito", sans-serif;
+  --fonte-texto: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--creme);
+  color: var(--chocolate);
+  font-family: var(--fonte-texto);
+  font-size: 17px;              /* letra grande de propósito (RNF07) */
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--cereja);
+  outline-offset: 3px;
+}
+
+/* ---------- Botão 3D ----------
+   <button class="botao">, variações: botao--menta, botao--claro, botao--grande */
+.botao {
+  --cor: var(--morango);
+  --cor-sombra: var(--morango-escuro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;             /* bom pro dedo */
+  padding: 12px 22px;
+  border: var(--contorno);
+  border-radius: 16px;
+  background: var(--cor);
+  color: var(--branco);
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--chocolate);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+
+  &:hover { filter: brightness(1.05); }
+  &:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--chocolate);
+  }
+}
+.botao--menta { --cor: var(--menta); }
+.botao--claro { --cor: var(--branco); color: var(--chocolate); }
+.botao--grande { min-height: 60px; padding: 14px 28px; font-size: 1.25rem; }
+
+/* ---------- Cartão ---------- */
+.cartao {
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: var(--raio);
+  box-shadow: 0 6px 0 var(--chocolate);
+}
+
+/* ---------- Chip (etiqueta / aba) ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: var(--contorno);
+  border-radius: 999px;
+  background: var(--branco);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--chocolate);
+  transition: transform 0.08s, box-shadow 0.08s;
+
+  &:active { transform: translateY(3px); box-shadow: none; }
+  &[aria-pressed="true"] { background: var(--baunilha); }
+}
+
+/* Largura máxima do conteúdo no computador */
+.conteudo {
+  width: min(1100px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* Quem pediu menos animação no aparelho não vê pulos nem balanços */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

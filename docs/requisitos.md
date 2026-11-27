@@ -1,0 +1,78 @@
+# Requisitos: o que o sistema faz 📋
+
+**Requisito funcional (RF)** = uma coisa que o sistema faz ("cadastrar pedido").
+**Requisito não funcional (RNF)** = uma qualidade ("funciona no celular", "só entra com senha").
+
+Esta versão junta o **board do FigJam** (Confeite-se) com o plano inicial. Coluna "Origem":
+**board** = veio do FigJam · **plano** = sugestão do planejamento · **mãe** = confirmado na entrevista.
+Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela não quiser.
+
+## Camada 1 · Painel da confeiteira (MVP, até 10/01)
+
+| # | Requisito | Origem |
+|---|---|---|
+| RF01 | Confeiteira entra com e-mail e senha | board, plano |
+| RF02 | Clientes: listar, buscar, cadastrar, editar (nome, WhatsApp, endereço, observações) | plano |
+| RF03 | Cardápio: produtos com nome, categoria (bolo, doce, salgado), preço, foto, ativo/inativo | board |
+| RF04 | Opções do bolo: tamanhos, formatos, massas, recheios, coberturas e enfeites, cada um com preço extra | board |
+| RF05 | Registrar pedido no painel (pra pedidos que chegam pelo WhatsApp) | plano |
+| RF06 | Situação do pedido: novo → confirmado → em produção → pronto → entregue, ou cancelado. **Pedido nunca é apagado** | board (ajustado) |
+| RF07 | Agenda: pedidos de hoje e da semana em ordem de horário; é a tela inicial | board, plano |
+
+## Camada 2 · Lado do cliente (até 24/01)
+
+| # | Requisito | Origem |
+|---|---|---|
+| RF08 | Página pública com o cardápio e fotos, aberta pelo link do Instagram, sem login | board |
+| RF09 | Montar o bolo passo a passo (tamanho → formato → massa → recheio → cobertura → enfeites) vendo o preço estimado | board |
+| RF10 | Adicionar doces e salgados ao pedido (carrinho) | board |
+| RF11 | Escolher retirada ou entrega, endereço e data/hora, respeitando antecedência mínima e dias bloqueados | board |
+| RF12 | Enviar o pedido sem criar conta (nome + WhatsApp); ele cai como "novo" no painel | board (ajustado) |
+| RF13 | Confeiteira confirma o orçamento (pode ajustar o valor); cliente acompanha a situação por um link com código | board |
+
+## Camada 3 · Dinheiro (até 31/01)
+
+| # | Requisito | Origem |
+|---|---|---|
+| RF14 | Pagamentos do pedido: sinal e restante, valor, forma (Pix, dinheiro, cartão), data | board, plano |
+| RF15 | Cliente vê a chave Pix / copia-e-cola pra pagar o sinal; a confeiteira marca como pago | board (ajustado) |
+| RF16 | Resumo do mês: total vendido, recebido, a receber, produtos mais vendidos | plano |
+
+## Camada 4 · Extras (só se sobrar tempo, em ordem)
+
+| # | Requisito | Origem |
+|---|---|---|
+| RF17 | Botão que abre o WhatsApp do cliente com mensagem pronta ("seu pedido está pronto!") | plano |
+| RF18 | Calendário de dias livres e limite de pedidos por dia | board |
+| RF19 | Cliente deixa avaliação depois da entrega; avaliações aparecem no cardápio | board |
+| RF20 | Pagamento online de verdade (Mercado Pago), com confirmação automática | board |
+| RF21 | IA pra ajudar o cliente a montar o pedido / tirar dúvidas | board |
+| RF22 | Várias confeitarias no mesmo sistema (cada uma com seu painel e link) | board |
+
+## Não funcionais
+
+| # | Requisito |
+|---|---|
+| RNF01 | Feito primeiro pro **celular** (cliente e mãe usam no celular) |
+| RNF02 | Senha guardada com hash (bcrypt/argon2); painel protegido por token JWT |
+| RNF03 | Publicado com HTTPS e link fixo |
+| RNF04 | Backup automático diário do banco, com restauração testada |
+| RNF05 | LGPD: aviso de privacidade no pedido; dados usados só pra entregar o pedido |
+| RNF06 | Em português, datas dd/mm/aaaa, dinheiro em R$ |
+| RNF07 | Letra grande e poucos cliques (combinar com a mãe) |
+| RNF08 | Testes automáticos (pytest) das regras principais: login, pedido, situação, pagamento |
+
+## Decisões tomadas (por quê, pro documento)
+- **Cliente não cria conta**: menos atrito pra quem vem do Instagram; nome + WhatsApp bastam pra
+  confeiteira falar com ele. O link com código substitui o login.
+- **Pedido nunca é apagado**, só muda de situação: senão o resumo do mês perde a história.
+- **Pix manual antes de gateway**: resolve o sinal sem depender de integração, taxa e aprovação de conta.
+- **Uma confeitaria só** (a da mãe) na entrega do TCC; várias confeitarias é trabalho futuro.
+
+## Fora do escopo
+- Nota fiscal, app nas lojas (Play Store/App Store), conta com senha pro cliente, cálculo de frete.
+
+## Checklist
+- [ ] Ajustei a tabela com o que saiu da entrevista
+- [ ] Mostrei pra mãe e ela concordou com as camadas
+- [ ] A camada 1 cabe até 10/01
