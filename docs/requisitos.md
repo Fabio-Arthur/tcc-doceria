@@ -7,7 +7,7 @@ Esta versão junta o **board do FigJam** (Confeite-se) com o plano inicial. Colu
 **board** = veio do FigJam · **plano** = sugestão do planejamento · **mãe** = confirmado na entrevista.
 Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela não quiser.
 
-## Camada 1 · Painel da confeiteira (MVP, até 10/01)
+## Camada 1 · Painel da confeiteira (MVP, até 27/01; o front do cliente vem antes, no TCC 1)
 
 | # | Requisito | Origem |
 |---|---|---|
@@ -19,7 +19,7 @@ Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela n
 | RF06 | Situação do pedido: novo → confirmado → em produção → pronto → entregue, ou cancelado. **Pedido nunca é apagado** | board (ajustado) |
 | RF07 | Agenda: pedidos de hoje e da semana em ordem de horário; é a tela inicial | board, plano |
 
-## Camada 2 · Lado do cliente (até 24/01)
+## Camada 2 · Lado do cliente (telas até 11/12, ligado na API em 20/01)
 
 | # | Requisito | Origem |
 |---|---|---|
@@ -75,4 +75,4 @@ Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela n
 ## Checklist
 - [ ] Ajustei a tabela com o que saiu da entrevista
 - [ ] Mostrei pra mãe e ela concordou com as camadas
-- [ ] A camada 1 cabe até 10/01
+- [ ] O pedido do cliente salva no banco até 19/01 (checkpoint)

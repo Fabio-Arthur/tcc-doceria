@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-/** Casca do app: só mostra a tela da rota atual (veja app.routes.ts). */
 @Component({
-  selector: 'app-root',
   imports: [RouterOutlet],
-  template: '<router-outlet />',
+  selector: 'app-root',
+  styleUrl: './app.scss',
+  templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  protected readonly title = signal('frontend');
+}

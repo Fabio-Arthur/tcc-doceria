@@ -20,43 +20,19 @@ Proway, com entrega até **17/02/2027**.
 ## Pastas
 
 ```
-backend/    API em FastAPI       (app/models, app/schemas, app/routers, alembic/, tests/)
-frontend/   telas em Angular     (src/app/publico = cliente, src/app/painel = confeiteira)
 docs/       cronograma e requisitos por camada
 DIARIO.md   3 linhas por dia de trabalho (vira a seção "Desenvolvimento" do TCC)
 ```
 
-## Rodar no computador
-
-Precisa de: Docker, [uv](https://docs.astral.sh/uv/) e Node 22+.
-
-```bash
-# 1. Banco (PostgreSQL no Docker)
-docker compose up -d
-
-# 2. API  →  http://localhost:8000/docs
-cd backend
-cp .env.example .env        # só na primeira vez; depois troque o JWT_SECRET
-uv sync
-uv run alembic upgrade head
-uv run fastapi dev app/main.py
-
-# 3. Tela  →  http://localhost:4200   (em outro terminal)
-cd frontend
-npm install
-npm start
-```
-
-Testes: `cd backend && uv run pytest` · `cd frontend && npm test`
+`frontend/` (Angular) e `backend/` (FastAPI) vão ser criados pelo Fabo, passo a passo.
 
 ## Andamento
 
-Construído em camadas, e cada uma funciona sozinha (detalhes em [docs/requisitos.md](docs/requisitos.md)):
+Segue os 17 encontros da Proway ([docs/cronograma.md](docs/cronograma.md)), com requisitos por
+camada em [docs/requisitos.md](docs/requisitos.md):
 
-- [ ] **1 · Painel** (até 10/01): login, clientes, cardápio, pedidos, agenda
-- [ ] **2 · Cliente** (até 24/01): cardápio público, montar bolo, fazer pedido, acompanhar
-- [ ] **3 · Dinheiro** (até 31/01): sinal com Pix manual, resumo do mês
-- [ ] **4 · Extras**: WhatsApp, calendário de dias livres, avaliações, pagamento online, IA
-
-Já feito: estrutura do projeto, visual (cores, botões, mascote) e a tela inicial do cliente com
-cardápio de exemplo.
+- [ ] **Telas do cliente** (até 11/12): pedido do começo ao fim, com dados de exemplo
+- [ ] **API do pedido** (até 19/01): cardápio e pedidos no banco, login da confeiteira
+- [ ] **Painel** (até 27/01): agenda, confirmar orçamento, situação, clientes, cardápio
+- [ ] **Dinheiro e publicação** (até 01/02): sinal com Pix manual, resumo do mês, no ar, piloto
+- [ ] **Extras**: WhatsApp, calendário de dias livres, avaliações, pagamento online, IA

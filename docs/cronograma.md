@@ -1,87 +1,144 @@
-# Cronograma até 17/02 📅
+# Cronograma por encontro 📅
 
-11 semanas, ~10h por semana (mais nas férias, se der). Dezembro é a época mais corrida da doceria,
-então as semanas 4 e 5 são leves de propósito.
+Sistema do professor: https://franciscosens.github.io/super-dev-09-tcc-cronograma/cronograma-tcc-standalone.html
 
-**Aprender fazendo:** Angular e FastAPI vão ser aprendidos **no próprio projeto**. Cada semana tem
-um 📚 com o mínimo pra estudar antes de codar. Não precisa terminar curso nenhum.
-
-**Se atrasar:** corta da camada 4, depois da 3. **Nunca** corta teste, backup nem documento.
+**Como funciona:** o dia do encontro é o dia de **mostrar**. A semana antes é quando eu **faço**.
+- No início do encontro: colo o "Pro sistema" no planejamento.
+- No fim: marco o status, digo o que ficou pronto e como, e colo o link do commit.
+- **Uma entrega só conta se estiver no GitHub e rodar na demonstração.**
 
 ---
 
-## Semana 1 · 30/11 a 06/12: entender o problema
-- [ ] Mandar as perguntas pra Proway principalmente:
-      **Angular + FastAPI é aceito?**
-- [ ] Entrevistar a mãe incluindo as perguntas do lado do cliente
-- [ ] Observar um dia de trabalho dela (como chega um pedido? onde anota?)
-- [ ] Salvar o export do board do FigJam em `docs/board-figjam.png`
-- [x] Repositório no GitHub, estrutura do back e do front, primeira tela (27/11)
-- [ ] 📚 FastAPI: tutorial oficial até "Path/Query Parameters" e "Request Body"
-- [ ] 📚 Python: o básico da fase 1 do roteiro (funções, dicionários, classes simples)
+## TCC 1 · Front-end (Angular)
 
-## Semana 2 · 07/12 a 13/12: decidir, desenhar e publicar o "olá"
-- [ ] Ajustar `docs/requisitos.md` com a entrevista e mostrar pra mãe
-- [ ] Desenhar o banco no papel e passar pro dbdiagram **Claude revisa**
-- [ ] Rabiscar as telas no papel, testar com a mãe, depois remontar no Figma 
-- [ ] Projeto `backend/` (FastAPI) e `frontend/` (Angular) criados, um chamando o outro
-- [ ] **Deploy do "olá mundo"**: API + tela no ar com link (vai doer agora, não em janeiro)
-- [ ] 📚 Angular: tutorial oficial "First App" (componentes, rotas, serviço chamando API)
+### E1 · 06/11 · Ideação ✅
+**Pro sistema:** Ideação do projeto: board no FigJam (problema, público-alvo, fluxo do pedido) e
+protótipo das telas do cliente no Figma.
 
-## Semana 3 · 14/12 a 20/12: a base
-- [ ] PostgreSQL ligado, tabelas criadas com SQLAlchemy + Alembic (migração)
-- [ ] Login da confeiteira: senha com hash, token JWT
-- [ ] Angular: tela de login, guarda de rota (sem login não entra no painel)
-- [ ] Primeiros testes com pytest (login certo, login errado)
-- [ ] 📚 FastAPI: "Security" (OAuth2 + JWT) e "SQL Databases"
+### E2 · 27/11 · Planejamento ✅
+**Pro sistema:** Planejamento: requisitos, cronograma por encontro e repositório no GitHub.
 
-## Semana 4 · 21/12 a 27/12 (Natal, leve)
-- [ ] Clientes: API + tela (listar, buscar, criar, editar)
-- [ ] Mostrar pra mãe no celular (5 minutos, depois do Natal)
+### E3 · 04/12 · Painel da confeiteira
+**Pro sistema:** Painel da confeiteira com pedidos de exemplo: tela de login, lista de pedidos
+(hoje e semana) e detalhe do pedido.
 
-## Semana 5 · 28/12 a 03/01 (Ano Novo, leve)
-- [ ] Cardápio: produtos com foto, categoria (bolo, doce, salgado), preço, ativo/inativo
-- [ ] Opções do bolo: tamanhos, formatos, massas, recheios, coberturas, enfeites (com preço extra)
-- [ ] DIARIO em dia
+**Na semana:**
+- [ ] Criar o projeto Angular e rodar no navegador
+- [ ] Rabiscar com o Claude as 3 telas (login, lista, detalhe)
+- [ ] Tela de login (só o visual)
+- [ ] Lista de pedidos com pedidos de exemplo
+- [ ] Detalhe do pedido (clicar no cartão abre)
+- [ ] Commit + push
 
-## Semana 6 · 04/01 a 10/01: o coração 🔴 CHECKPOINT
-- [ ] Pedidos no painel: cliente + itens + data/hora + retirada/entrega + valor
-- [ ] Situação do pedido: novo → confirmado → em produção → pronto → entregue (ou cancelado)
-- [ ] Agenda: hoje e a semana, em ordem de horário (é a tela inicial do painel)
-- [ ] Testes das regras de pedido
-- [ ] **10/01: camada 1 pronta?** Se não, aplicar a regra do checkpoint (README)
+### E4 · 11/12 · Telas do cliente
+**Pro sistema:** Telas do cliente com dados de exemplo: início com cardápio, monte seu bolo,
+decoração e extras, revisão e envio do pedido.
 
-## Semana 7 · 11/01 a 17/01: piloto do painel + lado do cliente
-- [ ] **Mãe começa a usar o painel de verdade** (pedidos reais que chegam pelo WhatsApp)
-- [ ] Página pública: cardápio com fotos (sem login)
-- [ ] Montar o bolo passo a passo, com preço estimado
-- [ ] 📚 Angular: formulários reativos (Reactive Forms)
+**Na semana:**
+- [ ] Início com cardápio (bolos, doces, salgados)
+- [ ] Monte seu bolo (tamanho, formato, massa, recheio, cobertura)
+- [ ] Decoração e extras + observações
+- [ ] Revisão (nome, WhatsApp, retirada/entrega, data) e "pedido enviado"
+- [ ] Subtotal que muda conforme as escolhas
+- [ ] Commit + push
 
-## Semana 8 · 18/01 a 24/01: o cliente pede sozinho
-- [ ] Carrinho (bolo + doces + salgados), retirada/entrega, endereço, data/hora
-- [ ] Enviar pedido sem criar conta (nome + WhatsApp); cai como "novo" no painel
-- [ ] Mãe confirma o orçamento (pode ajustar o valor); cliente acompanha por link com código
-- [ ] Antecedência mínima e dias bloqueados (a mãe decide quais)
-- [ ] Corrigir o que a mãe reclamou no piloto
-- [ ] Testes do fluxo do cliente
+---
 
-## Semana 9 · 25/01 a 31/01: dinheiro + produção de verdade
-- [ ] Pagamentos: sinal, restante, forma (Pix, dinheiro, cartão); Pix manual com chave/copia-e-cola
-- [ ] Resumo do mês: vendido, recebido, a receber, mais vendidos
-- [ ] Backup automático diário do banco **e testei restaurar**
-- [ ] Aviso de privacidade (LGPD) na página do pedido
-- [ ] Link no Instagram da doceria → **primeiros clientes reais**
-- [ ] README do repositório caprichado (como rodar, como publicar, prints)
+## TCC 2 · Back-end (Python)
 
-## Semana 10 · 01/02 a 07/02: documento
-- [ ] Documento completo 
-- [ ] Prints, diagrama do banco, board do FigJam, telas do Figma, depoimento da mãe
-- [ ] Números reais do uso (quantos pedidos passaram pelo sistema)
-- [ ] Extras da camada 4 **só** se o documento estiver adiantado
+### E5 · 18/12 · Banco de dados
+**Pro sistema:** Desenho do banco de dados (tabelas e relacionamentos). Projeto FastAPI criado e
+conectado ao PostgreSQL.
 
-## Semana 11 · 08/02 a 14/02: banca
-- [ ] Slides + roteiro da demonstração 
-- [ ] Vídeo da demonstração (plano B)
-- [ ] Ensaiar 3 vezes (uma pra alguém de fora)
+**Na semana:**
+- [ ] Desenhar as tabelas no papel e revisar com o Claude
+- [ ] Passar pro dbdiagram.io (vira imagem pra apresentação)
+- [ ] Criar o projeto FastAPI e rodar
+- [ ] PostgreSQL no Docker e a API conectando nele
+- [ ] Commit + push
 
-## 15/02 a 17/02: folga pra imprevisto e entrega ✅
+### 🎄 19/12 a 19/01 · férias
+Sem encontro. Se der, adianto o E6 (cardápio na API). Natal é a época mais corrida da doceria.
+
+### E6 · 20/01 · API do cardápio
+**Pro sistema:** Endpoint GET /cardapio. A tela de início do cliente mostra o cardápio vindo do banco.
+
+**Na semana:**
+- [ ] Tabelas do cardápio e das opções do bolo (models + migração)
+- [ ] Cadastrar o cardápio de verdade da mãe no banco
+- [ ] GET /cardapio
+- [ ] Angular buscando da API no lugar dos dados de exemplo
+
+### E7 · 22/01 · Pedido salvo
+**Pro sistema:** Endpoint POST /pedidos. O pedido do cliente é salvo no banco com o valor calculado
+pela API.
+
+**Na semana:**
+- [ ] Tabelas de cliente, pedido e itens do pedido
+- [ ] POST /pedidos (a API calcula o valor, não confia no front)
+- [ ] Tela de revisão enviando o pedido de verdade
+
+### E8 · 25/01 · Login
+**Pro sistema:** Login da confeiteira (senha com hash e token JWT). O painel só abre com login.
+
+**Na semana:**
+- [ ] Tabela de usuário, senha com hash
+- [ ] POST /login devolvendo o token
+- [ ] Angular guardando o token e bloqueando o painel sem login
+
+### E9 · 27/01 · Agenda
+**Pro sistema:** Endpoint GET /pedidos. A lista de pedidos do painel vem do banco, filtrada por dia
+e semana.
+
+**Na semana:**
+- [ ] GET /pedidos com filtro de data (só com login)
+- [ ] Lista e detalhe do painel usando a API
+
+### E10 · 29/01 · Situação do pedido
+**Pro sistema:** Endpoint para mudar a situação do pedido (confirmado, em produção, pronto, entregue,
+cancelado), usado pelo detalhe do pedido.
+
+**Na semana:**
+- [ ] PATCH /pedidos/{id}/situacao
+- [ ] Botões no detalhe do pedido
+- [ ] Cliente vê a situação na tela "acompanhar pedido"
+
+### E11 · 01/02 · Pagamento
+**Pro sistema:** Pagamento: registrar sinal e restante, com a chave Pix na tela do cliente.
+
+**Na semana:**
+- [ ] Tabela de pagamentos
+- [ ] Registrar pagamento no detalhe do pedido
+- [ ] Chave Pix na tela do cliente
+
+### E12 · 03/02 · Publicação
+**Pro sistema:** Publicação: front, API e banco no ar com link.
+
+**Na semana:**
+- [ ] Banco na nuvem, API e front publicados
+- [ ] Testar o pedido inteiro pelo celular
+- [ ] Backup do banco
+
+### E13 · 05/02 · Piloto
+**Pro sistema:** Piloto: a confeiteira usando o sistema com pedidos reais, e correção do que ela
+apontar.
+
+**Na semana:**
+- [ ] Mãe usando com pedidos reais
+- [ ] Anotar o que ela reclamar e corrigir
+- [ ] Pegar um depoimento dela pra apresentação
+- 🧊 Daqui pra frente: nada de funcionalidade nova
+
+### E14 · 10/02 · Ajustes
+**Pro sistema:** Ajustes finais e testes automáticos das rotas principais.
+
+### E15 · 12/02 · Ensaio
+**Pro sistema:** Ensaio da apresentação e vídeo da demonstração (plano B).
+
+### E16 · 15/02, E17 · 17/02 e 19/02 · Apresentação 🎓
+15 min (10 de fala + 5 de perguntas):
+1. Problema e público (1 min)
+2. Demonstração ao vivo: o pedido do começo ao fim (5 min)
+3. Arquitetura: Angular → API Python → banco (2 min)
+4. Maior dificuldade e como resolvi (1 min)
+5. Próximo passo (1 min)
