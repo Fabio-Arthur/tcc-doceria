@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilo global: vale pra todas as telas.
+   As cores ficam em variáveis (--nome) pra trocar num lugar só. */
+
+:root {
+  --creme: #fff6ec;          /* fundo */
+  --branco: #ffffff;
+  --chocolate: #3b2418;      /* texto e contornos */
+  --chocolate-suave: #6e4e3e;
+
+  --morango: #ffe0ec;
+  --menta: #dcf5ec;
+  --baunilha: #ffc94d;
+  --baunilha-clara: #fff1cc;
+  --lilas: #ece3ff;
+
+  --contorno: 3px solid var(--chocolate);
+  --sombra: 0 6px 0 var(--chocolate);   /* a "sombra 3D" do estilo cartoon */
+
+  --fonte-titulo: 'Fredoka', sans-serif;
+  --fonte-texto: 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--chocolate);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); margin: 0; }

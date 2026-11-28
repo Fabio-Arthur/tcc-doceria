@@ -1,0 +1,95 @@
+/* Layout: menu na esquerda, conteúdo na direita. No celular, um embaixo do outro. */
+.painel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* ----- Menu ----- */
+.menu {
+  flex: 1 1 220px;
+  max-width: 260px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+.marca { display: flex; flex-direction: column; }
+.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 24px; color: #b8336a; }
+.marca__sub { font-size: 13px; font-weight: 700; color: var(--chocolate-suave); }
+
+nav { display: flex; flex-direction: column; gap: 8px; }
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;            /* bom pro dedo */
+  padding: 0 16px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}
+nav a:hover { background: var(--baunilha-clara); }
+nav a.ativo { background: var(--baunilha); border-color: var(--chocolate); box-shadow: 0 4px 0 var(--chocolate); }
+nav a.sair { color: var(--chocolate-suave); }
+
+/* ----- Conteúdo ----- */
+.conteudo {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+header h1 { font-size: 34px; }
+header p { margin: 4px 0 0; font-size: 17px; color: var(--chocolate-suave); }
+header strong { color: var(--chocolate); }
+
+/* ----- Cartões ----- */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* quantos couberem por linha */
+  gap: 18px;
+}
+.cartao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+}
+.cartao__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: var(--contorno);
+  border-radius: 16px;
+  font-size: 24px;
+}
+.cartao__titulo { display: block; font-size: 14px; font-weight: 700; color: var(--chocolate-suave); }
+.cartao__valor { display: block; font-family: var(--fonte-titulo); font-size: 28px; line-height: 1.1; }
+
+/* ----- Calendário (por enquanto só a caixa) ----- */
+.calendario {
+  padding: 20px;
+  min-height: 300px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+.calendario h2 { font-size: 26px; }

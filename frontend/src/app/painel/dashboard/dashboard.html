@@ -1,0 +1,43 @@
+<div class="painel">
+  <!-- Menu lateral -->
+  <aside class="menu">
+    <div class="marca">
+      <span class="marca__nome">Confeite-se</span>
+      <span class="marca__sub">Painel da confeiteira</span>
+    </div>
+    <nav>
+      <a class="ativo">Dashboard</a>
+      <a>Pedidos</a>
+      <a>Cardápio</a>
+      <a>Clientes</a>
+      <a>Aguardando Sinal</a>
+      <a class="sair">Sair</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo principal -->
+  <main class="conteudo">
+    <header>
+      <h1>Bom dia! 👋</h1>
+      <p>Você tem <strong>17 pedidos</strong> confirmados em dezembro.</p>
+    </header>
+
+    <!-- Cartões de resumo: o @for repete o cartão pra cada item da lista -->
+    <section class="cartoes">
+      @for (cartao of cartoes; track cartao.titulo) {
+        <div class="cartao">
+          <span class="cartao__icone" [style.background]="cartao.cor">{{ cartao.icone }}</span>
+          <div>
+            <span class="cartao__titulo">{{ cartao.titulo }}</span>
+            <strong class="cartao__valor">{{ cartao.valor }}</strong>
+          </div>
+        </div>
+      }
+    </section>
+
+    <section class="calendario">
+      <h2>Dezembro 2026</h2>
+      <!-- Parte do calendário (próximo passo) -->
+    </section>
+  </main>
+</div>
