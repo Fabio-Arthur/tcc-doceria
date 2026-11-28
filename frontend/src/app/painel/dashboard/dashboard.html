@@ -35,9 +35,60 @@
       }
     </section>
 
-    <section class="calendario">
-      <h2>Dezembro 2026</h2>
-      <!-- Parte do calendário (próximo passo) -->
-    </section>
+    <div class="agenda">
+      <!-- Calendário -->
+      <section class="calendario">
+        <h2>Dezembro 2026</h2>
+
+        <div class="semana">
+          @for (nome of nomesDaSemana; track nome) {
+            <span>{{ nome }}</span>
+          }
+        </div>
+
+        <div class="dias">
+          @for (item of dias; track $index) {
+            @if (item.dia === 0) {
+              <span></span>
+            } @else {
+              <button
+                type="button"
+                class="dia"
+                [class.selecionado]="item.dia === diaSelecionado()"
+                [class.tem-pedido]="item.quantidade > 0"
+                (click)="selecionar(item.dia)"
+              >
+                <span class="dia__numero">{{ item.dia }}</span>
+                @if (item.quantidade > 0) {
+                  <span class="dia__qtd">{{ item.quantidade }} {{ item.quantidade === 1 ? 'pedido' : 'pedidos' }}</span>
+                }
+              </button>
+            }
+          }
+        </div>
+      </section>
+
+      <!-- Pedidos do dia clicado -->
+      <section class="do-dia">
+        <h2>Dia {{ diaSelecionado() }}/12</h2>
+
+        @for (pedido of pedidosDoDia(); track pedido.hora) {
+          <div class="pedido">
+            <div class="pedido__topo">
+              <strong class="pedido__hora">{{ pedido.hora }}</strong>
+              <span class="pedido__situacao">{{ pedido.situacao }}</span>
+            </div>
+            <span class="pedido__cliente">{{ pedido.cliente }}</span>
+            <span class="pedido__resumo">{{ pedido.resumo }}</span>
+            <div class="pedido__rodape">
+              <span>{{ pedido.entrega ? '🚗 Entrega' : '🏠 Retirada' }}</span>
+              <strong>{{ pedido.valor | currency: 'BRL' }}</strong>
+            </div>
+          </div>
+        } @empty {
+          <p class="vazio">Nenhum pedido neste dia. Dia de descanso! 😴</p>
+        }
+      </section>
+    </div>
   </main>
 </div>

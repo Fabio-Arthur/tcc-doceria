@@ -83,13 +83,126 @@ header strong { color: var(--chocolate); }
 .cartao__titulo { display: block; font-size: 14px; font-weight: 700; color: var(--chocolate-suave); }
 .cartao__valor { display: block; font-family: var(--fonte-titulo); font-size: 28px; line-height: 1.1; }
 
-/* ----- Calendário (por enquanto só a caixa) ----- */
+/* ----- Agenda: calendário + pedidos do dia, lado a lado (no celular, empilha) ----- */
+.agenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
 .calendario {
+  flex: 2 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   padding: 20px;
-  min-height: 300px;
   background: var(--branco);
   border: var(--contorno);
   border-radius: 24px;
   box-shadow: var(--sombra);
 }
 .calendario h2 { font-size: 26px; }
+
+.semana, .dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)); /* 7 colunas = 7 dias da semana */
+  gap: 6px;
+}
+.semana span {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--chocolate-suave);
+}
+
+.dia {
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px;
+  background: var(--branco);
+  border: 2px solid #f0dccb;
+  border-radius: 14px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.dia:hover { background: var(--baunilha-clara); }
+.dia.tem-pedido { background: var(--creme); border-color: var(--chocolate); }
+.dia.selecionado {
+  background: var(--baunilha);
+  border: var(--contorno);
+  box-shadow: 0 3px 0 var(--chocolate);
+}
+.dia:active { transform: translateY(3px); }
+.dia__numero { font-family: var(--fonte-titulo); font-weight: 600; font-size: 17px; }
+.dia__qtd {
+  align-self: stretch;
+  padding: 2px 4px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: #ff8fb8;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----- Pedidos do dia ----- */
+.do-dia {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.do-dia h2 { font-size: 24px; }
+
+.pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--chocolate);
+}
+.pedido__topo, .pedido__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pedido__hora { font-family: var(--fonte-titulo); font-size: 20px; }
+.pedido__situacao {
+  padding: 3px 12px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  background: var(--lilas);
+  font-size: 13px;
+  font-weight: 800;
+}
+.pedido__cliente { font-weight: 800; font-size: 17px; }
+.pedido__resumo { color: var(--chocolate-suave); }
+.pedido__rodape { padding-top: 8px; border-top: 2px dashed #f0dccb; font-weight: 700; }
+.pedido__rodape strong { font-family: var(--fonte-titulo); font-size: 18px; }
+
+.vazio {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  border: 3px dashed #c9ad9a;
+  border-radius: 20px;
+  color: var(--chocolate-suave);
+  font-weight: 700;
+}
