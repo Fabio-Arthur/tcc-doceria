@@ -19,15 +19,18 @@ protótipo das telas do cliente no Figma.
 **Pro sistema:** Planejamento: requisitos, cronograma por encontro e repositório no GitHub.
 
 ### E3 · 04/12 · Painel da confeiteira
-**Pro sistema:** Painel da confeiteira com pedidos de exemplo: tela de login, lista de pedidos
-(hoje e semana) e detalhe do pedido.
+**Pro sistema:** Painel da confeiteira com pedidos de exemplo: dashboard (cartões de resumo e
+calendário de pedidos), lista de pedidos, detalhe do pedido e login da confeiteira (o cliente não
+precisa de conta).
 
 **Na semana:**
 - [ ] Criar o projeto Angular e rodar no navegador
-- [ ] Rabiscar com o Claude as 3 telas (login, lista, detalhe)
-- [ ] Tela de login (só o visual)
+- [x] Rabiscar o dashboard (menu, 4 cartões, calendário)
+- [ ] Dashboard: cartões de resumo
+- [ ] Dashboard: calendário de pedidos
 - [ ] Lista de pedidos com pedidos de exemplo
 - [ ] Detalhe do pedido (clicar no cartão abre)
+- [ ] Login da confeiteira (só o visual)
 - [ ] Commit + push
 
 ### E4 · 11/12 · Telas do cliente
@@ -104,12 +107,15 @@ cancelado), usado pelo detalhe do pedido.
 - [ ] Cliente vê a situação na tela "acompanhar pedido"
 
 ### E11 · 01/02 · Pagamento
-**Pro sistema:** Pagamento: registrar sinal e restante, com a chave Pix na tela do cliente.
+**Pro sistema:** Pagamento do sinal por Pix com confirmação automática: a API gera o QR code e,
+quando o pagamento cai, o pedido é confirmado sozinho (webhook).
 
 **Na semana:**
+- [ ] Escolher o serviço de pagamento (Mercado Pago, Asaas, Efí...) e criar conta de teste
 - [ ] Tabela de pagamentos
-- [ ] Registrar pagamento no detalhe do pedido
-- [ ] Chave Pix na tela do cliente
+- [ ] API gera o Pix do sinal (QR code + copia e cola) na tela do cliente
+- [ ] Webhook: o serviço avisa a API que pagou → pedido vira "confirmado"
+- [ ] Plano B: botão "Recebi o sinal" no painel
 
 ### E12 · 03/02 · Publicação
 **Pro sistema:** Publicação: front, API e banco no ar com link.

@@ -5,18 +5,16 @@ entrega até 17/02/2027, e vai ter uso real (clientes de verdade). Leia o README
 docs/requisitos.md.
 
 ## O combinado (importante)
-- **Jeito de trabalhar: aula particular.** O Fabo monta o projeto **ele mesmo**, um pedacinho por
-  vez, com o Claude guiando: explica o porquê (com analogia do dia a dia), ele digita, testa e o
-  Claude revisa. Não gerar arquivos/pastas por ele sem ele pedir aquele pedaço. Tom leve, de parceiro.
+- **Jeito de trabalhar (desde 28/11): o Claude escreve, o Fabo comanda e aprova.** Um pedacinho por
+  vez: o Fabo diz o que quer, o Claude escreve o código e explica (com analogia do dia a dia), e o
+  Fabo só aprova se **entender**. O teste do entendimento: ele explica com as palavras dele o que o
+  código faz, ou responde uma perguntinha. Não entendeu? Explica de novo, sem seguir adiante.
+  De vez em quando, uma parte pequena ele digita sozinho, pra fixar. Tom leve, de parceiro.
+- Aulas de assunto (Angular, banco, API) quando aparecer algo novo, antes do código que usa.
 - Commit só depois de funcionar e ele aprovar; push só quando ele pedir.
-- **CSS/estilo o Claude pode fazer** (o professor liberou). O HTML e a lógica (TypeScript) são do Fabo.
-- **O Fabo escreve as partes principais**: models, schemas, as regras das rotas (pedido, situação,
-  pagamento), o login e a lógica das telas. Na banca vão perguntar "por que fez assim?".
-  Nessas partes o Claude **explica, dá exemplo curto, revisa e acha bug**, mas não escreve por ele.
-- **O Claude só faz o repetitivo quando ele pedir aquele pedaço**: CRUD que repete um padrão que o
-  Fabo já fez uma vez, ajustes de estilo, dados de exemplo, testes parecidos com um que ele já escreveu,
-  deploy. Ao fazer, explica o que fez em poucas linhas.
-- Na dúvida se é "principal" ou "repetitivo", pergunte.
+- **CSS/estilo o Claude pode fazer** (o professor liberou).
+- Nas partes principais (banco, regras do pedido/pagamento, login), ir mais devagar e garantir
+  que ele saiba responder "por que fez assim?": a banca vai perguntar.
 - O Fabo é iniciante: está aprendendo Angular e FastAPI neste projeto. Explique em português simples.
 
 ## Stack e comandos
