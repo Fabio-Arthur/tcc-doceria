@@ -1,147 +1,265 @@
-# Cronograma por encontro 📅
+# Cronograma semana a semana 📅
 
 Sistema do professor: https://franciscosens.github.io/super-dev-09-tcc-cronograma/cronograma-tcc-standalone.html
 
-**Como funciona:** o dia do encontro é o dia de **mostrar**. A semana antes é quando eu **faço**.
-- No início do encontro: colo o "Pro sistema" no planejamento.
-- No fim: marco o status, digo o que ficou pronto e como, e colo o link do commit.
-- **Uma entrega só conta se estiver no GitHub e rodar na demonstração.**
+**Como funciona**
+- O dia do encontro é o dia de **mostrar**. Os dias antes dele são quando eu **faço**.
+- No começo do encontro, colo o texto do "Pro sistema" no planejamento.
+- No fim, marco o status, digo o que ficou pronto e colo o link do commit.
+- **Só conta o que está no GitHub e roda na demonstração.**
+- Jeito de trabalhar: o Claude escreve o código, eu leio e só aprovo se entender.
+- Cada passo tem uma caixinha `[ ]`. Quando terminar, troco por `[x]`.
+
+**Comandos que uso toda hora** (terminal do VS Code)
+```
+cd ~/Projetos/tcc-doceria/frontend && npm start        # roda o site em localhost:4200
+npx ng serve --host 0.0.0.0                            # roda o site e libera pro celular (192.168.1.10:4200)
+cd ~/Projetos/tcc-doceria/backend && uv run fastapi dev app/main.py   # roda a API em localhost:8000/docs
+git status                                             # o que mudou
+git add <arquivos> && git commit -m "mensagem"         # salva uma versão
+git push                                               # manda pro GitHub
+```
 
 ---
 
-## TCC 1 · Front-end (Angular)
+# TCC 1 · Front-end (Angular) · prof. Francisco · sextas
 
-### E1 · 06/11 · Ideação ✅
-**Pro sistema:** Ideação do projeto: board no FigJam (problema, público-alvo, fluxo do pedido) e
-protótipo das telas do cliente no Figma.
+## 1 · 06/11 · Ideação ✅
+**Pro sistema:** Ideação do projeto: board no FigJam com o problema, o público-alvo e o fluxo do pedido.
 
-### E2 · 27/11 · Planejamento ✅
-**Pro sistema:** Planejamento: requisitos, cronograma por encontro e repositório no GitHub.
+## 2 · 13/11 · Protótipo ✅
+**Pro sistema:** Protótipo das telas do cliente no Figma (início, monte seu bolo, decoração, revisão).
 
-### E3 · 04/12 · Painel da confeiteira
-**Pro sistema:** Painel da confeiteira com pedidos de exemplo: dashboard (cartões de resumo e
-calendário de pedidos), lista de pedidos, detalhe do pedido e login da confeiteira (o cliente não
-precisa de conta).
+## 3 · 27/11 · Planejamento ✅
+**Pro sistema:** Planejamento: requisitos, cronograma, tecnologias (Angular, FastAPI, PostgreSQL) e
+repositório no GitHub.
 
-**Na semana:**
-- [ ] Criar o projeto Angular e rodar no navegador
-- [x] Rabiscar o dashboard (menu, 4 cartões, calendário)
-- [ ] Dashboard: cartões de resumo
-- [ ] Dashboard: calendário de pedidos
-- [ ] Lista de pedidos com pedidos de exemplo
-- [ ] Detalhe do pedido (clicar no cartão abre)
-- [ ] Login da confeiteira (só o visual)
+## 4 · 04/12 · Painel da confeiteira: dashboard
+**Pro sistema:** Projeto Angular criado e dashboard da confeiteira com pedidos de exemplo: menu,
+cartões de resumo e calendário do mês (clicar no dia mostra os pedidos dele). Funciona no PC e
+no celular.
+
+- [x] Criar o projeto Angular e rodar no navegador
+- [x] Rota `/painel` com o dashboard
+- [x] Cartões de resumo (pedidos, entregas, retiradas, a receber)
+- [x] Calendário com os pedidos de cada dia
+- [x] Abrir no celular pela rede de casa
+- [x] Commit + push
+
+## 5 · 11/12 · Todas as telas do front
+**Meta:** terminar o painel e fazer as telas do cliente. **Fim do TCC 1: todas as telas prontas,
+ainda com dados de exemplo.**
+
+**Pro sistema:** Painel completo (lista de pedidos, detalhe do pedido, login) e telas do cliente
+(cardápio, monte seu bolo, decoração e extras, revisão do pedido) com o subtotal mudando conforme
+as escolhas.
+
+É a semana mais cheia do TCC 1. A ordem abaixo já está pensada pra, se faltar tempo, o que ficar
+de fora ser só acabamento.
+
+**Sábado e domingo · Lista de pedidos**
+- [ ] Criar a tela: `npx ng g c painel/pedidos`
+- [ ] Colocar a rota `/painel/pedidos` no `app.routes.ts`
+- [ ] Tirar os pedidos de exemplo do dashboard e guardar num lugar só, pra várias telas usarem:
+      `npx ng g s painel/pedidos-exemplo`
+- [ ] Lista com filtro por situação (aguardando sinal, confirmado, em produção, pronto...)
+- [ ] Menu lateral virando link de verdade (`routerLink`) e mostrando onde estou
+- [ ] Testar no celular
+
+**Segunda · Detalhe do pedido**
+- [ ] `npx ng g c painel/pedido-detalhe` + rota `/painel/pedidos/:id`
+- [ ] Mostrar tudo: itens (bolo, docinhos, salgados), massa, recheio, cobertura, decoração, tema,
+      entrega ou retirada (endereço), data e hora, preço de cada coisa, total, sinal pago ou não
+- [ ] Clicar num pedido (no dashboard ou na lista) abre o detalhe
+- [ ] Botões de situação só no visual (a função de verdade vem no TCC 2)
+
+**Terça · Login da confeiteira (só o visual)**
+- [ ] `npx ng g c painel/login` + rota `/login`
+- [ ] Campos de e-mail e senha, botão "Entrar" que por enquanto só leva pro painel
+- [ ] Commit + push do painel
+
+**Quarta · Cliente: início e cardápio**
+- [ ] `npx ng g c cliente/inicio` + rota `/` (o cliente entra direto, sem conta)
+- [ ] Cardápio em cartões: bolos, doces, salgados (preços de exemplo)
+
+**Quinta · Cliente: monte seu bolo, decoração e revisão**
+- [ ] `npx ng g c cliente/monte-seu-bolo`: tamanho, formato, massa, recheio, cobertura. Cada
+      opção mostra quanto soma no preço
+- [ ] Decoração, extras e observações
+- [ ] Revisão: nome, WhatsApp, entrega/retirada, data, subtotal e o aviso do sinal de 50%
+- [ ] Testar tudo no celular (o cliente usa principalmente celular)
 - [ ] Commit + push
 
-### E4 · 11/12 · Telas do cliente
-**Pro sistema:** Telas do cliente com dados de exemplo: início com cardápio, monte seu bolo,
-decoração e extras, revisão e envio do pedido.
-
-**Na semana:**
-- [ ] Início com cardápio (bolos, doces, salgados)
-- [ ] Monte seu bolo (tamanho, formato, massa, recheio, cobertura)
-- [ ] Decoração e extras + observações
-- [ ] Revisão (nome, WhatsApp, retirada/entrega, data) e "pedido enviado"
-- [ ] Subtotal que muda conforme as escolhas
-- [ ] Commit + push
+**Sexta (encontro):** mostrar o pedido de exemplo do começo ao fim e as telas do painel.
 
 ---
 
-## TCC 2 · Back-end (Python)
+# TCC 2 · Back-end (Python) · prof. Francisco
 
-### E5 · 18/12 · Banco de dados
+## 1 · 18/12 · Banco de dados e API rodando
+**Meta:** o desenho do banco pronto e a API Python conversando com ele.
+
 **Pro sistema:** Desenho do banco de dados (tabelas e relacionamentos). Projeto FastAPI criado e
-conectado ao PostgreSQL.
+conectado ao PostgreSQL rodando no Docker.
 
-**Na semana:**
-- [ ] Desenhar as tabelas no papel e revisar com o Claude
-- [ ] Passar pro dbdiagram.io (vira imagem pra apresentação)
-- [ ] Criar o projeto FastAPI e rodar
-- [ ] PostgreSQL no Docker e a API conectando nele
+**Sáb a seg · Desenhar o banco** (aula sobre banco antes)
+- [ ] Listar as tabelas no papel: cardápio, opções do bolo, cliente, pedido, itens do pedido,
+      pagamento, usuário (confeiteira)
+- [ ] Revisar com o Claude: o que liga com o quê e por quê
+- [ ] Passar pro https://dbdiagram.io e salvar a imagem em `docs/` (vai pra apresentação)
+
+**Ter e qua · Criar a API**
+- [ ] Criar o projeto:
+      ```
+      cd ~/Projetos/tcc-doceria
+      uv init backend --app
+      cd backend
+      uv add "fastapi[standard]" sqlalchemy "psycopg[binary]" alembic pydantic-settings
+      ```
+- [ ] Primeira rota "olá" e abrir em http://localhost:8000/docs:
+      `uv run fastapi dev app/main.py`
+
+**Qui · Banco no Docker**
+- [ ] `docker-compose.yml` na raiz com o PostgreSQL (o Claude escreve, eu entendo)
+- [ ] Subir e conferir: `docker compose up -d` e `docker compose ps`
+- [ ] `backend/.env` com o endereço do banco. Conferir que ele não vai pro Git:
+      `git check-ignore backend/.env` (tem que mostrar o nome do arquivo)
+- [ ] API conectando no banco
 - [ ] Commit + push
 
-### 🎄 19/12 a 19/01 · férias
-Sem encontro. Se der, adianto o E6 (cardápio na API). Natal é a época mais corrida da doceria.
+## 🎄 19/12 a 19/01 · Férias (sem encontro, mas eu sigo fazendo)
+Nas férias eu adianto os encontros 2, 3 e 4. Assim, em janeiro esses encontros viram só "mostrar
+e ajustar", e sobra folga pra agenda, pro agente com IA e pro Pix, que são as partes mais difíceis.
 
-### E6 · 20/01 · API do cardápio
-**Pro sistema:** Endpoint GET /cardapio. A tela de início do cliente mostra o cardápio vindo do banco.
+**19 a 27/12 · Natal (semana leve)**
+É a semana mais corrida da doceria, então nada de código pesado.
+- [ ] Anotar com a mãe os preços de verdade: tamanhos, massas, recheios, coberturas, docinhos,
+      salgados
+- [ ] Perguntar o que falta: dias de antecedência, taxa e área de entrega, quantidade mínima, e o
+      que acontece com pedido que não pagou o sinal
 
-**Na semana:**
-- [ ] Tabelas do cardápio e das opções do bolo (models + migração)
-- [ ] Cadastrar o cardápio de verdade da mãe no banco
-- [ ] GET /cardapio
-- [ ] Angular buscando da API no lugar dos dados de exemplo
+**28/12 a 03/01 · API do cardápio** → é o que mostro no encontro 2 (20/01)
 
-### E7 · 22/01 · Pedido salvo
-**Pro sistema:** Endpoint POST /pedidos. O pedido do cliente é salvo no banco com o valor calculado
-pela API.
+**04 a 10/01 · Pedido salvo** → é o que mostro no encontro 3 (22/01)
 
-**Na semana:**
-- [ ] Tabelas de cliente, pedido e itens do pedido
-- [ ] POST /pedidos (a API calcula o valor, não confia no front)
-- [ ] Tela de revisão enviando o pedido de verdade
+**11 a 19/01 · Login** → é o que mostro no encontro 4 (25/01)
 
-### E8 · 25/01 · Login
-**Pro sistema:** Login da confeiteira (senha com hash e token JWT). O painel só abre com login.
+Os passos de cada um estão nos encontros abaixo.
 
-**Na semana:**
-- [ ] Tabela de usuário, senha com hash
-- [ ] POST /login devolvendo o token
-- [ ] Angular guardando o token e bloqueando o painel sem login
+## 2 · 20/01 (qua) · API do cardápio (feito nas férias: 28/12 a 03/01)
+**Pro sistema:** Endpoint GET /publico/cardapio. A tela de início do cliente mostra o cardápio
+vindo do banco.
 
-### E9 · 27/01 · Agenda
-**Pro sistema:** Endpoint GET /pedidos. A lista de pedidos do painel vem do banco, filtrada por dia
-e semana.
+- [ ] Tabelas do cardápio e das opções do bolo (models)
+- [ ] Criar a migração e aplicar no banco:
+      ```
+      uv run alembic init migrations          # só na primeira vez
+      uv run alembic revision --autogenerate -m "cardapio"
+      uv run alembic upgrade head
+      ```
+- [ ] Cadastrar o cardápio de verdade da mãe (preços dela)
+- [ ] `GET /publico/cardapio` testado no `/docs`
+- [ ] Angular buscando da API: `provideHttpClient()` no `app.config.ts` e um serviço
+      `npx ng g s cliente/cardapio`
+- [ ] Commit + push
 
-**Na semana:**
-- [ ] GET /pedidos com filtro de data (só com login)
-- [ ] Lista e detalhe do painel usando a API
+## 3 · 22/01 (sex) · Pedido salvo (feito nas férias: 04 a 10/01)
+**Pro sistema:** Endpoint POST /publico/pedidos. O pedido do cliente é salvo no banco com o valor
+calculado pela API, e começa como "aguardando sinal".
 
-### E10 · 29/01 · Situação do pedido
-**Pro sistema:** Endpoint para mudar a situação do pedido (confirmado, em produção, pronto, entregue,
-cancelado), usado pelo detalhe do pedido.
+- [ ] Tabelas de cliente, pedido e itens do pedido + migração
+- [ ] `POST /publico/pedidos`: a API calcula o preço pelo banco e **não confia no valor que vem do
+      navegador**
+- [ ] O preço de cada item fica copiado no pedido (se o cardápio mudar, o pedido antigo não muda)
+- [ ] Tela de revisão enviando de verdade, com trava contra clique duplo no botão
+- [ ] Primeiro teste automático: `uv add --dev pytest` e `uv run pytest`
+- [ ] Commit + push
 
-**Na semana:**
-- [ ] PATCH /pedidos/{id}/situacao
-- [ ] Botões no detalhe do pedido
-- [ ] Cliente vê a situação na tela "acompanhar pedido"
+## 4 · 25/01 (seg) · Login (feito nas férias: 11 a 19/01)
+**Pro sistema:** Login da confeiteira com senha protegida (hash) e token JWT. O painel só abre com
+login.
 
-### E11 · 01/02 · Pagamento
-**Pro sistema:** Pagamento do sinal por Pix com confirmação automática: a API gera o QR code e,
-quando o pagamento cai, o pedido é confirmado sozinho (webhook).
+- [ ] Instalar: `uv add "pwdlib[argon2]" pyjwt`
+- [ ] Tabela de usuário, com a senha guardada só como hash
+- [ ] `POST /login` devolvendo o token
+- [ ] Rotas do painel recusam quem não tem token
+- [ ] Angular guardando o token e bloqueando o painel: `npx ng g guard painel/so-com-login`
+- [ ] Commit + push
 
-**Na semana:**
-- [ ] Escolher o serviço de pagamento (Mercado Pago, Asaas, Efí...) e criar conta de teste
-- [ ] Tabela de pagamentos
-- [ ] API gera o Pix do sinal (QR code + copia e cola) na tela do cliente
-- [ ] Webhook: o serviço avisa a API que pagou → pedido vira "confirmado"
+## 5 · 27/01 (qua) · Agenda e situação do pedido
+**Pro sistema:** Endpoints GET /pedidos (filtrado por dia e semana) e PATCH /pedidos/{id}/situacao.
+O painel mostra os pedidos do banco e a confeiteira muda a situação.
+
+- [ ] `GET /pedidos?inicio=...&fim=...` (só com login)
+- [ ] Dashboard, lista e detalhe usando a API no lugar dos dados de exemplo
+- [ ] `PATCH /pedidos/{id}/situacao`: confirmado → em produção → pronto → entregue (ou cancelado).
+      Pedido nunca é apagado
+- [ ] Botões de situação funcionando no detalhe
+- [ ] Commit + push
+
+## 6 · 29/01 (sex) · Agente de pedidos com IA (extra)
+**Pro sistema:** Assistente que conversa com o cliente e monta o pedido. Ele consulta o cardápio e
+usa a mesma regra de preço da API. A IA nunca calcula o preço.
+
+Este é o **extra**. Com as férias adiantando os encontros 2 a 4, dá pra começar ele já nos dias
+20 a 25/01. Se mesmo assim algo atrasar, ele sai e o tempo vai pro Pix.
+- [ ] Aula: o que é um agente e o que são "ferramentas" (a IA pede, a API faz)
+- [ ] Instalar: `uv add anthropic` e colocar a chave no `backend/.env` (nunca no Git)
+- [ ] Ferramentas do agente: ver o cardápio e montar o pedido (chama a mesma função do POST)
+- [ ] `POST /publico/assistente` + uma tela de chat simples no cliente
+- [ ] Limite de mensagens por conversa (pra conta não sair cara)
+- [ ] Commit + push
+
+## 7 · 01/02 (seg) · Pagamento do sinal por Pix
+**Pro sistema:** Pagamento do sinal (50%) por Pix com confirmação automática. A API gera o QR code
+e, quando o pagamento cai, o pedido vira "confirmado" sozinho (webhook). Plano B: botão
+"Recebi o sinal" no painel.
+
+- [ ] Escolher o serviço (Mercado Pago, Asaas, Efí...) e criar a conta de teste
+- [ ] Tabela de pagamentos + migração
+- [ ] API gera o Pix do sinal (QR code + copia e cola) e mostra na tela do cliente
+- [ ] Webhook: o serviço avisa a API → pedido "confirmado". Pra testar no PC, abrir um túnel:
+      `cloudflared tunnel --url http://localhost:8000`
+- [ ] A API confere com o serviço se pagou mesmo (não confia só no aviso)
 - [ ] Plano B: botão "Recebi o sinal" no painel
+- [ ] Commit + push
 
-### E12 · 03/02 · Publicação
-**Pro sistema:** Publicação: front, API e banco no ar com link.
+## 8 · 03/02 (qua) · Publicação
+**Pro sistema:** Sistema no ar com link: front, API e banco publicados.
 
-**Na semana:**
-- [ ] Banco na nuvem, API e front publicados
-- [ ] Testar o pedido inteiro pelo celular
+- [ ] Escolher onde publicar (com o Claude, opções grátis ou baratas)
+- [ ] Gerar o front de produção: `npx ng build`
+- [ ] Banco na nuvem + migrações: `uv run alembic upgrade head`
+- [ ] Senhas e chaves só nas configurações do servidor, nunca no código
+- [ ] Testar o pedido inteiro pelo celular, no 4G (fora do Wi-Fi de casa)
 - [ ] Backup do banco
+- [ ] Commit + push
 
-### E13 · 05/02 · Piloto
+## 9 · 05/02 (sex) · Piloto
 **Pro sistema:** Piloto: a confeiteira usando o sistema com pedidos reais, e correção do que ela
 apontar.
 
-**Na semana:**
-- [ ] Mãe usando com pedidos reais
-- [ ] Anotar o que ela reclamar e corrigir
+- [ ] Mãe usando com pedidos reais (link no Instagram)
+- [ ] Anotar tudo o que ela reclamar e corrigir o que for rápido
 - [ ] Pegar um depoimento dela pra apresentação
-- 🧊 Daqui pra frente: nada de funcionalidade nova
+- 🧊 **Daqui pra frente: nada de funcionalidade nova.** Só correção.
 
-### E14 · 10/02 · Ajustes
-**Pro sistema:** Ajustes finais e testes automáticos das rotas principais.
+## 10 · 10/02 (qua) · Ajustes e testes
+**Pro sistema:** Ajustes do piloto e testes automáticos das rotas principais (cardápio, pedido,
+login, pagamento).
 
-### E15 · 12/02 · Ensaio
-**Pro sistema:** Ensaio da apresentação e vídeo da demonstração (plano B).
+- [ ] Testes: `uv run pytest` passando
+- [ ] Revisar tela por tela no celular e no PC
+- [ ] Commit + push
 
-### E16 · 15/02, E17 · 17/02 e 19/02 · Apresentação 🎓
+## 11 · 12/02 (sex) · Ensaio
+**Pro sistema:** Ensaio da apresentação e vídeo da demonstração (plano B se a internet cair).
+
+- [ ] Slides
+- [ ] Gravar o vídeo do pedido do começo ao fim
+- [ ] Treinar as perguntas da banca: "por que fez assim?" (banco, sinal, login, preço na API)
+
+## 12 e 13 · 15/02 (seg) e 17/02 (qua) · Apresentação 🎓
 15 min (10 de fala + 5 de perguntas):
 1. Problema e público (1 min)
 2. Demonstração ao vivo: o pedido do começo ao fim (5 min)
