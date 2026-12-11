@@ -1,25 +1,15 @@
 .cabecalho {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   padding: 12px 20px;
   background: var(--branco);
   border-bottom: var(--contorno);
 }
 .marca { display: flex; align-items: center; gap: 10px; }
-.marca__icone {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: var(--morango);
-  border: var(--contorno);
-  border-radius: 50%;
-  font-size: 22px;
-}
-.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 24px; color: #b8336a; }
-.confeiteira { font-size: 14px; font-weight: 700; color: var(--chocolate-suave); padding: 10px 0; }
+.marca__logo { width: 48px; height: 48px; }
+.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 26px; color: var(--rosa-escuro); }
 
 .miolo {
   max-width: 1100px;

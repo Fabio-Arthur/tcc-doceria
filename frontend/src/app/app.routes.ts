@@ -5,9 +5,12 @@ import { Inicio } from './cliente/inicio/inicio';
 import { LayoutCliente } from './cliente/layout-cliente/layout-cliente';
 import { MonteSeuBolo } from './cliente/monte-seu-bolo/monte-seu-bolo';
 import { Revisao } from './cliente/revisao/revisao';
+import { Cardapio } from './painel/cardapio/cardapio';
+import { Clientes } from './painel/clientes/clientes';
 import { Dashboard } from './painel/dashboard/dashboard';
 import { LayoutPainel } from './painel/layout-painel/layout-painel';
 import { Login } from './painel/login/login';
+import { NovoPedido } from './painel/novo-pedido/novo-pedido';
 import { PedidoDetalhe } from './painel/pedido-detalhe/pedido-detalhe';
 import { Pedidos } from './painel/pedidos/pedidos';
 
@@ -34,9 +37,12 @@ export const routes: Routes = [
     component: LayoutPainel,
     // No TCC 2 entra aqui um "porteiro" (guard) que só deixa passar quem fez login
     children: [
-      { path: '', component: Dashboard, title: 'Painel · Confeite-se' },
+      { path: '', component: Dashboard, title: 'Agenda · Confeite-se' },
+      { path: 'novo-pedido', component: NovoPedido, title: 'Novo pedido · Confeite-se' },
       { path: 'pedidos', component: Pedidos, title: 'Pedidos · Confeite-se' },
       { path: 'pedidos/:id', component: PedidoDetalhe, title: 'Pedido · Confeite-se' },
+      { path: 'cardapio', component: Cardapio, title: 'Cardápio · Confeite-se' },
+      { path: 'clientes', component: Clientes, title: 'Clientes · Confeite-se' },
     ],
   },
 

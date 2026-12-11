@@ -30,7 +30,7 @@
   height: 52px;
   border: var(--contorno);
   border-radius: 16px;
-  font-size: 24px;
+  font-size: 26px;
 }
 .cartao__titulo { display: block; font-size: 14px; font-weight: 700; color: var(--chocolate-suave); }
 .cartao > div { min-width: 0; }
@@ -56,7 +56,29 @@
   border-radius: 24px;
   box-shadow: var(--sombra);
 }
-.calendario h2 { font-size: 26px; }
+.calendario__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.mes { font-size: 26px; }
+.mes::first-letter, .titulo-dia::first-letter { text-transform: uppercase; } /* "dezembro" → "Dezembro" */
+.setas { display: flex; gap: 6px; }
+.seta, .hoje {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: var(--contorno);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--chocolate);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.seta { padding: 0; font-size: 20px; }
+.seta:hover, .hoje:hover { background: var(--baunilha-clara); }
+.seta:active, .hoje:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--chocolate); }
 
 .semana, .dias {
   display: grid;
@@ -80,7 +102,7 @@
   gap: 4px;
   padding: 8px;
   background: var(--branco);
-  border: 2px solid #f0dccb;
+  border: 2px solid var(--linha-clara);
   border-radius: 14px;
   font: inherit;
   color: inherit;
@@ -96,13 +118,24 @@
   box-shadow: 0 3px 0 var(--chocolate);
 }
 .dia:active { transform: translateY(3px); }
+/* O dia de hoje ganha o número numa bolinha */
+.dia.eh-hoje .dia__numero {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  margin: -3px 0 0 -3px;
+  background: var(--chocolate);
+  color: var(--branco);
+  border-radius: 999px;
+}
 .dia__numero { font-family: var(--fonte-titulo); font-weight: 600; font-size: 17px; }
 .dia__qtd {
   align-self: stretch;
   padding: 2px 4px;
   border: 2px solid var(--chocolate);
   border-radius: 999px;
-  background: #ff8fb8;
+  background: var(--morango-forte);
   font-size: 11px;
   font-weight: 800;
   text-align: center;
@@ -117,14 +150,21 @@
 }
 
 /* ----- Pedidos do dia ----- */
-.do-dia {
+.lateral {
   flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.do-dia {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-.do-dia h2 { font-size: 24px; }
+.titulo-dia { display: flex; align-items: center; gap: 8px; font-size: 24px; }
+.titulo-dia .etiqueta { background: var(--chocolate); color: var(--branco); }
 
 .pedido {
   display: flex;
@@ -145,23 +185,37 @@
   justify-content: space-between;
   gap: 8px;
 }
-.pedido__hora { font-family: var(--fonte-titulo); font-size: 20px; }
+.pedido__hora { display: flex; align-items: center; gap: 6px; font-family: var(--fonte-titulo); font-size: 20px; }
 .pedido__cliente { font-weight: 800; font-size: 17px; }
 .pedido__resumo { color: var(--chocolate-suave); }
-.pedido__rodape { padding-top: 8px; border-top: 2px dashed #f0dccb; font-weight: 700; }
+.pedido__rodape { padding-top: 8px; border-top: 2px dashed var(--linha-clara); font-weight: 700; }
 .pedido__rodape strong { font-family: var(--fonte-titulo); font-size: 18px; }
 
 .vazio {
   margin: 0;
   padding: 24px;
   text-align: center;
-  border: 3px dashed #c9ad9a;
+  border: 3px dashed var(--linha-clara);
   border-radius: 20px;
   color: var(--chocolate-suave);
   font-weight: 700;
 }
 
 /* Celular: calendário mais compacto (só o número de pedidos na bolinha) */
+/* ----- Produzir nos próximos 7 dias ----- */
+.producao { display: flex; flex-direction: column; gap: 6px; }
+.producao h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 20px; }
+.producao__linha {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 2px dashed var(--linha-clara);
+  font-weight: 700;
+}
+.producao__linha strong { font-family: var(--fonte-titulo); font-size: 18px; }
+.producao__vazio { margin: 0; color: var(--chocolate-suave); font-weight: 600; }
+.producao small { margin-top: 4px; color: var(--chocolate-suave); font-weight: 700; }
+
 @media (max-width: 560px) {
   .cartoes { grid-template-columns: 1fr 1fr; gap: 12px; }
   .cartao { gap: 8px; padding: 14px; }

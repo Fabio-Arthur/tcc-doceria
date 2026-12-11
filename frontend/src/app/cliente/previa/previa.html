@@ -1,8 +1,8 @@
 <aside class="caixa previa">
-  <h2>🧾 Seu pedido</h2>
+  <h2><i class="ph-bold ph-receipt"></i> Seu pedido</h2>
 
   @if (pedido.linhasDoBolo().length > 0) {
-    <h3>🎂 Bolo</h3>
+    <h3><i class="ph-bold ph-cake"></i> Bolo</h3>
     @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
       <div class="linha">
         <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
@@ -12,7 +12,7 @@
   }
 
   @if (pedido.linhasAvulsas().length > 0) {
-    <h3>🍬 Docinhos e salgados</h3>
+    <h3><i class="ph-bold ph-cookie"></i> Docinhos e salgados</h3>
     @for (linha of pedido.linhasAvulsas(); track linha.nome) {
       <div class="linha">
         <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
@@ -22,7 +22,7 @@
   }
 
   @if (pedido.linhasDoBolo().length === 0 && pedido.linhasAvulsas().length === 0) {
-    <p class="vazio">Escolha as opções e elas aparecem aqui, com o preço de cada uma. 😉</p>
+    <p class="vazio">Escolha as opções e elas aparecem aqui, com o preço de cada uma.</p>
   }
 
   <div class="total">

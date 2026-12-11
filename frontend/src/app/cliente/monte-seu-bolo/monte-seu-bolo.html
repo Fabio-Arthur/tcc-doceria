@@ -3,14 +3,14 @@
 <div class="montagem">
   <div class="montagem__escolhas">
     <div class="titulo-tela">
-      <h1>Monte seu bolo 🎂</h1>
+      <h1>Monte seu bolo</h1>
       <p>Escolha uma opção de cada. O preço vai mudando conforme você escolhe.</p>
     </div>
 
     <!-- Um bloco pra cada grupo (tamanho, formato, massa, recheio, cobertura) -->
     @for (grupo of grupos; track grupo.id) {
       <section class="caixa grupo">
-        <h2>{{ grupo.icone }} {{ grupo.titulo }}</h2>
+        <h2><i class="ph-bold" [class]="grupo.icone"></i> {{ grupo.titulo }}</h2>
         <div class="opcoes">
           @for (opcao of grupo.opcoes; track opcao.id) {
             <button

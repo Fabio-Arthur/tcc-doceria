@@ -1,17 +1,35 @@
 <div class="painel">
   <!-- Menu: no PC fica na esquerda; no celular vira uma barra em cima -->
   <aside class="menu">
-    <div class="marca">
-      <span class="marca__nome">Confeite-se</span>
-      <span class="marca__sub">Painel da confeiteira</span>
-    </div>
+    <a class="marca" routerLink="/painel">
+      <img class="marca__logo" src="logo.svg" alt="" />
+      <span class="marca__textos">
+        <span class="marca__nome">Confeite-se</span>
+        <span class="marca__sub">Painel da confeiteira</span>
+      </span>
+    </a>
+
+    <a class="botao novo" routerLink="/painel/novo-pedido">
+      <i class="ph-bold ph-plus"></i> Novo pedido
+    </a>
+
     <nav>
       <!-- routerLinkActive pinta o link da tela em que a gente está -->
-      <a routerLink="/painel" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">📅 Dashboard</a>
-      <a routerLink="/painel/pedidos" routerLinkActive="ativo">📦 Pedidos</a>
-      <a class="em-breve" title="Chega no TCC 2">🍰 Cardápio <small>em breve</small></a>
-      <a class="em-breve" title="Chega no TCC 2">👥 Clientes <small>em breve</small></a>
-      <a class="sair" routerLink="/login">🚪 Sair</a>
+      <a routerLink="/painel" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="ph-bold ph-calendar-dots"></i> Agenda
+      </a>
+      <a routerLink="/painel/pedidos" routerLinkActive="ativo">
+        <i class="ph-bold ph-package"></i> Pedidos
+      </a>
+      <a routerLink="/painel/cardapio" routerLinkActive="ativo">
+        <i class="ph-bold ph-book-open-text"></i> Cardápio
+      </a>
+      <a routerLink="/painel/clientes" routerLinkActive="ativo">
+        <i class="ph-bold ph-users-three"></i> Clientes
+      </a>
+      <a class="sair" routerLink="/login">
+        <i class="ph-bold ph-sign-out"></i> Sair
+      </a>
     </nav>
   </aside>
 

@@ -66,18 +66,18 @@ header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
 .pedido__meio { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .pedido__cliente { font-weight: 800; font-size: 18px; }
 .pedido__resumo { color: var(--chocolate-suave); }
-.pedido__tipo { font-size: 14px; font-weight: 700; }
+.pedido__tipo { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
 
 .pedido__fim { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .pedido__valor { font-family: var(--fonte-titulo); font-size: 20px; }
-.pedido__sinal { font-size: 13px; font-weight: 800; color: #a0522d; }
-.pedido__sinal.pago { color: #2e7d55; }
+.pedido__sinal { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: #a0522d; }
+.pedido__sinal.pago { color: var(--verde); }
 
 .vazio {
   margin: 0;
   padding: 24px;
   text-align: center;
-  border: 3px dashed #c9ad9a;
+  border: 3px dashed var(--linha-clara);
   border-radius: 20px;
   color: var(--chocolate-suave);
   font-weight: 700;
@@ -94,6 +94,6 @@ header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
     align-items: center;
     justify-content: space-between;
     padding-top: 10px;
-    border-top: 2px dashed #f0dccb;
+    border-top: 2px dashed var(--linha-clara);
   }
 }

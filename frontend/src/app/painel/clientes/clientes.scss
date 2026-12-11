@@ -1,0 +1,79 @@
+.pagina { display: flex; flex-direction: column; gap: 20px; }
+
+header h1 { font-size: 34px; }
+header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
+
+.busca { max-width: 420px; }
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.cliente { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
+.cliente__topo { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--morango);
+  border: var(--contorno);
+  border-radius: 50%;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 22px;
+}
+.cliente__nome { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cliente__nome strong { font-size: 18px; }
+.cliente__nome span { font-size: 14px; font-weight: 700; color: var(--chocolate-suave); }
+.zap {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--menta);
+  border: var(--contorno);
+  border-radius: 12px;
+  font-size: 22px;
+}
+.zap:hover { filter: brightness(0.97); }
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 2px dashed var(--linha-clara);
+  border-bottom: 2px dashed var(--linha-clara);
+}
+.numeros div { display: flex; flex-direction: column; }
+.numeros span { font-size: 12px; font-weight: 800; color: var(--chocolate-suave); }
+.numeros strong { font-family: var(--fonte-titulo); font-size: 18px; }
+
+.pedidos { display: flex; flex-wrap: wrap; gap: 6px; }
+.pedido-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--baunilha-clara);
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pedido-chip:hover { background: var(--baunilha); }
+
+.vazio {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  border: 3px dashed var(--linha-clara);
+  border-radius: 20px;
+  color: var(--chocolate-suave);
+  font-weight: 700;
+}

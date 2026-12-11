@@ -1,0 +1,141 @@
+<div class="pagina">
+  <a class="voltar" routerLink="/painel/pedidos"><i class="ph-bold ph-arrow-left"></i> Voltar</a>
+
+  <header>
+    <h1>Novo pedido</h1>
+    <p>Pra anotar um pedido que chegou pelo WhatsApp ou por telefone.</p>
+  </header>
+
+  <div class="grade">
+    <div class="coluna">
+      <!-- Cliente -->
+      <section class="caixa bloco">
+        <h2><i class="ph-bold ph-user"></i> Cliente</h2>
+        <label class="campo">
+          <span>Nome</span>
+          <input type="text" [value]="cliente()" (input)="cliente.set(texto($event))" />
+          @if (tentouSalvar() && erros().cliente) { <span class="campo__erro">{{ erros().cliente }}</span> }
+        </label>
+        <label class="campo">
+          <span>WhatsApp</span>
+          <input type="tel" inputmode="tel" placeholder="(47) 99999-9999" [value]="whatsapp()" (input)="whatsapp.set(texto($event))" />
+        </label>
+      </section>
+
+      <!-- Quando e onde -->
+      <section class="caixa bloco">
+        <h2><i class="ph-bold ph-calendar-check"></i> Quando e onde</h2>
+        <div class="lado-a-lado">
+          <label class="campo">
+            <span>Data</span>
+            <input type="date" [value]="data()" (input)="data.set(texto($event))" />
+            @if (tentouSalvar() && erros().data) { <span class="campo__erro">{{ erros().data }}</span> }
+          </label>
+          <label class="campo">
+            <span>Horário</span>
+            <input type="time" [value]="hora()" (input)="hora.set(texto($event))" />
+            @if (tentouSalvar() && erros().hora) { <span class="campo__erro">{{ erros().hora }}</span> }
+          </label>
+        </div>
+        <div class="escolha-dupla">
+          <button type="button" class="opcao" [class.escolhida]="!entrega()" (click)="entrega.set(false)">
+            <span class="opcao__nome"><i class="ph-bold ph-storefront"></i> Retirada</span>
+          </button>
+          <button type="button" class="opcao" [class.escolhida]="entrega()" (click)="entrega.set(true)">
+            <span class="opcao__nome"><i class="ph-bold ph-truck"></i> Entrega</span>
+          </button>
+        </div>
+        @if (entrega()) {
+          <label class="campo">
+            <span>Endereço</span>
+            <input type="text" placeholder="Rua, número, bairro" [value]="endereco()" (input)="endereco.set(texto($event))" />
+            @if (tentouSalvar() && erros().endereco) { <span class="campo__erro">{{ erros().endereco }}</span> }
+          </label>
+        }
+      </section>
+    </div>
+
+    <div class="coluna">
+      <!-- Itens -->
+      <section class="caixa bloco">
+        <h2><i class="ph-bold ph-cake"></i> Itens</h2>
+
+        <div class="atalhos">
+          <span>Adicionar rápido:</span>
+          <button type="button" class="atalho" (click)="adicionarItem('Bolo')">
+            <i class="ph-bold ph-plus"></i> Bolo
+          </button>
+          @for (produto of atalhos; track produto.id) {
+            <button type="button" class="atalho" (click)="adicionarItem(produto.nome, produto.precoUnitario, produto.pacote)">
+              <i class="ph-bold ph-plus"></i> {{ produto.nome }}
+            </button>
+          }
+        </div>
+
+        @for (item of itens(); track $index; let i = $index) {
+          <div class="item">
+            <div class="item__linha">
+              <label class="campo item__nome">
+                <span>Item</span>
+                <input type="text" placeholder="Ex.: Bolo 20 cm" [value]="item.nome" (input)="mudarItem(i, 'nome', $event)" />
+              </label>
+              <label class="campo item__numero">
+                <span>Qtd.</span>
+                <input type="number" min="1" [value]="item.quantidade" (input)="mudarItem(i, 'quantidade', $event)" />
+              </label>
+              <label class="campo item__numero">
+                <span>R$ cada</span>
+                <input type="number" min="0" step="0.1" [value]="item.preco" (input)="mudarItem(i, 'preco', $event)" />
+              </label>
+              @if (itens().length > 1) {
+                <button type="button" class="tirar" aria-label="Tirar item" (click)="tirarItem(i)">
+                  <i class="ph-bold ph-trash"></i>
+                </button>
+              }
+            </div>
+            <label class="campo">
+              <input
+                type="text"
+                placeholder="Detalhes, separados por vírgula (massa, recheio, cobertura...)"
+                [value]="item.detalhes"
+                (input)="mudarItem(i, 'detalhes', $event)"
+              />
+            </label>
+          </div>
+        }
+        @if (tentouSalvar() && erros().itens) { <span class="campo__erro">{{ erros().itens }}</span> }
+
+        <button type="button" class="botao botao--secundario" (click)="adicionarItem()">
+          <i class="ph-bold ph-plus"></i> Outro item
+        </button>
+
+        <label class="campo">
+          <span>Tema (opcional)</span>
+          <input type="text" [value]="tema()" (input)="tema.set(texto($event))" />
+        </label>
+        <label class="campo">
+          <span>Observações (opcional)</span>
+          <textarea [value]="observacoes()" (input)="observacoes.set(texto($event))"></textarea>
+        </label>
+      </section>
+
+      <!-- Total e sinal -->
+      <section class="caixa bloco fechamento">
+        <div class="linha"><span>Total</span><strong>{{ total() | currency: 'BRL' }}</strong></div>
+        <div class="linha"><span>Sinal (50%)</span><span>{{ total() / 2 | currency: 'BRL' }}</span></div>
+
+        <label class="marcar">
+          <input type="checkbox" [checked]="sinalPago()" (change)="sinalPago.set(!sinalPago())" />
+          <span>Já recebi o sinal</span>
+        </label>
+        <small>
+          {{ sinalPago() ? 'O pedido entra como "Confirmado".' : 'O pedido entra como "Aguardando sinal".' }}
+        </small>
+
+        <button type="button" class="botao salvar" [disabled]="salvando()" (click)="salvar()">
+          <i class="ph-bold ph-check"></i> Salvar pedido
+        </button>
+      </section>
+    </div>
+  </div>
+</div>

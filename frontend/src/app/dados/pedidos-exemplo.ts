@@ -6,7 +6,7 @@ import { Pedido } from './modelos';
 
 export const PEDIDOS_EXEMPLO: Pedido[] = [
   {
-    id: 1, dia: 4, hora: '14:00', cliente: 'Maria Souza', whatsapp: '(47) 99999-0101',
+    id: 1, data: '2026-12-04', hora: '14:00', cliente: 'Maria Souza', whatsapp: '(47) 99999-0101',
     entrega: true, endereco: 'Rua das Flores, 120 - Centro',
     itens: [
       { nome: 'Bolo 20 cm', detalhes: ['Redondo', 'Massa: chocolate', 'Recheio: brigadeiro', 'Cobertura: chantininho'], quantidade: 1, precoUnitario: 140 },
@@ -16,13 +16,13 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     sinalPago: true, situacao: 'entregue',
   },
   {
-    id: 2, dia: 5, hora: '10:00', cliente: 'João Lima', whatsapp: '(47) 99999-0102',
+    id: 2, data: '2026-12-05', hora: '10:00', cliente: 'João Lima', whatsapp: '(47) 99999-0102',
     entrega: false, endereco: '',
     itens: [{ nome: 'Coxinha', detalhes: [], quantidade: 100, precoUnitario: 0.9 }],
     tema: '', observacoes: '', sinalPago: true, situacao: 'entregue',
   },
   {
-    id: 3, dia: 5, hora: '16:30', cliente: 'Carla Dias', whatsapp: '(47) 99999-0103',
+    id: 3, data: '2026-12-05', hora: '16:30', cliente: 'Carla Dias', whatsapp: '(47) 99999-0103',
     entrega: true, endereco: 'Rua XV de Novembro, 455 - apto 32',
     itens: [
       { nome: 'Bolo 25 cm', detalhes: ['Redondo', 'Massa: baunilha', 'Recheio: ninho com morango', 'Cobertura: chantininho', 'Decoração floral'], quantidade: 1, precoUnitario: 240 },
@@ -30,13 +30,13 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: 'Flores em tons de rosa.', sinalPago: true, situacao: 'entregue',
   },
   {
-    id: 4, dia: 11, hora: '09:00', cliente: 'Ana Prado', whatsapp: '(47) 99999-0104',
+    id: 4, data: '2026-12-11', hora: '09:00', cliente: 'Ana Prado', whatsapp: '(47) 99999-0104',
     entrega: false, endereco: '',
     itens: [{ nome: 'Bolo de pote', detalhes: ['Sabores sortidos'], quantidade: 20, precoUnitario: 12 }],
     tema: '', observacoes: '', sinalPago: true, situacao: 'pronto',
   },
   {
-    id: 5, dia: 11, hora: '15:00', cliente: 'Pedro Alves', whatsapp: '(47) 99999-0105',
+    id: 5, data: '2026-12-11', hora: '15:00', cliente: 'Pedro Alves', whatsapp: '(47) 99999-0105',
     entrega: true, endereco: 'Rua Itajaí, 88 - Vila Nova',
     itens: [
       { nome: 'Bolo 30 cm', detalhes: ['Retangular', 'Massa: chocolate', 'Recheio: brigadeiro', 'Cobertura: pasta americana', 'Tema personalizado'], quantidade: 1, precoUnitario: 320 },
@@ -44,7 +44,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: 'Infantil: dinossauros', observacoes: 'Criança faz 5 anos.', sinalPago: true, situacao: 'em-producao',
   },
   {
-    id: 6, dia: 11, hora: '18:00', cliente: 'Lúcia Ramos', whatsapp: '(47) 99999-0106',
+    id: 6, data: '2026-12-11', hora: '18:00', cliente: 'Lúcia Ramos', whatsapp: '(47) 99999-0106',
     entrega: false, endereco: '',
     itens: [
       { nome: 'Brigadeiro', detalhes: [], quantidade: 100, precoUnitario: 1.8 },
@@ -53,7 +53,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: 'Forminhas douradas.', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 7, dia: 12, hora: '11:00', cliente: 'Bruno Costa', whatsapp: '(47) 99999-0107',
+    id: 7, data: '2026-12-12', hora: '11:00', cliente: 'Bruno Costa', whatsapp: '(47) 99999-0107',
     entrega: false, endereco: '',
     itens: [
       { nome: 'Bolo 20 cm', detalhes: ['Redondo', 'Massa: chocolate', 'Recheio: brigadeiro', 'Cobertura: ganache'], quantidade: 1, precoUnitario: 180 },
@@ -61,7 +61,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: '', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 8, dia: 12, hora: '14:00', cliente: 'Fernanda Luz', whatsapp: '(47) 99999-0108',
+    id: 8, data: '2026-12-12', hora: '14:00', cliente: 'Fernanda Luz', whatsapp: '(47) 99999-0108',
     entrega: true, endereco: 'Rua das Palmeiras, 300 - Salão de festas',
     itens: [
       { nome: 'Bolo 35 cm', detalhes: ['Redondo', 'Massa: baunilha', 'Recheio: doce de leite', 'Cobertura: pasta americana', 'Decoração floral'], quantidade: 1, precoUnitario: 520 },
@@ -69,13 +69,13 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: 'Casamento', observacoes: 'Entregar até 13h30, a festa começa às 15h.', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 9, dia: 12, hora: '17:00', cliente: 'Rafa Melo', whatsapp: '(47) 99999-0109',
+    id: 9, data: '2026-12-12', hora: '17:00', cliente: 'Rafa Melo', whatsapp: '(47) 99999-0109',
     entrega: false, endereco: '',
     itens: [{ nome: 'Empadinha', detalhes: [], quantidade: 50, precoUnitario: 1.2 }],
     tema: '', observacoes: '', sinalPago: false, situacao: 'aguardando-sinal',
   },
   {
-    id: 10, dia: 13, hora: '10:30', cliente: 'Júlia Reis', whatsapp: '(47) 99999-0110',
+    id: 10, data: '2026-12-13', hora: '10:30', cliente: 'Júlia Reis', whatsapp: '(47) 99999-0110',
     entrega: true, endereco: 'Rua Blumenau, 1500 - casa 2',
     itens: [
       { nome: 'Bolo 25 cm', detalhes: ['Quadrado', 'Massa: red velvet', 'Recheio: cream cheese', 'Cobertura: chantininho'], quantidade: 1, precoUnitario: 240 },
@@ -84,7 +84,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: '', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 11, dia: 19, hora: '15:00', cliente: 'Marcos Paz', whatsapp: '(47) 99999-0111',
+    id: 11, data: '2026-12-19', hora: '15:00', cliente: 'Marcos Paz', whatsapp: '(47) 99999-0111',
     entrega: false, endereco: '',
     itens: [
       { nome: 'Bolo 20 cm', detalhes: ['Redondo', 'Massa: chocolate', 'Recheio: Nutella', 'Cobertura: ganache'], quantidade: 1, precoUnitario: 215 },
@@ -92,7 +92,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: '', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 12, dia: 20, hora: '13:00', cliente: 'Sofia Neri', whatsapp: '(47) 99999-0112',
+    id: 12, data: '2026-12-20', hora: '13:00', cliente: 'Sofia Neri', whatsapp: '(47) 99999-0112',
     entrega: true, endereco: 'Rua Amazonas, 77 - Garcia',
     itens: [
       { nome: 'Bolo 30 cm', detalhes: ['Redondo', 'Massa: baunilha', 'Recheio: ninho com morango', 'Cobertura: chantininho', 'Decoração floral'], quantidade: 1, precoUnitario: 360 },
@@ -100,7 +100,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: 'Chá de bebê', observacoes: 'Tons de verde.', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 13, dia: 20, hora: '16:00', cliente: 'Tiago Rocha', whatsapp: '(47) 99999-0113',
+    id: 13, data: '2026-12-20', hora: '16:00', cliente: 'Tiago Rocha', whatsapp: '(47) 99999-0113',
     entrega: false, endereco: '',
     itens: [
       { nome: 'Coxinha', detalhes: [], quantidade: 100, precoUnitario: 0.9 },
@@ -109,7 +109,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: '', sinalPago: false, situacao: 'aguardando-sinal',
   },
   {
-    id: 14, dia: 24, hora: '10:00', cliente: 'Helena Brito', whatsapp: '(47) 99999-0114',
+    id: 14, data: '2026-12-24', hora: '10:00', cliente: 'Helena Brito', whatsapp: '(47) 99999-0114',
     entrega: true, endereco: 'Rua São Paulo, 980 - Victor Konder',
     itens: [
       { nome: 'Bolo 35 cm', detalhes: ['Redondo', 'Massa: chocolate', 'Recheio: brigadeiro', 'Cobertura: pasta americana', 'Tema personalizado'], quantidade: 1, precoUnitario: 480 },
@@ -117,7 +117,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: 'Natal', observacoes: 'Papai Noel no topo.', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 15, dia: 24, hora: '12:00', cliente: 'Paulo Viana', whatsapp: '(47) 99999-0115',
+    id: 15, data: '2026-12-24', hora: '12:00', cliente: 'Paulo Viana', whatsapp: '(47) 99999-0115',
     entrega: false, endereco: '',
     itens: [
       { nome: 'Brigadeiro', detalhes: [], quantidade: 150, precoUnitario: 1.8 },
@@ -126,7 +126,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: 'Natal', observacoes: '', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 16, dia: 24, hora: '15:30', cliente: 'Rita Gomes', whatsapp: '(47) 99999-0116',
+    id: 16, data: '2026-12-24', hora: '15:30', cliente: 'Rita Gomes', whatsapp: '(47) 99999-0116',
     entrega: true, endereco: 'Rua Hermann Hering, 200',
     itens: [
       { nome: 'Bolo 25 cm', detalhes: ['Redondo', 'Massa: baunilha', 'Recheio: doce de leite', 'Cobertura: chantininho'], quantidade: 1, precoUnitario: 260 },
@@ -134,7 +134,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: '', observacoes: '', sinalPago: false, situacao: 'aguardando-sinal',
   },
   {
-    id: 17, dia: 31, hora: '16:00', cliente: 'Diego Sá', whatsapp: '(47) 99999-0117',
+    id: 17, data: '2026-12-31', hora: '16:00', cliente: 'Diego Sá', whatsapp: '(47) 99999-0117',
     entrega: true, endereco: 'Rua Marechal Floriano, 45',
     itens: [
       { nome: 'Bolo 30 cm', detalhes: ['Retangular', 'Massa: chocolate', 'Recheio: brigadeiro', 'Cobertura: ganache'], quantidade: 1, precoUnitario: 330 },
@@ -144,7 +144,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     tema: 'Réveillon', observacoes: '', sinalPago: true, situacao: 'confirmado',
   },
   {
-    id: 18, dia: 18, hora: '14:00', cliente: 'Camila Torres', whatsapp: '(47) 99999-0118',
+    id: 18, data: '2026-12-18', hora: '14:00', cliente: 'Camila Torres', whatsapp: '(47) 99999-0118',
     entrega: false, endereco: '',
     itens: [
       { nome: 'Bolo 15 cm', detalhes: ['Redondo', 'Massa: cenoura', 'Recheio: brigadeiro', 'Cobertura: ganache'], quantidade: 1, precoUnitario: 110 },

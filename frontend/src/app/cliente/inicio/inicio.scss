@@ -11,7 +11,7 @@
 .destaque h1 { font-size: 36px; line-height: 1.1; }
 .destaque p { margin: 0; font-size: 17px; font-weight: 600; max-width: 520px; }
 .destaque__botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.destaque__bolo { font-size: 110px; line-height: 1; }
+.destaque__bolo { width: 150px; height: 150px; flex: none; transform: rotate(6deg); }
 
 .como-funciona { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .passo {
@@ -50,12 +50,22 @@
 .produto--bolo > div { flex: 1; }
 .produto h3, .categoria h3 { font-size: 22px; }
 .produto p { margin: 4px 0 0; font-weight: 600; }
-.produto__icone { font-size: 52px; }
-.produto__preco { color: #2e7d55; font-weight: 800 !important; }
+.produto__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 20px;
+  font-size: 38px;
+}
+.produto__preco { color: var(--verde); font-weight: 800 !important; }
 
 .categoria { display: flex; flex-direction: column; gap: 8px; }
-.item { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; padding: 6px 0; border-bottom: 2px dashed #f0dccb; }
-.item__preco { flex: none; color: #2e7d55; }
+.item { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; padding: 6px 0; border-bottom: 2px dashed var(--linha-clara); }
+.item__preco { flex: none; color: var(--verde); }
 .item__preco small { color: var(--chocolate-suave); }
 .minimo { color: var(--chocolate-suave); font-weight: 700; }
 

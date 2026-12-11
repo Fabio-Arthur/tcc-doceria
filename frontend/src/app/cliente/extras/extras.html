@@ -3,7 +3,7 @@
 <div class="montagem">
   <div class="montagem__escolhas">
     <div class="titulo-tela">
-      <h1>Decoração e extras ✨</h1>
+      <h1>Decoração e extras</h1>
       <p>{{ pedido.querBolo() ? 'Deixe o bolo do seu jeito e adicione docinhos e salgados.' : 'Escolha os docinhos e salgados.' }}</p>
     </div>
 
@@ -17,7 +17,7 @@
 
       <!-- Decoração: escolhe uma -->
       <section class="caixa grupo">
-        <h2>{{ decoracoes.icone }} {{ decoracoes.titulo }}</h2>
+        <h2><i class="ph-bold" [class]="decoracoes.icone"></i> {{ decoracoes.titulo }}</h2>
         <div class="opcoes">
           @for (opcao of decoracoes.opcoes; track opcao.id) {
             <button
@@ -47,16 +47,16 @@
         }
       </section>
     } @else {
-      <button type="button" class="botao botao--secundario" (click)="queroBoloTambem()">🎂 Quero um bolo também</button>
+      <button type="button" class="botao botao--secundario" (click)="queroBoloTambem()"><i class="ph-bold ph-cake"></i> Quero um bolo também</button>
     }
 
     <!-- Docinhos e salgados: botões de + e − -->
     <section class="caixa grupo">
-      <h2>🍬 Docinhos e salgados</h2>
+      <h2><i class="ph-bold ph-cookie"></i> Docinhos e salgados</h2>
       <div class="avulsos">
         @for (produto of produtos; track produto.id) {
           <div class="avulso" [class.tem]="quantidadeDe(produto.id) > 0">
-            <span class="avulso__icone">{{ produto.icone }}</span>
+            <span class="avulso__icone"><i class="ph-bold" [class]="produto.icone"></i></span>
             <div class="avulso__info">
               <strong>{{ produto.nome }}</strong>
               <small>{{ produto.precoUnitario | currency: 'BRL' }} cada · de {{ produto.pacote }} em {{ produto.pacote }}</small>
@@ -78,7 +78,7 @@
 
     <section class="caixa grupo">
       <label class="campo">
-        <span>📝 Observações (opcional)</span>
+        <span><i class="ph-bold ph-note-pencil"></i> Observações (opcional)</span>
         <textarea
           placeholder="Ex.: escrever 'Parabéns, Ana!' no bolo, sem lactose..."
           [value]="pedido.observacoes()"

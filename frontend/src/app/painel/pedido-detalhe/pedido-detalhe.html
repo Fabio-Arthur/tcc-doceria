@@ -1,6 +1,6 @@
 @if (pedido(); as pedido) {
   <div class="pagina">
-    <a class="voltar" routerLink="/painel/pedidos">← Voltar pros pedidos</a>
+    <a class="voltar" routerLink="/painel/pedidos"><i class="ph-bold ph-arrow-left"></i> Voltar pros pedidos</a>
 
     <header class="topo">
       <div>
@@ -17,19 +17,19 @@
       <ol class="linha-do-tempo">
         @for (etapa of caminho; track etapa) {
           <li [class.feito]="jaPassou(etapa)" [class.atual]="etapa === situacao()">
-            <span class="bolinha">{{ jaPassou(etapa) ? '✓' : '' }}</span>
+            <span class="bolinha">@if (jaPassou(etapa)) { <i class="ph-bold ph-check"></i> }</span>
             {{ nomeDaSituacao(etapa) }}
           </li>
         }
       </ol>
     } @else {
-      <p class="aviso cancelado">❌ Este pedido foi cancelado. Ele continua guardado pra histórico.</p>
+      <p class="aviso cancelado"><i class="ph-bold ph-x-circle"></i> Este pedido foi cancelado. Ele continua guardado pra histórico.</p>
     }
 
     <div class="grade">
       <!-- O que foi pedido -->
       <section class="caixa itens">
-        <h2>🎂 O que foi pedido</h2>
+        <h2><i class="ph-bold ph-cake"></i> O que foi pedido</h2>
         @for (item of pedido.itens; track $index) {
           <div class="item">
             <div class="item__topo">
@@ -50,31 +50,31 @@
         }
 
         @if (pedido.tema) {
-          <div class="nota"><strong>🎨 Tema:</strong> {{ pedido.tema }}</div>
+          <div class="nota"><i class="ph-bold ph-palette"></i> <strong>Tema:</strong> {{ pedido.tema }}</div>
         }
         @if (pedido.observacoes) {
-          <div class="nota"><strong>📝 Observações:</strong> {{ pedido.observacoes }}</div>
+          <div class="nota"><i class="ph-bold ph-note-pencil"></i> <strong>Observações:</strong> {{ pedido.observacoes }}</div>
         }
       </section>
 
       <div class="coluna">
         <!-- Quando e onde -->
         <section class="caixa">
-          <h2>📅 Quando e onde</h2>
+          <h2><i class="ph-bold ph-calendar-check"></i> Quando e onde</h2>
           <p class="data">{{ data() | date: "EEEE, d 'de' MMMM" }} às {{ pedido.hora }}</p>
           @if (pedido.entrega) {
-            <p><strong>🚗 Entrega</strong><br />{{ pedido.endereco }}</p>
+            <p class="local"><i class="ph-bold ph-map-pin"></i> <span><strong>Entrega</strong><br />{{ pedido.endereco }}</span></p>
           } @else {
-            <p><strong>🏠 Retirada</strong> no ateliê</p>
+            <p class="local"><i class="ph-bold ph-storefront"></i> <span><strong>Retirada</strong> no ateliê</span></p>
           }
           <a class="botao botao--secundario largo" [href]="linkWhatsapp()" target="_blank" rel="noopener">
-            💬 Chamar {{ pedido.whatsapp }}
+            <i class="ph-bold ph-whatsapp-logo"></i> {{ pedido.whatsapp }}
           </a>
         </section>
 
         <!-- Dinheiro -->
         <section class="caixa">
-          <h2>💰 Pagamento</h2>
+          <h2><i class="ph-bold ph-wallet"></i> Pagamento</h2>
           <div class="linha"><span>Total</span><strong>{{ total() | currency: 'BRL' }}</strong></div>
           <div class="linha">
             <span>Sinal (50%)</span>
@@ -82,23 +82,26 @@
           </div>
           <div class="linha"><span>Na entrega</span><strong>{{ total() / 2 | currency: 'BRL' }}</strong></div>
           <p class="sinal" [class.pago]="sinalPago()">
-            {{ sinalPago() ? '✅ Sinal pago' : '⏳ Esperando o Pix do sinal' }}
+            <i class="ph-bold" [class]="sinalPago() ? 'ph-check-circle' : 'ph-hourglass-medium'"></i>
+            {{ sinalPago() ? 'Sinal pago' : 'Esperando o Pix do sinal' }}
           </p>
         </section>
 
-        <!-- Ações: por enquanto só mudam a tela (salvar de verdade vem no TCC 2) -->
+        <!-- Ações: mudam o pedido no caderno (salvar no banco de verdade vem no TCC 2) -->
         @if (situacao() !== 'cancelado' && situacao() !== 'entregue') {
           <section class="caixa acoes">
-            <h2>✋ Ações</h2>
+            <h2><i class="ph-bold ph-list-checks"></i> Ações</h2>
             @if (!sinalPago()) {
-              <button type="button" class="botao largo" (click)="recebiOSinal()">💸 Recebi o sinal</button>
+              <button type="button" class="botao largo" (click)="recebiOSinal(pedido.id)">
+                <i class="ph-bold ph-hand-coins"></i> Recebi o sinal
+              </button>
             } @else if (proximaSituacao(); as proxima) {
-              <button type="button" class="botao largo" (click)="avancar()">
+              <button type="button" class="botao largo" (click)="avancar(pedido.id)">
                 Marcar como "{{ nomeDaSituacao(proxima) }}"
               </button>
             }
-            <button type="button" class="botao botao--secundario largo" (click)="cancelar()">Cancelar pedido</button>
-            <small>Demonstração: as mudanças ainda não ficam salvas.</small>
+            <button type="button" class="botao botao--secundario largo" (click)="cancelar(pedido.id)">Cancelar pedido</button>
+            <small>Por enquanto as mudanças somem se recarregar a página.</small>
           </section>
         }
       </div>
@@ -106,7 +109,7 @@
   </div>
 } @else {
   <div class="nao-achou caixa">
-    <h1>Pedido não encontrado 🤔</h1>
+    <h1>Pedido não encontrado</h1>
     <p>Esse pedido não existe (ou o link está errado).</p>
     <a class="botao" routerLink="/painel/pedidos">Ver todos os pedidos</a>
   </div>

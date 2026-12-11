@@ -1,0 +1,100 @@
+<div class="pagina">
+  <header>
+    <h1>Cardápio</h1>
+    <p>
+      Os preços e opções que o cliente vê ao montar o pedido. O preço de cada opção é quanto ela
+      <strong>soma</strong> no bolo (0 = incluso). No tamanho, é o preço do bolo.
+    </p>
+  </header>
+
+  <p class="aviso"><i class="ph-bold ph-info"></i> Por enquanto as mudanças somem ao recarregar. Salvar de verdade vem com o banco de dados.</p>
+
+  <div class="grupos">
+    @for (grupo of cardapio.grupos(); track grupo.id) {
+      <section class="caixa grupo">
+        <h2><i class="ph-bold" [class]="grupo.icone"></i> {{ grupo.titulo }}</h2>
+
+        @for (opcao of grupo.opcoes; track opcao.id) {
+          <div class="opcao-linha" [class.pausada]="!ativo(opcao.disponivel)">
+            <input
+              class="nome"
+              type="text"
+              aria-label="Nome"
+              placeholder="Nome da opção"
+              [value]="opcao.nome"
+              (input)="cardapio.mudarOpcao(grupo.id, opcao.id, { nome: texto($event) })"
+            />
+            <label class="preco">
+              <span>R$</span>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                aria-label="Preço"
+                [value]="opcao.preco"
+                (input)="cardapio.mudarOpcao(grupo.id, opcao.id, { preco: numero($event) })"
+              />
+            </label>
+            <button
+              type="button"
+              class="chave"
+              [class.ligada]="ativo(opcao.disponivel)"
+              [attr.aria-label]="ativo(opcao.disponivel) ? 'Pausar opção' : 'Voltar a vender'"
+              [title]="ativo(opcao.disponivel) ? 'Disponível (clique pra pausar)' : 'Pausada (clique pra voltar)'"
+              (click)="cardapio.mudarOpcao(grupo.id, opcao.id, { disponivel: !ativo(opcao.disponivel) })"
+            >
+              <i class="ph-bold" [class]="ativo(opcao.disponivel) ? 'ph-eye' : 'ph-eye-slash'"></i>
+            </button>
+            <button type="button" class="tirar" aria-label="Tirar opção" (click)="cardapio.tirarOpcao(grupo.id, opcao.id)">
+              <i class="ph-bold ph-trash"></i>
+            </button>
+          </div>
+        }
+
+        <button type="button" class="nova" (click)="cardapio.novaOpcao(grupo.id)">
+          <i class="ph-bold ph-plus"></i> Nova opção
+        </button>
+      </section>
+    }
+
+    <!-- Docinhos e salgados -->
+    <section class="caixa grupo largo">
+      <h2><i class="ph-bold ph-cookie"></i> Docinhos e salgados</h2>
+      <div class="avulsos-titulos">
+        <span>Produto</span><span>R$ cada</span><span>Vende de</span><span></span>
+      </div>
+      @for (produto of cardapio.avulsos(); track produto.id) {
+        <div class="avulso-linha" [class.pausada]="!ativo(produto.disponivel)">
+          <span class="avulso-nome">
+            <i class="ph-bold" [class]="produto.icone"></i> {{ produto.nome }}
+            <small>{{ produto.categoria }}</small>
+          </span>
+          <input
+            type="number"
+            min="0"
+            step="0.1"
+            aria-label="Preço de cada"
+            [value]="produto.precoUnitario"
+            (input)="cardapio.mudarAvulso(produto.id, { precoUnitario: numero($event) })"
+          />
+          <input
+            type="number"
+            min="1"
+            aria-label="Vende de quanto em quanto"
+            [value]="produto.pacote"
+            (input)="cardapio.mudarAvulso(produto.id, { pacote: numero($event) })"
+          />
+          <button
+            type="button"
+            class="chave"
+            [class.ligada]="ativo(produto.disponivel)"
+            [attr.aria-label]="ativo(produto.disponivel) ? 'Pausar produto' : 'Voltar a vender'"
+            (click)="cardapio.mudarAvulso(produto.id, { disponivel: !ativo(produto.disponivel) })"
+          >
+            <i class="ph-bold" [class]="ativo(produto.disponivel) ? 'ph-eye' : 'ph-eye-slash'"></i>
+          </button>
+        </div>
+      }
+    </section>
+  </div>
+</div>

@@ -16,11 +16,11 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border: 2px solid #e6d2c2;
+  border: 2px solid var(--linha-clara);
   border-radius: 16px;
 }
 .avulso.tem { border-color: var(--chocolate); background: var(--baunilha-clara); }
-.avulso__icone { font-size: 28px; }
+.avulso__icone { display: grid; place-items: center; width: 40px; height: 40px; background: var(--morango); border: 2px solid var(--chocolate); border-radius: 12px; font-size: 22px; }
 .avulso__info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .avulso__info small { color: var(--chocolate-suave); font-weight: 700; }
 

@@ -22,16 +22,15 @@
   align-self: center;
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 80px;
+  width: 96px;
+  height: 96px;
+  padding: 10px;
   background: var(--baunilha-clara);
   border: var(--contorno);
   border-radius: 50%;
-  font-size: 42px;
+  box-shadow: 0 4px 0 var(--chocolate);
 }
 
-h1 { text-align: center; font-size: 34px; color: #b8336a; }
+h1 { text-align: center; font-size: 34px; color: var(--rosa-escuro); }
 p { margin: -12px 0 4px; text-align: center; font-weight: 700; color: var(--chocolate-suave); }
 .campo__erro { margin: 0; text-align: left; }
-.link { text-align: center; font-weight: 700; color: var(--chocolate-suave); }
-.link:hover { color: var(--chocolate); }

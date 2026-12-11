@@ -1,18 +1,18 @@
 <section class="destaque caixa">
   <div class="destaque__texto">
-    <h1>Monte o bolo da sua festa 🎉</h1>
+    <h1>Monte o bolo da sua festa</h1>
     <p>
       Escolha tamanho, massa, recheio e decoração, veja o preço na hora e mande o pedido.
       Sem precisar esperar resposta no WhatsApp!
     </p>
     <div class="destaque__botoes">
-      <button class="botao" type="button" (click)="montarBolo()">🎂 Montar meu bolo</button>
+      <button class="botao" type="button" (click)="montarBolo()"><i class="ph-bold ph-cake"></i> Montar meu bolo</button>
       <button class="botao botao--secundario" type="button" (click)="soDocinhosESalgados()">
         Só docinhos e salgados
       </button>
     </div>
   </div>
-  <span class="destaque__bolo">🎂</span>
+  <img class="destaque__bolo" src="logo.svg" alt="" />
 </section>
 
 <section class="como-funciona">
@@ -25,7 +25,7 @@
 
 <div class="cardapio">
   <article class="caixa produto produto--bolo">
-    <span class="produto__icone">🎂</span>
+    <span class="produto__icone"><i class="ph-bold ph-cake"></i></span>
     <div>
       <h3>Bolos personalizados</h3>
       <p>De 15 a 30 cm. Você escolhe a massa, o recheio, a cobertura e a decoração.</p>
@@ -39,7 +39,7 @@
       <h3>{{ categoria }}</h3>
       @for (produto of produtosDa(categoria); track produto.id) {
         <div class="item">
-          <span>{{ produto.icone }} {{ produto.nome }}</span>
+          <span>{{ produto.nome }}</span>
           <span class="item__preco">{{ produto.precoUnitario | currency: 'BRL' }} <small>cada</small></span>
         </div>
       }

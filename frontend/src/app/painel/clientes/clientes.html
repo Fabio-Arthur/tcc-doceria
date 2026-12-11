@@ -1,0 +1,46 @@
+<div class="pagina">
+  <header>
+    <h1>Clientes</h1>
+    <p>Quem já fez pedido. Só aparece aqui no painel (dado de cliente não fica público).</p>
+  </header>
+
+  <label class="campo busca">
+    <span><i class="ph-bold ph-magnifying-glass"></i> Buscar por nome ou número</span>
+    <input #campoBusca type="search" placeholder="Digite..." (input)="busca.set(campoBusca.value)" />
+  </label>
+
+  <section class="lista">
+    @for (cliente of visiveis(); track cliente.whatsapp + cliente.nome) {
+      <article class="caixa cliente">
+        <div class="cliente__topo">
+          <span class="avatar">{{ cliente.nome.charAt(0) }}</span>
+          <div class="cliente__nome">
+            <strong>{{ cliente.nome }}</strong>
+            <span>{{ cliente.whatsapp || 'sem WhatsApp' }}</span>
+          </div>
+          @if (cliente.whatsapp) {
+            <a class="zap" [href]="linkWhatsapp(cliente.whatsapp)" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+              <i class="ph-bold ph-whatsapp-logo"></i>
+            </a>
+          }
+        </div>
+
+        <div class="numeros">
+          <div><span>Pedidos</span><strong>{{ cliente.pedidos.length }}</strong></div>
+          <div><span>Já gastou</span><strong>{{ cliente.totalGasto | currency: 'BRL' }}</strong></div>
+          <div><span>Último</span><strong>{{ paraData(cliente.ultimaData) | date: 'dd/MM' }}</strong></div>
+        </div>
+
+        <div class="pedidos">
+          @for (pedido of cliente.pedidos; track pedido.id) {
+            <a class="pedido-chip" [routerLink]="['/painel/pedidos', pedido.id]">
+              #{{ pedido.id }} · {{ paraData(pedido.data) | date: 'dd/MM' }}
+            </a>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="vazio">Nenhum cliente encontrado.</p>
+    }
+  </section>
+</div>

@@ -38,7 +38,7 @@ export interface ItemPedido {
 
 export interface Pedido {
   id: number;
-  dia: number; // dia de dezembro/2026 (exemplo)
+  data: string; // dia da entrega/retirada, no formato '2026-12-24'
   hora: string;
   cliente: string;
   whatsapp: string;
@@ -49,6 +49,19 @@ export interface Pedido {
   observacoes: string;
   sinalPago: boolean;
   situacao: Situacao;
+}
+
+/** Transforma '2026-12-24' numa data do JavaScript (no horário local, sem pular de dia) */
+export function paraData(texto: string): Date {
+  const [ano, mes, dia] = texto.split('-').map(Number);
+  return new Date(ano, mes - 1, dia);
+}
+
+/** Transforma uma data do JavaScript em '2026-12-24' */
+export function paraTexto(data: Date): string {
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const dia = String(data.getDate()).padStart(2, '0');
+  return `${data.getFullYear()}-${mes}-${dia}`;
 }
 
 /** Valor total = soma de (quantidade × preço) de cada item. */
@@ -64,13 +77,14 @@ export interface Opcao {
   nome: string;
   detalhe?: string; // ex.: "serve 20 pessoas"
   preco: number; // quanto essa escolha soma no preço (0 = incluso)
+  disponivel?: boolean; // a confeiteira pode pausar uma opção (ex.: acabou o morango)
 }
 
 /** Um grupo de opções em que o cliente escolhe UMA (ex.: Tamanho, Massa). */
 export interface GrupoDeOpcoes {
   id: string;
   titulo: string;
-  icone: string;
+  icone: string; // nome do ícone do Phosphor (ex.: 'ph-cake')
   opcoes: Opcao[];
 }
 
@@ -82,4 +96,5 @@ export interface ProdutoAvulso {
   categoria: 'Docinhos' | 'Salgados' | 'Outros';
   precoUnitario: number;
   pacote: number; // de quanto em quanto aumenta
+  disponivel?: boolean;
 }

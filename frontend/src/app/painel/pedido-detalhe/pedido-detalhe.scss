@@ -1,6 +1,6 @@
 .pagina { display: flex; flex-direction: column; gap: 20px; }
 
-.voltar { align-self: flex-start; font-weight: 800; color: var(--chocolate-suave); padding: 8px 0; }
+.voltar { display: flex; align-items: center; gap: 6px; align-self: flex-start; font-weight: 800; color: var(--chocolate-suave); padding: 8px 0; }
 .voltar:hover { color: var(--chocolate); }
 
 .topo {
@@ -31,7 +31,7 @@
   gap: 8px;
   padding: 10px 12px;
   background: var(--branco);
-  border: 2px solid #e6d2c2;
+  border: 2px solid var(--linha-clara);
   border-radius: 14px;
   font-weight: 700;
   font-size: 14px;
@@ -52,29 +52,32 @@
 }
 
 .aviso { margin: 0; padding: 14px 18px; border: var(--contorno); border-radius: 16px; font-weight: 700; }
-.aviso.cancelado { background: #f3d0d0; }
+.aviso.cancelado { display: flex; align-items: center; gap: 8px; background: #f3d0d0; }
 
 /* Duas colunas no PC, uma no celular */
 .grade { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
 .itens { flex: 3 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .coluna { flex: 2 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 
-.caixa h2 { font-size: 21px; margin-bottom: 4px; }
+.caixa h2 { display: flex; align-items: center; gap: 8px; font-size: 21px; margin-bottom: 4px; }
 .caixa p { margin: 0; }
 
-.item { padding: 12px 0; border-bottom: 2px dashed #f0dccb; }
+.item { padding: 12px 0; border-bottom: 2px dashed var(--linha-clara); }
 .item:last-of-type { border-bottom: none; }
 .item__topo { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; }
 .item__detalhes { margin: 6px 0 0; padding-left: 20px; color: var(--chocolate-suave); font-weight: 600; }
 .item__unitario { font-size: 13px; color: var(--chocolate-suave); font-weight: 700; }
 
-.nota { padding: 12px 14px; background: var(--creme); border: 2px solid #e6d2c2; border-radius: 14px; }
+.nota i { margin-right: 2px; }
+.nota { padding: 12px 14px; background: var(--creme); border: 2px solid var(--linha-clara); border-radius: 14px; }
 
 .coluna .caixa { display: flex; flex-direction: column; gap: 10px; }
 .data { font-family: var(--fonte-titulo); font-size: 19px; }
 .data::first-letter { text-transform: uppercase; } /* "sábado" → "Sábado" */
 .linha { display: flex; justify-content: space-between; font-size: 17px; }
-.sinal { padding: 8px 12px; border-radius: 12px; background: var(--baunilha-clara); font-weight: 800; }
+.local { display: flex; gap: 8px; align-items: flex-start; }
+.local i { margin-top: 3px; font-size: 20px; }
+.sinal { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; background: var(--baunilha-clara); font-weight: 800; }
 .sinal.pago { background: var(--menta); }
 
 .largo { width: 100%; }

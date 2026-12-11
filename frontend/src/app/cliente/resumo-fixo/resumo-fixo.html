@@ -8,9 +8,9 @@
       }
     </div>
     @if (podeAvancar()) {
-      <a class="botao" [routerLink]="proximo()">{{ textoBotao() }} →</a>
+      <a class="botao" [routerLink]="proximo()">{{ textoBotao() }} <i class="ph-bold ph-arrow-right"></i></a>
     } @else {
-      <button class="botao" type="button" disabled>{{ textoBotao() }} →</button>
+      <button class="botao" type="button" disabled>{{ textoBotao() }} <i class="ph-bold ph-arrow-right"></i></button>
     }
   </div>
 </div>

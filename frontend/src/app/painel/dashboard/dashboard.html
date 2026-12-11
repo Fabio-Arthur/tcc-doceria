@@ -1,9 +1,11 @@
 <div class="dashboard">
-  <!-- Cartões de resumo: o @for repete o cartão pra cada item da lista -->
+  <!-- Cartões de resumo do mês: o @for repete o cartão pra cada item da lista -->
   <section class="cartoes">
-    @for (cartao of cartoes; track cartao.titulo) {
+    @for (cartao of cartoes(); track cartao.titulo) {
       <div class="cartao">
-        <span class="cartao__icone" [style.background]="cartao.cor">{{ cartao.icone }}</span>
+        <span class="cartao__icone" [style.background]="cartao.cor">
+          <i class="ph-bold" [class]="cartao.icone"></i>
+        </span>
         <div>
           <span class="cartao__titulo">{{ cartao.titulo }}</span>
           <strong class="cartao__valor">{{ cartao.valor }}</strong>
@@ -15,7 +17,18 @@
   <div class="agenda">
     <!-- Calendário -->
     <section class="calendario">
-      <h2>Dezembro 2026</h2>
+      <div class="calendario__topo">
+        <h2 class="mes">{{ mesVisivel() | date: "MMMM 'de' y" }}</h2>
+        <div class="setas">
+          <button type="button" class="seta" aria-label="Mês anterior" (click)="mudarMes(-1)">
+            <i class="ph-bold ph-caret-left"></i>
+          </button>
+          <button type="button" class="hoje" (click)="voltarPraHoje()">Hoje</button>
+          <button type="button" class="seta" aria-label="Próximo mês" (click)="mudarMes(1)">
+            <i class="ph-bold ph-caret-right"></i>
+          </button>
+        </div>
+      </div>
 
       <div class="semana">
         @for (nome of nomesDaSemana; track nome) {
@@ -24,16 +37,17 @@
       </div>
 
       <div class="dias">
-        @for (item of dias; track $index) {
+        @for (item of dias(); track $index) {
           @if (item.dia === 0) {
             <span></span>
           } @else {
             <button
               type="button"
               class="dia"
-              [class.selecionado]="item.dia === diaSelecionado()"
+              [class.selecionado]="item.data === diaSelecionado()"
               [class.tem-pedido]="item.quantidade > 0"
-              (click)="selecionar(item.dia)"
+              [class.eh-hoje]="item.data === hoje"
+              (click)="selecionar(item.data)"
             >
               <span class="dia__numero">{{ item.dia }}</span>
               @if (item.quantidade > 0) {
@@ -47,28 +61,52 @@
       </div>
     </section>
 
-    <!-- Pedidos do dia clicado. Clicar num pedido abre o detalhe. -->
-    <section class="do-dia">
-      <h2>Dia {{ diaSelecionado() }}/12</h2>
+    <div class="lateral">
+      <!-- Pedidos do dia clicado. Clicar num pedido abre o detalhe. -->
+      <section class="do-dia">
+        <h2 class="titulo-dia">
+          {{ paraData(diaSelecionado()) | date: "EEEE, d/MM" }}
+          @if (diaSelecionado() === hoje) { <span class="etiqueta">hoje</span> }
+        </h2>
 
-      @for (pedido of pedidosDoDia(); track pedido.id) {
-        <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
-          <div class="pedido__topo">
-            <strong class="pedido__hora">{{ pedido.hora }}</strong>
-            <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
-              {{ nomeDaSituacao(pedido.situacao) }}
+        @for (pedido of pedidosDoDia(); track pedido.id) {
+          <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
+            <div class="pedido__topo">
+              <strong class="pedido__hora"><i class="ph-bold ph-clock"></i> {{ pedido.hora }}</strong>
+              <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
+                {{ nomeDaSituacao(pedido.situacao) }}
+              </span>
+            </div>
+            <span class="pedido__cliente">{{ pedido.cliente }}</span>
+            <span class="pedido__resumo">
+              {{ pedido.itens[0].nome }}@if (pedido.itens.length > 1) { e mais {{ pedido.itens.length - 1 }} }
             </span>
+            <div class="pedido__rodape">
+              <span>
+                <i class="ph-bold" [class]="pedido.entrega ? 'ph-truck' : 'ph-storefront'"></i>
+                {{ pedido.entrega ? 'Entrega' : 'Retirada' }}
+              </span>
+              <strong>{{ total(pedido) | currency: 'BRL' }}</strong>
+            </div>
+          </a>
+        } @empty {
+          <p class="vazio">Nenhum pedido neste dia.</p>
+        }
+      </section>
+
+      <!-- O que produzir nos próximos 7 dias -->
+      <section class="caixa producao">
+        <h2><i class="ph-bold ph-chef-hat"></i> Produzir nos próximos 7 dias</h2>
+        @for (item of producao(); track item.nome) {
+          <div class="producao__linha">
+            <span>{{ item.nome }}</span>
+            <strong>{{ item.quantidade }}</strong>
           </div>
-          <span class="pedido__cliente">{{ pedido.cliente }}</span>
-          <span class="pedido__resumo">{{ pedido.itens[0].nome }}@if (pedido.itens.length > 1) { + {{ pedido.itens.length - 1 }} item(ns)}</span>
-          <div class="pedido__rodape">
-            <span>{{ pedido.entrega ? '🚗 Entrega' : '🏠 Retirada' }}</span>
-            <strong>{{ total(pedido) | currency: 'BRL' }}</strong>
-          </div>
-        </a>
-      } @empty {
-        <p class="vazio">Nenhum pedido neste dia. Dia de descanso! 😴</p>
-      }
-    </section>
+        } @empty {
+          <p class="producao__vazio">Nada confirmado pra produzir nesta semana.</p>
+        }
+        <small>Só entram pedidos com o sinal pago.</small>
+      </section>
+    </div>
   </div>
 </div>

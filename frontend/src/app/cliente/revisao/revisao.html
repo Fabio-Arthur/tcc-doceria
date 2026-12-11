@@ -2,13 +2,13 @@
 
 @if (!pedido.temAlgo()) {
   <div class="caixa vazio">
-    <h1>Seu pedido está vazio 🙃</h1>
+    <h1>Seu pedido está vazio</h1>
     <p>Monte o bolo ou escolha docinhos e salgados primeiro.</p>
     <a class="botao" routerLink="/">Ver o cardápio</a>
   </div>
 } @else {
   <div class="titulo-tela">
-    <h1>Revise seu pedido 🧾</h1>
+    <h1>Revise seu pedido</h1>
     <p>Confira tudo e diga quando e onde quer receber.</p>
   </div>
 
@@ -21,7 +21,7 @@
       </div>
 
       @if (pedido.linhasDoBolo().length > 0) {
-        <h3>🎂 Bolo</h3>
+        <h3><i class="ph-bold ph-cake"></i> Bolo</h3>
         @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
           <div class="linha">
             <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
@@ -29,12 +29,12 @@
           </div>
         }
         @if (pedido.tema()) {
-          <p class="nota">🎨 Tema: {{ pedido.tema() }}</p>
+          <p class="nota"><i class="ph-bold ph-palette"></i> Tema: {{ pedido.tema() }}</p>
         }
       }
 
       @if (pedido.linhasAvulsas().length > 0) {
-        <h3>🍬 Docinhos e salgados</h3>
+        <h3><i class="ph-bold ph-cookie"></i> Docinhos e salgados</h3>
         @for (linha of pedido.linhasAvulsas(); track linha.nome) {
           <div class="linha">
             <span>{{ linha.titulo }} {{ linha.nome }}</span>
@@ -44,7 +44,7 @@
       }
 
       @if (pedido.observacoes()) {
-        <p class="nota">📝 {{ pedido.observacoes() }}</p>
+        <p class="nota"><i class="ph-bold ph-note-pencil"></i> {{ pedido.observacoes() }}</p>
       }
 
       <div class="contas">
@@ -84,10 +84,10 @@
         <span>Como quer receber?</span>
         <div class="escolha-dupla">
           <button type="button" class="opcao" [class.escolhida]="!pedido.entrega()" (click)="pedido.entrega.set(false)">
-            <span class="opcao__nome">🏠 Retirar</span>
+            <span class="opcao__nome"><i class="ph-bold ph-storefront"></i> Retirar</span>
           </button>
           <button type="button" class="opcao" [class.escolhida]="pedido.entrega()" (click)="pedido.entrega.set(true)">
-            <span class="opcao__nome">🚗 Entrega</span>
+            <span class="opcao__nome"><i class="ph-bold ph-truck"></i> Entrega</span>
           </button>
         </div>
       </div>
@@ -127,7 +127,7 @@
       <small class="dica">Pedidos com pelo menos {{ antecedencia }} dias de antecedência.</small>
 
       <button type="button" class="botao enviar" [disabled]="enviando()" (click)="enviar()">
-        {{ enviando() ? 'Enviando...' : 'Enviar pedido 🎉' }}
+        {{ enviando() ? 'Enviando...' : 'Enviar pedido' }}
       </button>
     </section>
   </div>

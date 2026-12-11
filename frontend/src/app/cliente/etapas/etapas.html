@@ -1,7 +1,9 @@
 <ol class="etapas">
   @for (nome of nomes; track nome; let numero = $index) {
     <li [class.feita]="numero + 1 < atual()" [class.atual]="numero + 1 === atual()">
-      <span class="bolinha">{{ numero + 1 < atual() ? '✓' : numero + 1 }}</span>
+      <span class="bolinha">
+        @if (numero + 1 < atual()) { <i class="ph-bold ph-check"></i> } @else { {{ numero + 1 }} }
+      </span>
       <span class="nome">{{ nome }}</span>
     </li>
   }
