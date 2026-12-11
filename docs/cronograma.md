@@ -58,39 +58,52 @@ as escolhas.
 de fora ser só acabamento.
 
 **Sábado e domingo · Lista de pedidos**
-- [ ] Criar a tela: `npx ng g c painel/pedidos`
-- [ ] Colocar a rota `/painel/pedidos` no `app.routes.ts`
-- [ ] Tirar os pedidos de exemplo do dashboard e guardar num lugar só, pra várias telas usarem:
+- [x] Criar a tela: `npx ng g c painel/pedidos`
+- [x] Colocar a rota `/painel/pedidos` no `app.routes.ts`
+- [x] Tirar os pedidos de exemplo do dashboard e guardar num lugar só, pra várias telas usarem:
       `npx ng g s painel/pedidos-exemplo`
-- [ ] Lista com filtro por situação (aguardando sinal, confirmado, em produção, pronto...)
-- [ ] Menu lateral virando link de verdade (`routerLink`) e mostrando onde estou
-- [ ] Testar no celular
+- [x] Lista com filtro por situação (aguardando sinal, confirmado, em produção, pronto...)
+- [x] Menu lateral virando link de verdade (`routerLink`) e mostrando onde estou
+- [x] Testar no celular
 
 **Segunda · Detalhe do pedido**
-- [ ] `npx ng g c painel/pedido-detalhe` + rota `/painel/pedidos/:id`
-- [ ] Mostrar tudo: itens (bolo, docinhos, salgados), massa, recheio, cobertura, decoração, tema,
+- [x] `npx ng g c painel/pedido-detalhe` + rota `/painel/pedidos/:id`
+- [x] Mostrar tudo: itens (bolo, docinhos, salgados), massa, recheio, cobertura, decoração, tema,
       entrega ou retirada (endereço), data e hora, preço de cada coisa, total, sinal pago ou não
-- [ ] Clicar num pedido (no dashboard ou na lista) abre o detalhe
-- [ ] Botões de situação só no visual (a função de verdade vem no TCC 2)
+- [x] Clicar num pedido (no dashboard ou na lista) abre o detalhe
+- [x] Botões de situação só no visual (a função de verdade vem no TCC 2)
 
 **Terça · Login da confeiteira (só o visual)**
-- [ ] `npx ng g c painel/login` + rota `/login`
-- [ ] Campos de e-mail e senha, botão "Entrar" que por enquanto só leva pro painel
-- [ ] Commit + push do painel
+- [x] `npx ng g c painel/login` + rota `/login`
+- [x] Campos de e-mail e senha, botão "Entrar" que por enquanto só leva pro painel
+- [x] Commit + push do painel
 
 **Quarta · Cliente: início e cardápio**
-- [ ] `npx ng g c cliente/inicio` + rota `/` (o cliente entra direto, sem conta)
-- [ ] Cardápio em cartões: bolos, doces, salgados (preços de exemplo)
+- [x] `npx ng g c cliente/inicio` + rota `/` (o cliente entra direto, sem conta)
+- [x] Cardápio em cartões: bolos, doces, salgados (preços de exemplo)
 
 **Quinta · Cliente: monte seu bolo, decoração e revisão**
-- [ ] `npx ng g c cliente/monte-seu-bolo`: tamanho, formato, massa, recheio, cobertura. Cada
+- [x] `npx ng g c cliente/monte-seu-bolo`: tamanho, formato, massa, recheio, cobertura. Cada
       opção mostra quanto soma no preço
-- [ ] Decoração, extras e observações
-- [ ] Revisão: nome, WhatsApp, entrega/retirada, data, subtotal e o aviso do sinal de 50%
-- [ ] Testar tudo no celular (o cliente usa principalmente celular)
-- [ ] Commit + push
+- [x] Decoração, extras e observações
+- [x] Revisão: nome, WhatsApp, entrega/retirada, data, subtotal e o aviso do sinal de 50%
+- [x] Testar tudo no celular (o cliente usa principalmente celular)
+- [x] Commit + push
 
 **Sexta (encontro):** mostrar o pedido de exemplo do começo ao fim e as telas do painel.
+
+**Feito no dia 11/12, depois da conversa com o Fabo** (painel primeiro, dois sistemas):
+- [x] Ícones de verdade (Phosphor) e logo de cupcake no lugar dos emojis
+- [x] Tirar os links entre o site do cliente e o painel (vão virar dois sistemas)
+- [x] Agenda abrindo no dia de hoje, com setas pra trocar de mês
+- [x] Quadro "produzir nos próximos 7 dias" (soma bolos, docinhos e salgados)
+- [x] Novo pedido: anotar pedido que chegou pelo WhatsApp
+- [x] Cardápio: mudar preço, pausar e criar opções
+- [x] Clientes: quem já pediu, quantas vezes e quanto gastou
+- [x] Botões do detalhe ("Recebi o sinal", "Marcar como pronto") mudando o pedido em todas as telas
+- [ ] Separar em dois projetos (cliente e painel), juntos, pra entender
+- [ ] Ler o código todo com calma (dia de estudo)
+- [ ] Mostrar o painel pra mãe e anotar o que ela achar
 
 ---
 

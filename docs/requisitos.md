@@ -47,6 +47,10 @@ Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela n
 | RF19 | Cliente deixa avaliação depois da entrega; avaliações aparecem no cardápio | board |
 | RF21 | IA pra ajudar o cliente a montar o pedido / tirar dúvidas | board |
 | RF22 | Várias confeitarias no mesmo sistema (cada uma com seu painel e link) | board |
+| RF23 | Prévia desenhada do bolo, mudando conforme o cliente escolhe (tamanho, formato, cobertura) | Fabo, 11/12 |
+| RF24 | Galeria com fotos de bolos que a mãe já fez, pra servir de referência ao cliente | Fabo, 11/12 |
+| RF25 | Observações separadas em campos (frase no bolo, restrições, cores...) em vez de um texto só | Fabo, 11/12 |
+| RF26 | Painel instalável como app no PC e no celular da mãe (PWA) | Fabo, 11/12 |
 
 ## Não funcionais
 
@@ -71,6 +75,14 @@ Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela n
 - **Pix com confirmação automática**: o objetivo do sistema é a mãe gastar menos tempo conversando e
   conferindo pagamento e mais tempo produzindo. O botão manual fica como plano B.
 - **Uma confeitaria só** (a da mãe) na entrega do TCC; várias confeitarias é trabalho futuro.
+- **Dois sistemas (11/12):** o site do cliente (aberto, pelo link do Instagram) e o painel da
+  confeiteira (fica no PC da mãe, com login). Não há link de um pro outro. Os dois usam a mesma API
+  e o mesmo banco. Separar deixa mais seguro (o site público nem tem o código do painel) e mais
+  simples pra cada um.
+- **Painel primeiro (11/12):** a mãe é quem mais usa. Ela testa o painel antes, e depois vem o
+  site do cliente.
+- **Pagar o sinal faz parte do pedido:** o pedido só entra na produção depois do sinal. No site do
+  cliente, o Pix do sinal tem que ficar bem claro como o passo final.
 
 ## Fora do escopo
 - Nota fiscal, app nas lojas (Play Store/App Store), conta com senha pro cliente, cálculo de frete.
