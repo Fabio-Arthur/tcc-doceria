@@ -21,7 +21,10 @@
   border: var(--contorno);
   border-radius: 20px;
   box-shadow: var(--sombra);
+  transition: transform 0.08s;
 }
+.cartao:hover { background: var(--baunilha-clara); }
+.cartao:active { transform: translateY(3px); }
 .cartao__icone {
   flex: none;
   display: grid;
@@ -227,4 +230,15 @@
   .dia { min-height: 52px; padding: 5px; border-radius: 10px; }
   .dia__numero { font-size: 15px; }
   .dia__palavra { display: none; }
+}
+
+/* Celular: a confeiteira só dá uma olhadinha rápida.
+   Por isso, primeiro os pedidos de hoje e o que produzir; depois os cartões e o calendário.
+   display: contents = a caixa .agenda "some" e os filhos dela entram direto na fila do .dashboard,
+   aí o "order" consegue mudar a ordem de todos. */
+@media (max-width: 860px) {
+  .agenda { display: contents; }
+  .lateral { order: 1; }
+  .cartoes { order: 2; }
+  .calendario { order: 3; }
 }

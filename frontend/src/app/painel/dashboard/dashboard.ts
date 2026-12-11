@@ -10,6 +10,7 @@ interface CartaoResumo {
   titulo: string;
   valor: string;
   cor: string; // cor do quadradinho do ícone
+  filtro: Record<string, string>; // filtro da lista de pedidos quando toca no cartão
 }
 
 /** Um quadradinho do calendário. data vazia ('') quer dizer "quadradinho vazio". */
@@ -59,15 +60,22 @@ export class Dashboard {
       .reduce((soma, p) => soma + (p.sinalPago ? totalDoPedido(p) / 2 : totalDoPedido(p)), 0);
 
     return [
-      { icone: 'ph-package', titulo: 'Pedidos no mês', valor: String(pedidos.length), cor: 'var(--morango)' },
-      { icone: 'ph-truck', titulo: 'Entregas', valor: String(entregas), cor: 'var(--menta)' },
-      { icone: 'ph-storefront', titulo: 'Retiradas', valor: String(pedidos.length - entregas), cor: 'var(--baunilha-clara)' },
-      { icone: 'ph-hourglass-medium', titulo: 'Aguardando sinal', valor: String(aguardando), cor: '#ffe8c2' },
+      { icone: 'ph-package', titulo: 'Pedidos no mês', valor: String(pedidos.length), cor: 'var(--morango)', filtro: {} },
+      { icone: 'ph-truck', titulo: 'Entregas', valor: String(entregas), cor: 'var(--menta)', filtro: {} },
+      { icone: 'ph-storefront', titulo: 'Retiradas', valor: String(pedidos.length - entregas), cor: 'var(--baunilha-clara)', filtro: {} },
+      {
+        icone: 'ph-hourglass-medium',
+        titulo: 'Aguardando sinal',
+        valor: String(aguardando),
+        cor: '#ffe8c2',
+        filtro: { situacao: 'aguardando-sinal' },
+      },
       {
         icone: 'ph-wallet',
         titulo: 'A receber',
         valor: aReceber.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
         cor: 'var(--lilas)',
+        filtro: {},
       },
     ];
   });

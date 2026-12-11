@@ -1,8 +1,9 @@
 <div class="dashboard">
-  <!-- Cartões de resumo do mês: o @for repete o cartão pra cada item da lista -->
+  <!-- Cartões de resumo do mês: o @for repete o cartão pra cada item da lista.
+       Tocar num cartão abre a lista de pedidos (já filtrada, no caso do "Aguardando sinal"). -->
   <section class="cartoes">
     @for (cartao of cartoes(); track cartao.titulo) {
-      <div class="cartao">
+      <a class="cartao" routerLink="/painel/pedidos" [queryParams]="cartao.filtro">
         <span class="cartao__icone" [style.background]="cartao.cor">
           <i class="ph-bold" [class]="cartao.icone"></i>
         </span>
@@ -10,7 +11,7 @@
           <span class="cartao__titulo">{{ cartao.titulo }}</span>
           <strong class="cartao__valor">{{ cartao.valor }}</strong>
         </div>
-      </div>
+      </a>
     }
   </section>
 
