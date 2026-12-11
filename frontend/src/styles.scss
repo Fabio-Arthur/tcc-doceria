@@ -31,3 +31,121 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--fonte-titulo); margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ----- Peças que se repetem em várias telas ----- */
+
+/* Caixa branca com contorno e sombra 3D */
+.caixa {
+  padding: 20px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+
+/* Botão principal (amarelo) e o secundário (branco) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;              /* bom pro dedo */
+  padding: 0 22px;
+  background: var(--baunilha);
+  color: var(--chocolate);
+  border: var(--contorno);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--chocolate);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.botao:hover { filter: brightness(1.04); }
+.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--chocolate); }
+.botao:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.botao--secundario { background: var(--branco); }
+
+/* Etiqueta redondinha (situação do pedido, por exemplo) */
+.etiqueta {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Campos de formulário */
+.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.campo input, .campo textarea, .campo select {
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: var(--contorno);
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 600;
+}
+.campo textarea { min-height: 96px; resize: vertical; }
+.campo input:focus, .campo textarea:focus, .campo select:focus {
+  outline: 3px solid var(--baunilha);
+  outline-offset: 2px;
+}
+.campo__erro { color: #b3261e; font-size: 14px; }
+
+/* ----- Telas de montar o pedido (cliente) ----- */
+
+/* Escolhas na esquerda, prévia do pedido na direita. No celular, a prévia some
+   (o subtotal já aparece na barra de baixo). */
+.montagem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+.montagem__escolhas { display: flex; flex-direction: column; gap: 20px; }
+@media (max-width: 900px) {
+  .montagem { grid-template-columns: minmax(0, 1fr); }
+  .montagem app-previa { display: none; }
+}
+
+.titulo-tela h1 { font-size: 30px; }
+.titulo-tela p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
+
+/* Grupo de botões em que se escolhe um (tamanho, massa, recheio...) */
+.grupo h2 { font-size: 21px; margin-bottom: 12px; }
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 14px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 2px solid #e6d2c2;
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.opcao:hover { border-color: var(--chocolate); background: var(--baunilha-clara); }
+.opcao.escolhida {
+  background: var(--baunilha);
+  border: var(--contorno);
+  box-shadow: 0 3px 0 var(--chocolate);
+}
+.opcao__nome { font-weight: 800; font-size: 16px; }
+.opcao__detalhe { font-size: 13px; color: var(--chocolate-suave); font-weight: 600; }
+.opcao__preco { font-size: 14px; font-weight: 800; color: #2e7d55; }

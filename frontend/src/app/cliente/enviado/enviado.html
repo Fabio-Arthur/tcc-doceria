@@ -1,0 +1,35 @@
+@if (pedido.codigoEnviado()) {
+  <div class="caixa pronto">
+    <span class="festa">🎉</span>
+    <h1>Pedido enviado!</h1>
+    <p class="codigo">Código do pedido: <strong>{{ pedido.codigoEnviado() }}</strong></p>
+
+    <div class="passo-sinal">
+      <h2>Falta só o sinal</h2>
+      <p>
+        Pra confirmar, pague o sinal de <strong>{{ pedido.totalEnviado() / 2 | currency: 'BRL' }}</strong>
+        (50% de {{ pedido.totalEnviado() | currency: 'BRL' }}) no Pix.
+        Assim que o pagamento cair, o pedido é confirmado e entra na agenda da confeiteira.
+      </p>
+
+      <!-- O Pix de verdade (QR code gerado pela API) chega no TCC 2 -->
+      <div class="pix">
+        <div class="pix__qr">QR code<br />do Pix</div>
+        <div class="pix__texto">
+          <strong>Pix copia e cola</strong>
+          <code>00020126...exemplo</code>
+          <small>Demonstração: o Pix de verdade vem na próxima etapa do projeto.</small>
+        </div>
+      </div>
+    </div>
+
+    <p class="resto">O restante ({{ pedido.totalEnviado() / 2 | currency: 'BRL' }}) é pago na entrega ou na retirada.</p>
+
+    <button type="button" class="botao" (click)="fazerOutro()">Fazer outro pedido</button>
+  </div>
+} @else {
+  <div class="caixa pronto">
+    <h1>Nenhum pedido enviado ainda</h1>
+    <a class="botao" routerLink="/">Ver o cardápio</a>
+  </div>
+}

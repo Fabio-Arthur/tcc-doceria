@@ -1,6 +1,45 @@
 import { Routes } from '@angular/router';
+import { Enviado } from './cliente/enviado/enviado';
+import { Extras } from './cliente/extras/extras';
+import { Inicio } from './cliente/inicio/inicio';
+import { LayoutCliente } from './cliente/layout-cliente/layout-cliente';
+import { MonteSeuBolo } from './cliente/monte-seu-bolo/monte-seu-bolo';
+import { Revisao } from './cliente/revisao/revisao';
 import { Dashboard } from './painel/dashboard/dashboard';
+import { LayoutPainel } from './painel/layout-painel/layout-painel';
+import { Login } from './painel/login/login';
+import { PedidoDetalhe } from './painel/pedido-detalhe/pedido-detalhe';
+import { Pedidos } from './painel/pedidos/pedidos';
 
+// O "mapa" do site: cada endereço abre uma tela.
+// children = telas que aparecem DENTRO da moldura (no <router-outlet /> dela).
 export const routes: Routes = [
-    { path: 'painel', component: Dashboard}
+  // Cliente (sem login): entra pelo link do Instagram
+  {
+    path: '',
+    component: LayoutCliente,
+    children: [
+      { path: '', component: Inicio, title: 'Confeite-se' },
+      { path: 'pedido/bolo', component: MonteSeuBolo, title: 'Monte seu bolo · Confeite-se' },
+      { path: 'pedido/extras', component: Extras, title: 'Decoração e extras · Confeite-se' },
+      { path: 'pedido/revisao', component: Revisao, title: 'Revisão · Confeite-se' },
+      { path: 'pedido/enviado', component: Enviado, title: 'Pedido enviado · Confeite-se' },
+    ],
+  },
+
+  // Confeiteira
+  { path: 'login', component: Login, title: 'Entrar · Confeite-se' },
+  {
+    path: 'painel',
+    component: LayoutPainel,
+    // No TCC 2 entra aqui um "porteiro" (guard) que só deixa passar quem fez login
+    children: [
+      { path: '', component: Dashboard, title: 'Painel · Confeite-se' },
+      { path: 'pedidos', component: Pedidos, title: 'Pedidos · Confeite-se' },
+      { path: 'pedidos/:id', component: PedidoDetalhe, title: 'Pedido · Confeite-se' },
+    ],
+  },
+
+  // Endereço que não existe: volta pro início
+  { path: '**', redirectTo: '' },
 ];

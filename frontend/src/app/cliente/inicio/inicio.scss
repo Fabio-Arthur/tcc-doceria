@@ -1,0 +1,69 @@
+:host { display: flex; flex-direction: column; gap: 24px; }
+
+.destaque {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  background: var(--morango);
+}
+.destaque__texto { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.destaque h1 { font-size: 36px; line-height: 1.1; }
+.destaque p { margin: 0; font-size: 17px; font-weight: 600; max-width: 520px; }
+.destaque__botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.destaque__bolo { font-size: 110px; line-height: 1; }
+
+.como-funciona { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--branco);
+  border: 2px solid var(--chocolate);
+  border-radius: 16px;
+  font-weight: 700;
+}
+.passo strong {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--baunilha);
+  border: 2px solid var(--chocolate);
+  border-radius: 50%;
+  font-family: var(--fonte-titulo);
+}
+
+.secao { font-size: 28px; }
+
+.cardapio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+.produto--bolo {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--baunilha-clara);
+}
+.produto--bolo > div { flex: 1; }
+.produto h3, .categoria h3 { font-size: 22px; }
+.produto p { margin: 4px 0 0; font-weight: 600; }
+.produto__icone { font-size: 52px; }
+.produto__preco { color: #2e7d55; font-weight: 800 !important; }
+
+.categoria { display: flex; flex-direction: column; gap: 8px; }
+.item { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; padding: 6px 0; border-bottom: 2px dashed #f0dccb; }
+.item__preco { flex: none; color: #2e7d55; }
+.item__preco small { color: var(--chocolate-suave); }
+.minimo { color: var(--chocolate-suave); font-weight: 700; }
+
+@media (max-width: 560px) {
+  .destaque { padding: 20px; }
+  .destaque h1 { font-size: 28px; }
+  .destaque__bolo { display: none; }
+  .destaque__botoes .botao { flex: 1 1 100%; }
+  .produto--bolo { flex-wrap: wrap; }
+  .produto--bolo .botao { flex: 1 1 100%; }
+}

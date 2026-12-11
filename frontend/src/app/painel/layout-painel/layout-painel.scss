@@ -1,0 +1,73 @@
+/* Layout: menu na esquerda, conteúdo na direita. */
+.painel {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+.menu {
+  flex: none;
+  width: 240px;
+  align-self: flex-start;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+.marca { display: flex; flex-direction: column; }
+.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 24px; color: #b8336a; }
+.marca__sub { font-size: 13px; font-weight: 700; color: var(--chocolate-suave); }
+
+nav { display: flex; flex-direction: column; gap: 8px; }
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;            /* bom pro dedo */
+  padding: 0 14px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 17px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+nav a:hover { background: var(--baunilha-clara); }
+nav a.ativo { background: var(--baunilha); border-color: var(--chocolate); box-shadow: 0 4px 0 var(--chocolate); }
+nav a.sair { color: var(--chocolate-suave); }
+nav a.em-breve { color: #a08878; cursor: default; }
+nav a.em-breve:hover { background: none; }
+nav a small { font-family: var(--fonte-texto); font-size: 11px; font-weight: 800; }
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Celular/tablet: menu vira uma barra em cima, que rola pro lado */
+@media (max-width: 860px) {
+  .painel { flex-direction: column; gap: 16px; padding: 12px; }
+  .menu {
+    position: static;
+    width: auto;
+    align-self: stretch;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 20px;
+  }
+  .marca__sub { display: none; }
+  .marca__nome { font-size: 20px; white-space: nowrap; }
+  nav { flex-direction: row; overflow-x: auto; gap: 4px; }
+  nav a { min-height: 44px; padding: 0 10px; font-size: 15px; }
+  nav a.em-breve { display: none; }
+}

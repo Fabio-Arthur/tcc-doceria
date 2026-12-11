@@ -1,0 +1,54 @@
+<app-etapas [atual]="1" />
+
+<div class="montagem">
+  <div class="montagem__escolhas">
+    <div class="titulo-tela">
+      <h1>Monte seu bolo 🎂</h1>
+      <p>Escolha uma opção de cada. O preço vai mudando conforme você escolhe.</p>
+    </div>
+
+    <!-- Um bloco pra cada grupo (tamanho, formato, massa, recheio, cobertura) -->
+    @for (grupo of grupos; track grupo.id) {
+      <section class="caixa grupo">
+        <h2>{{ grupo.icone }} {{ grupo.titulo }}</h2>
+        <div class="opcoes">
+          @for (opcao of grupo.opcoes; track opcao.id) {
+            <button
+              type="button"
+              class="opcao"
+              [class.escolhida]="pedido.escolhida(grupo)?.id === opcao.id"
+              (click)="pedido.escolher(grupo, opcao)"
+            >
+              <span class="opcao__nome">{{ opcao.nome }}</span>
+              @if (opcao.detalhe) {
+                <span class="opcao__detalhe">{{ opcao.detalhe }}</span>
+              }
+              <!-- O tamanho mostra o preço do bolo; o resto mostra quanto SOMA -->
+              <span class="opcao__preco">
+                @if (grupo.id === 'tamanho') {
+                  {{ opcao.preco | currency: 'BRL' }}
+                } @else if (opcao.preco === 0) {
+                  incluso
+                } @else {
+                  + {{ opcao.preco | currency: 'BRL' }}
+                }
+              </span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <button type="button" class="botao botao--secundario" (click)="naoQueroBolo()">
+      Não quero bolo, só docinhos e salgados
+    </button>
+  </div>
+
+  <app-previa />
+</div>
+
+<app-resumo-fixo
+  proximo="/pedido/extras"
+  [podeAvancar]="pedido.boloCompleto()"
+  dica="Escolha uma opção de cada"
+/>

@@ -1,0 +1,99 @@
+<app-etapas [atual]="2" />
+
+<div class="montagem">
+  <div class="montagem__escolhas">
+    <div class="titulo-tela">
+      <h1>Decoração e extras ✨</h1>
+      <p>{{ pedido.querBolo() ? 'Deixe o bolo do seu jeito e adicione docinhos e salgados.' : 'Escolha os docinhos e salgados.' }}</p>
+    </div>
+
+    @if (pedido.querBolo()) {
+      @if (!pedido.boloCompleto()) {
+        <p class="aviso">
+          Falta escolher algumas opções do bolo.
+          <a routerLink="/pedido/bolo">Voltar pro bolo</a>
+        </p>
+      }
+
+      <!-- Decoração: escolhe uma -->
+      <section class="caixa grupo">
+        <h2>{{ decoracoes.icone }} {{ decoracoes.titulo }}</h2>
+        <div class="opcoes">
+          @for (opcao of decoracoes.opcoes; track opcao.id) {
+            <button
+              type="button"
+              class="opcao"
+              [class.escolhida]="pedido.decoracao() === opcao.id"
+              (click)="pedido.escolher(decoracoes, opcao)"
+            >
+              <span class="opcao__nome">{{ opcao.nome }}</span>
+              <span class="opcao__detalhe">{{ opcao.detalhe }}</span>
+              <span class="opcao__preco">{{ opcao.preco === 0 ? 'incluso' : '+ ' + (opcao.preco | currency: 'BRL') }}</span>
+            </button>
+          }
+        </div>
+
+        <!-- O campo do tema só aparece se escolheu "Tema personalizado" -->
+        @if (pedido.decoracao() === 'tema') {
+          <label class="campo tema">
+            <span>Qual o tema?</span>
+            <input
+              type="text"
+              placeholder="Ex.: dinossauros, Frozen, time de futebol..."
+              [value]="pedido.tema()"
+              (input)="pedido.tema.set(texto($event))"
+            />
+          </label>
+        }
+      </section>
+    } @else {
+      <button type="button" class="botao botao--secundario" (click)="queroBoloTambem()">🎂 Quero um bolo também</button>
+    }
+
+    <!-- Docinhos e salgados: botões de + e − -->
+    <section class="caixa grupo">
+      <h2>🍬 Docinhos e salgados</h2>
+      <div class="avulsos">
+        @for (produto of produtos; track produto.id) {
+          <div class="avulso" [class.tem]="quantidadeDe(produto.id) > 0">
+            <span class="avulso__icone">{{ produto.icone }}</span>
+            <div class="avulso__info">
+              <strong>{{ produto.nome }}</strong>
+              <small>{{ produto.precoUnitario | currency: 'BRL' }} cada · de {{ produto.pacote }} em {{ produto.pacote }}</small>
+            </div>
+            <div class="contador">
+              <button
+                type="button"
+                aria-label="Tirar"
+                [disabled]="quantidadeDe(produto.id) === 0"
+                (click)="pedido.mudarQuantidade(produto, -1)"
+              >−</button>
+              <span>{{ quantidadeDe(produto.id) }}</span>
+              <button type="button" aria-label="Adicionar" (click)="pedido.mudarQuantidade(produto, 1)">+</button>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="caixa grupo">
+      <label class="campo">
+        <span>📝 Observações (opcional)</span>
+        <textarea
+          placeholder="Ex.: escrever 'Parabéns, Ana!' no bolo, sem lactose..."
+          [value]="pedido.observacoes()"
+          (input)="pedido.observacoes.set(texto($event))"
+        ></textarea>
+      </label>
+    </section>
+  </div>
+
+  <app-previa />
+</div>
+
+<app-resumo-fixo
+  proximo="/pedido/revisao"
+  textoBotao="Revisar pedido"
+  [podeAvancar]="pedido.temAlgo()"
+  [dica]="pedido.querBolo() ? 'Termine de montar o bolo' : 'Escolha pelo menos um item'"
+/>

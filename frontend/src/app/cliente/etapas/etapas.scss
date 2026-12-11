@@ -1,0 +1,38 @@
+.etapas {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--branco);
+  border: 2px solid #e6d2c2;
+  border-radius: 14px;
+  font-weight: 700;
+  color: #a08878;
+}
+li.feita { border-color: var(--chocolate); color: var(--chocolate); background: var(--menta); }
+li.atual { border: var(--contorno); color: var(--chocolate); background: var(--baunilha); box-shadow: 0 3px 0 var(--chocolate); }
+.bolinha {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--branco);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--fonte-titulo);
+}
+/* Celular: só a etapa atual mostra o nome */
+@media (max-width: 560px) {
+  li { flex: none; }
+  li.atual { flex: 1; }
+  li:not(.atual) .nome { display: none; }
+}

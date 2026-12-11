@@ -1,0 +1,22 @@
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--branco);
+  border-top: var(--contorno);
+}
+.barra__dentro {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.valores { display: flex; flex-direction: column; }
+.valores span { font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
+.valores strong { font-family: var(--fonte-titulo); font-size: 26px; line-height: 1.1; }
+.valores small { font-weight: 700; color: #a0522d; }

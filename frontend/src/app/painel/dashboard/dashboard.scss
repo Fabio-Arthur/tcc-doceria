@@ -1,70 +1,22 @@
-/* Layout: menu na esquerda, conteúdo na direita. No celular, um embaixo do outro. */
-.painel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 24px;
-  min-height: 100vh;
-}
-
-/* ----- Menu ----- */
-.menu {
-  flex: 1 1 220px;
-  max-width: 260px;
-  align-self: flex-start;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 20px;
-  background: var(--branco);
-  border: var(--contorno);
-  border-radius: 24px;
-  box-shadow: var(--sombra);
-}
-.marca { display: flex; flex-direction: column; }
-.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 24px; color: #b8336a; }
-.marca__sub { font-size: 13px; font-weight: 700; color: var(--chocolate-suave); }
-
-nav { display: flex; flex-direction: column; gap: 8px; }
-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 48px;            /* bom pro dedo */
-  padding: 0 16px;
-  border: 3px solid transparent;
-  border-radius: 14px;
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  font-size: 17px;
-  cursor: pointer;
-}
-nav a:hover { background: var(--baunilha-clara); }
-nav a.ativo { background: var(--baunilha); border-color: var(--chocolate); box-shadow: 0 4px 0 var(--chocolate); }
-nav a.sair { color: var(--chocolate-suave); }
-
-/* ----- Conteúdo ----- */
-.conteudo {
-  flex: 999 1 560px;
-  min-width: 0;
+/* O menu agora fica na moldura do painel (layout-painel). Aqui é só o miolo. */
+.dashboard {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-header h1 { font-size: 34px; }
-header p { margin: 4px 0 0; font-size: 17px; color: var(--chocolate-suave); }
-header strong { color: var(--chocolate); }
 
 /* ----- Cartões ----- */
 .cartoes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* quantos couberem por linha */
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); /* quantos couberem por linha */
   gap: 18px;
 }
 .cartao {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
+  flex-direction: column;   /* ícone em cima, texto embaixo: o valor cabe inteiro */
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 18px;
   background: var(--branco);
   border: var(--contorno);
   border-radius: 20px;
@@ -81,7 +33,8 @@ header strong { color: var(--chocolate); }
   font-size: 24px;
 }
 .cartao__titulo { display: block; font-size: 14px; font-weight: 700; color: var(--chocolate-suave); }
-.cartao__valor { display: block; font-family: var(--fonte-titulo); font-size: 28px; line-height: 1.1; }
+.cartao > div { min-width: 0; }
+.cartao__valor { display: block; font-family: var(--fonte-titulo); font-size: 26px; line-height: 1.1; white-space: nowrap; }
 
 /* ----- Agenda: calendário + pedidos do dia, lado a lado (no celular, empilha) ----- */
 .agenda {
@@ -133,6 +86,7 @@ header strong { color: var(--chocolate); }
   color: inherit;
   cursor: pointer;
   transition: transform 0.08s;
+  container-type: inline-size; /* deixa a bolinha saber a largura do quadradinho */
 }
 .dia:hover { background: var(--baunilha-clara); }
 .dia.tem-pedido { background: var(--creme); border-color: var(--chocolate); }
@@ -157,6 +111,11 @@ header strong { color: var(--chocolate); }
   text-overflow: ellipsis;
 }
 
+/* Quadradinho estreito: a bolinha mostra só o número ("3" em vez de "3 pedidos") */
+@container (max-width: 100px) {
+  .dia__palavra { display: none; }
+}
+
 /* ----- Pedidos do dia ----- */
 .do-dia {
   flex: 1 1 280px;
@@ -176,7 +135,10 @@ header strong { color: var(--chocolate); }
   border: var(--contorno);
   border-radius: 20px;
   box-shadow: 0 5px 0 var(--chocolate);
+  transition: transform 0.08s;
 }
+.pedido:hover { background: var(--baunilha-clara); }
+.pedido:active { transform: translateY(3px); }
 .pedido__topo, .pedido__rodape {
   display: flex;
   align-items: center;
@@ -184,14 +146,6 @@ header strong { color: var(--chocolate); }
   gap: 8px;
 }
 .pedido__hora { font-family: var(--fonte-titulo); font-size: 20px; }
-.pedido__situacao {
-  padding: 3px 12px;
-  border: 2px solid var(--chocolate);
-  border-radius: 999px;
-  background: var(--lilas);
-  font-size: 13px;
-  font-weight: 800;
-}
 .pedido__cliente { font-weight: 800; font-size: 17px; }
 .pedido__resumo { color: var(--chocolate-suave); }
 .pedido__rodape { padding-top: 8px; border-top: 2px dashed #f0dccb; font-weight: 700; }
@@ -205,4 +159,18 @@ header strong { color: var(--chocolate); }
   border-radius: 20px;
   color: var(--chocolate-suave);
   font-weight: 700;
+}
+
+/* Celular: calendário mais compacto (só o número de pedidos na bolinha) */
+@media (max-width: 560px) {
+  .cartoes { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cartao { gap: 8px; padding: 14px; }
+  .cartao:last-child { grid-column: 1 / -1; } /* "A receber" ocupa a linha toda */
+  .cartao__icone { width: 42px; height: 42px; font-size: 20px; }
+  .cartao__valor { font-size: 20px; }
+  .calendario { padding: 14px; }
+  .semana, .dias { gap: 4px; }
+  .dia { min-height: 52px; padding: 5px; border-radius: 10px; }
+  .dia__numero { font-size: 15px; }
+  .dia__palavra { display: none; }
 }

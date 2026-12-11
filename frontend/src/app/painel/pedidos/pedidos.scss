@@ -1,0 +1,99 @@
+.pagina { display: flex; flex-direction: column; gap: 20px; }
+
+header h1 { font-size: 34px; }
+header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
+
+.busca { max-width: 420px; }
+
+/* Botões de filtro: rolam pro lado no celular */
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.filtro span {
+  padding: 0 8px;
+  background: var(--branco);
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  font-size: 13px;
+}
+.filtro.ativo { box-shadow: 0 4px 0 var(--chocolate); }
+
+.lista { display: flex; flex-direction: column; gap: 14px; }
+
+.pedido {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--chocolate);
+  transition: transform 0.08s;
+}
+.pedido:hover { background: var(--baunilha-clara); }
+.pedido:active { transform: translateY(3px); }
+
+.pedido__data {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 72px;
+  padding: 8px 4px;
+  background: var(--morango);
+  border: 2px solid var(--chocolate);
+  border-radius: 14px;
+}
+.pedido__data strong { font-family: var(--fonte-titulo); font-size: 20px; }
+.pedido__data span { font-size: 14px; font-weight: 700; }
+
+.pedido__meio { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pedido__cliente { font-weight: 800; font-size: 18px; }
+.pedido__resumo { color: var(--chocolate-suave); }
+.pedido__tipo { font-size: 14px; font-weight: 700; }
+
+.pedido__fim { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.pedido__valor { font-family: var(--fonte-titulo); font-size: 20px; }
+.pedido__sinal { font-size: 13px; font-weight: 800; color: #a0522d; }
+.pedido__sinal.pago { color: #2e7d55; }
+
+.vazio {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  border: 3px dashed #c9ad9a;
+  border-radius: 20px;
+  color: var(--chocolate-suave);
+  font-weight: 700;
+}
+
+/* Celular: as informações da direita descem pra baixo */
+@media (max-width: 560px) {
+  .pedido { flex-wrap: wrap; gap: 12px; }
+  .pedido__data { width: 60px; }
+  .pedido__fim {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 2px dashed #f0dccb;
+  }
+}

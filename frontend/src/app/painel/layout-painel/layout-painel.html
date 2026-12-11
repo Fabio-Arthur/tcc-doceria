@@ -1,0 +1,21 @@
+<div class="painel">
+  <!-- Menu: no PC fica na esquerda; no celular vira uma barra em cima -->
+  <aside class="menu">
+    <div class="marca">
+      <span class="marca__nome">Confeite-se</span>
+      <span class="marca__sub">Painel da confeiteira</span>
+    </div>
+    <nav>
+      <!-- routerLinkActive pinta o link da tela em que a gente está -->
+      <a routerLink="/painel" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">📅 Dashboard</a>
+      <a routerLink="/painel/pedidos" routerLinkActive="ativo">📦 Pedidos</a>
+      <a class="em-breve" title="Chega no TCC 2">🍰 Cardápio <small>em breve</small></a>
+      <a class="em-breve" title="Chega no TCC 2">👥 Clientes <small>em breve</small></a>
+      <a class="sair" routerLink="/login">🚪 Sair</a>
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+    <router-outlet />
+  </main>
+</div>

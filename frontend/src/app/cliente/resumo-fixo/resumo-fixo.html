@@ -1,0 +1,16 @@
+<div class="barra">
+  <div class="barra__dentro">
+    <div class="valores">
+      <span>Subtotal</span>
+      <strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong>
+      @if (!podeAvancar() && dica()) {
+        <small>{{ dica() }}</small>
+      }
+    </div>
+    @if (podeAvancar()) {
+      <a class="botao" [routerLink]="proximo()">{{ textoBotao() }} →</a>
+    } @else {
+      <button class="botao" type="button" disabled>{{ textoBotao() }} →</button>
+    }
+  </div>
+</div>

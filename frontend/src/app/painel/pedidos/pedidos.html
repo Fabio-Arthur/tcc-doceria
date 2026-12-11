@@ -1,0 +1,61 @@
+<div class="pagina">
+  <header>
+    <h1>Pedidos</h1>
+    <p>Todos os pedidos de dezembro. Clique num pedido pra ver tudo dele.</p>
+  </header>
+
+  <!-- Busca por nome: a cada letra digitada, guarda no signal "busca" -->
+  <label class="campo busca">
+    <span>🔎 Buscar cliente</span>
+    <input #campoBusca type="search" placeholder="Digite o nome..." (input)="busca.set(campoBusca.value)" />
+  </label>
+
+  <!-- Filtro por situação: cada botão muda o ?situacao= do endereço -->
+  <nav class="filtros">
+    <a class="filtro" [class.ativo]="filtro() === 'todos'" routerLink="." [queryParams]="{}">
+      Todos <span>{{ quantos('todos') }}</span>
+    </a>
+    @for (situacao of situacoes; track situacao.id) {
+      <a
+        class="filtro"
+        [class.ativo]="filtro() === situacao.id"
+        routerLink="."
+        [queryParams]="{ situacao: situacao.id }"
+        [style.background]="filtro() === situacao.id ? 'var(--baunilha)' : situacao.cor"
+      >
+        {{ situacao.nome }} <span>{{ quantos(situacao.id) }}</span>
+      </a>
+    }
+  </nav>
+
+  <section class="lista">
+    @for (pedido of pedidosVisiveis(); track pedido.id) {
+      <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
+        <div class="pedido__data">
+          <strong>{{ pedido.dia }}/12</strong>
+          <span>{{ pedido.hora }}</span>
+        </div>
+        <div class="pedido__meio">
+          <span class="pedido__cliente">{{ pedido.cliente }}</span>
+          <span class="pedido__resumo">
+            @for (item of pedido.itens; track $index) {
+              {{ item.quantidade > 1 ? item.quantidade + ' ' : '' }}{{ item.nome }}@if (!$last) {, }
+            }
+          </span>
+          <span class="pedido__tipo">{{ pedido.entrega ? '🚗 Entrega' : '🏠 Retirada' }}</span>
+        </div>
+        <div class="pedido__fim">
+          <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
+            {{ nomeDaSituacao(pedido.situacao) }}
+          </span>
+          <strong class="pedido__valor">{{ total(pedido) | currency: 'BRL' }}</strong>
+          <span class="pedido__sinal" [class.pago]="pedido.sinalPago">
+            {{ pedido.sinalPago ? '✅ Sinal pago' : '⏳ Sinal pendente' }}
+          </span>
+        </div>
+      </a>
+    } @empty {
+      <p class="vazio">Nenhum pedido encontrado com esse filtro. 🤷</p>
+    }
+  </section>
+</div>

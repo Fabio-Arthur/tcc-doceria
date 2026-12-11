@@ -1,94 +1,74 @@
-<div class="painel">
-  <!-- Menu lateral -->
-  <aside class="menu">
-    <div class="marca">
-      <span class="marca__nome">Confeite-se</span>
-      <span class="marca__sub">Painel da confeiteira</span>
-    </div>
-    <nav>
-      <a class="ativo">Dashboard</a>
-      <a>Pedidos</a>
-      <a>Cardápio</a>
-      <a>Clientes</a>
-      <a>Aguardando Sinal</a>
-      <a class="sair">Sair</a>
-    </nav>
-  </aside>
-
-  <!-- Conteúdo principal -->
-  <main class="conteudo">
-    <header>
-      <h1>Bom dia! 👋</h1>
-      <p>Você tem <strong>17 pedidos</strong> confirmados em dezembro.</p>
-    </header>
-
-    <!-- Cartões de resumo: o @for repete o cartão pra cada item da lista -->
-    <section class="cartoes">
-      @for (cartao of cartoes; track cartao.titulo) {
-        <div class="cartao">
-          <span class="cartao__icone" [style.background]="cartao.cor">{{ cartao.icone }}</span>
-          <div>
-            <span class="cartao__titulo">{{ cartao.titulo }}</span>
-            <strong class="cartao__valor">{{ cartao.valor }}</strong>
-          </div>
+<div class="dashboard">
+  <!-- Cartões de resumo: o @for repete o cartão pra cada item da lista -->
+  <section class="cartoes">
+    @for (cartao of cartoes; track cartao.titulo) {
+      <div class="cartao">
+        <span class="cartao__icone" [style.background]="cartao.cor">{{ cartao.icone }}</span>
+        <div>
+          <span class="cartao__titulo">{{ cartao.titulo }}</span>
+          <strong class="cartao__valor">{{ cartao.valor }}</strong>
         </div>
-      }
+      </div>
+    }
+  </section>
+
+  <div class="agenda">
+    <!-- Calendário -->
+    <section class="calendario">
+      <h2>Dezembro 2026</h2>
+
+      <div class="semana">
+        @for (nome of nomesDaSemana; track nome) {
+          <span>{{ nome }}</span>
+        }
+      </div>
+
+      <div class="dias">
+        @for (item of dias; track $index) {
+          @if (item.dia === 0) {
+            <span></span>
+          } @else {
+            <button
+              type="button"
+              class="dia"
+              [class.selecionado]="item.dia === diaSelecionado()"
+              [class.tem-pedido]="item.quantidade > 0"
+              (click)="selecionar(item.dia)"
+            >
+              <span class="dia__numero">{{ item.dia }}</span>
+              @if (item.quantidade > 0) {
+                <span class="dia__qtd">
+                  {{ item.quantidade }}<span class="dia__palavra"> {{ item.quantidade === 1 ? 'pedido' : 'pedidos' }}</span>
+                </span>
+              }
+            </button>
+          }
+        }
+      </div>
     </section>
 
-    <div class="agenda">
-      <!-- Calendário -->
-      <section class="calendario">
-        <h2>Dezembro 2026</h2>
+    <!-- Pedidos do dia clicado. Clicar num pedido abre o detalhe. -->
+    <section class="do-dia">
+      <h2>Dia {{ diaSelecionado() }}/12</h2>
 
-        <div class="semana">
-          @for (nome of nomesDaSemana; track nome) {
-            <span>{{ nome }}</span>
-          }
-        </div>
-
-        <div class="dias">
-          @for (item of dias; track $index) {
-            @if (item.dia === 0) {
-              <span></span>
-            } @else {
-              <button
-                type="button"
-                class="dia"
-                [class.selecionado]="item.dia === diaSelecionado()"
-                [class.tem-pedido]="item.quantidade > 0"
-                (click)="selecionar(item.dia)"
-              >
-                <span class="dia__numero">{{ item.dia }}</span>
-                @if (item.quantidade > 0) {
-                  <span class="dia__qtd">{{ item.quantidade }} {{ item.quantidade === 1 ? 'pedido' : 'pedidos' }}</span>
-                }
-              </button>
-            }
-          }
-        </div>
-      </section>
-
-      <!-- Pedidos do dia clicado -->
-      <section class="do-dia">
-        <h2>Dia {{ diaSelecionado() }}/12</h2>
-
-        @for (pedido of pedidosDoDia(); track pedido.hora) {
-          <div class="pedido">
-            <div class="pedido__topo">
-              <strong class="pedido__hora">{{ pedido.hora }}</strong>
-              <span class="pedido__situacao">{{ pedido.situacao }}</span>
-            </div>
-            <span class="pedido__cliente">{{ pedido.cliente }}</span>
-            <span class="pedido__resumo">{{ pedido.resumo }}</span>
-            <div class="pedido__rodape">
-              <span>{{ pedido.entrega ? '🚗 Entrega' : '🏠 Retirada' }}</span>
-              <strong>{{ pedido.valor | currency: 'BRL' }}</strong>
-            </div>
+      @for (pedido of pedidosDoDia(); track pedido.id) {
+        <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
+          <div class="pedido__topo">
+            <strong class="pedido__hora">{{ pedido.hora }}</strong>
+            <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
+              {{ nomeDaSituacao(pedido.situacao) }}
+            </span>
           </div>
-        } @empty {
-          <p class="vazio">Nenhum pedido neste dia. Dia de descanso! 😴</p>
-        }
-      </section>
-    </div>
-  </main>
+          <span class="pedido__cliente">{{ pedido.cliente }}</span>
+          <span class="pedido__resumo">{{ pedido.itens[0].nome }}@if (pedido.itens.length > 1) { + {{ pedido.itens.length - 1 }} item(ns)}</span>
+          <div class="pedido__rodape">
+            <span>{{ pedido.entrega ? '🚗 Entrega' : '🏠 Retirada' }}</span>
+            <strong>{{ total(pedido) | currency: 'BRL' }}</strong>
+          </div>
+        </a>
+      } @empty {
+        <p class="vazio">Nenhum pedido neste dia. Dia de descanso! 😴</p>
+      }
+    </section>
+  </div>
 </div>

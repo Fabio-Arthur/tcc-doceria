@@ -1,0 +1,134 @@
+<app-etapas [atual]="3" />
+
+@if (!pedido.temAlgo()) {
+  <div class="caixa vazio">
+    <h1>Seu pedido está vazio 🙃</h1>
+    <p>Monte o bolo ou escolha docinhos e salgados primeiro.</p>
+    <a class="botao" routerLink="/">Ver o cardápio</a>
+  </div>
+} @else {
+  <div class="titulo-tela">
+    <h1>Revise seu pedido 🧾</h1>
+    <p>Confira tudo e diga quando e onde quer receber.</p>
+  </div>
+
+  <div class="grade">
+    <!-- Resumo do que foi escolhido -->
+    <section class="caixa resumo">
+      <div class="resumo__topo">
+        <h2>Seu pedido</h2>
+        <a routerLink="/pedido/bolo">Alterar</a>
+      </div>
+
+      @if (pedido.linhasDoBolo().length > 0) {
+        <h3>🎂 Bolo</h3>
+        @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
+          <div class="linha">
+            <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
+            <span>{{ linha.valor === 0 ? 'incluso' : (linha.valor | currency: 'BRL') }}</span>
+          </div>
+        }
+        @if (pedido.tema()) {
+          <p class="nota">🎨 Tema: {{ pedido.tema() }}</p>
+        }
+      }
+
+      @if (pedido.linhasAvulsas().length > 0) {
+        <h3>🍬 Docinhos e salgados</h3>
+        @for (linha of pedido.linhasAvulsas(); track linha.nome) {
+          <div class="linha">
+            <span>{{ linha.titulo }} {{ linha.nome }}</span>
+            <span>{{ linha.valor | currency: 'BRL' }}</span>
+          </div>
+        }
+      }
+
+      @if (pedido.observacoes()) {
+        <p class="nota">📝 {{ pedido.observacoes() }}</p>
+      }
+
+      <div class="contas">
+        <div class="linha total"><span>Total</span><strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong></div>
+        <div class="linha destaque"><span>Sinal pra confirmar (50%)</span><strong>{{ pedido.sinal() | currency: 'BRL' }}</strong></div>
+        <div class="linha"><span>Restante, na entrega/retirada</span><span>{{ pedido.subtotal() - pedido.sinal() | currency: 'BRL' }}</span></div>
+        @if (pedido.entrega()) {
+          <small>A taxa de entrega é combinada pelo WhatsApp.</small>
+        }
+      </div>
+    </section>
+
+    <!-- Dados do cliente -->
+    <section class="caixa dados">
+      <h2>Seus dados</h2>
+
+      <label class="campo">
+        <span>Nome</span>
+        <input type="text" autocomplete="name" [value]="pedido.nome()" (input)="pedido.nome.set(texto($event))" />
+        @if (tentouEnviar() && erros().nome) { <span class="campo__erro">{{ erros().nome }}</span> }
+      </label>
+
+      <label class="campo">
+        <span>WhatsApp</span>
+        <input
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="(47) 99999-9999"
+          [value]="pedido.whatsapp()"
+          (input)="pedido.whatsapp.set(texto($event))"
+        />
+        @if (tentouEnviar() && erros().whatsapp) { <span class="campo__erro">{{ erros().whatsapp }}</span> }
+      </label>
+
+      <div class="campo">
+        <span>Como quer receber?</span>
+        <div class="escolha-dupla">
+          <button type="button" class="opcao" [class.escolhida]="!pedido.entrega()" (click)="pedido.entrega.set(false)">
+            <span class="opcao__nome">🏠 Retirar</span>
+          </button>
+          <button type="button" class="opcao" [class.escolhida]="pedido.entrega()" (click)="pedido.entrega.set(true)">
+            <span class="opcao__nome">🚗 Entrega</span>
+          </button>
+        </div>
+      </div>
+
+      @if (pedido.entrega()) {
+        <label class="campo">
+          <span>Endereço</span>
+          <input
+            type="text"
+            autocomplete="street-address"
+            placeholder="Rua, número, bairro"
+            [value]="pedido.endereco()"
+            (input)="pedido.endereco.set(texto($event))"
+          />
+          @if (tentouEnviar() && erros().endereco) { <span class="campo__erro">{{ erros().endereco }}</span> }
+        </label>
+      }
+
+      <div class="lado-a-lado">
+        <label class="campo">
+          <span>Data</span>
+          <input type="date" [min]="dataMinima" [value]="pedido.data()" (input)="pedido.data.set(texto($event))" />
+          @if (tentouEnviar() && erros().data) { <span class="campo__erro">{{ erros().data }}</span> }
+        </label>
+
+        <label class="campo">
+          <span>Horário</span>
+          <select [value]="pedido.hora()" (change)="pedido.hora.set(texto($event))">
+            <option value="">Escolha</option>
+            @for (horario of horarios; track horario) {
+              <option [value]="horario" [selected]="horario === pedido.hora()">{{ horario }}</option>
+            }
+          </select>
+          @if (tentouEnviar() && erros().hora) { <span class="campo__erro">{{ erros().hora }}</span> }
+        </label>
+      </div>
+      <small class="dica">Pedidos com pelo menos {{ antecedencia }} dias de antecedência.</small>
+
+      <button type="button" class="botao enviar" [disabled]="enviando()" (click)="enviar()">
+        {{ enviando() ? 'Enviando...' : 'Enviar pedido 🎉' }}
+      </button>
+    </section>
+  </div>
+}
