@@ -53,11 +53,15 @@ export class DesenhoDoBolo {
     return this.escolha('formato') === 'retangular' ? Math.min(base * 1.25, 160) : base;
   });
 
-  /** O prato é um pouco maior que o bolo (mas cabe no desenho) */
-  larguraDoPrato = computed(() => Math.min(this.largura() / 2 + 18, 96));
+  /** Na caixa (quadrado/retangular) o lado aparece só à direita.
+      Por isso puxo o bolo 6 pra esquerda: assim ele fica no meio do prato. */
+  private deslocamento = computed(() => (this.redondo() ? 0 : 6));
 
-  esquerda = computed(() => 100 - this.largura() / 2); // onde o bolo começa
-  direita = computed(() => 100 + this.largura() / 2); // onde o bolo termina
+  /** O prato é um pouco maior que o bolo (mas cabe no desenho) */
+  larguraDoPrato = computed(() => Math.min(this.largura() / 2 + 18 + this.deslocamento(), 98));
+
+  esquerda = computed(() => 100 - this.largura() / 2 - this.deslocamento()); // onde o bolo começa
+  direita = computed(() => 100 + this.largura() / 2 - this.deslocamento()); // onde o bolo termina
 
   corCobertura = computed(() => CORES_DA_COBERTURA[this.escolha('cobertura')] ?? '#fff1cc');
   corMassa = computed(() => CORES_DA_MASSA[this.escolha('massa')] ?? '#ffe7a3');
@@ -83,7 +87,7 @@ export class DesenhoDoBolo {
   beirada = computed(() => (this.redondo() ? 72 : 62));
 
   /** O meio do topo do bolo (onde vai a decoração) */
-  meioDoTopo = computed(() => (this.redondo() ? { x: 100, y: 62 } : { x: 106, y: 56 }));
+  meioDoTopo = computed(() => (this.redondo() ? { x: 100, y: 62 } : { x: 100, y: 56 }));
 
   /** Pingos de ganache: 4 pingos de tamanhos diferentes ao longo da beirada */
   pingos = computed(() =>
