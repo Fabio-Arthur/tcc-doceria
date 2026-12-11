@@ -111,7 +111,7 @@ de fora ser só acabamento.
 - [x] Slides da apresentação do TCC 1 (16 slides com prints das telas)
 
 ## 12 a 17/12 · Fechar o TCC 1 (antes do primeiro encontro do TCC 2)
-- [ ] Mandar pro GitHub os commits do dia 11/12 (`git push`)
+- [x] Mandar pro GitHub os commits do dia 11/12 (`git push`)
 - [ ] Conferir o DIARIO.md de 04/12 e 11/12 (rascunho do Claude) e ajustar com as minhas palavras
 - [ ] Ler o código todo com calma (dia de estudo)
 - [ ] Mostrar o painel pra mãe e anotar o que ela achar
