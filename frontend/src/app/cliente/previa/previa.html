@@ -1,6 +1,10 @@
 <aside class="caixa previa">
   <h2><i class="ph-bold ph-receipt"></i> Seu pedido</h2>
 
+  @if (pedido.querBolo()) {
+    <app-desenho-do-bolo />
+  }
+
   @if (pedido.linhasDoBolo().length > 0) {
     <h3><i class="ph-bold ph-cake"></i> Bolo</h3>
     @for (linha of pedido.linhasDoBolo(); track linha.titulo) {

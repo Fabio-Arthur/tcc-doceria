@@ -1,0 +1,83 @@
+<figure class="desenho" [class.pequeno]="pequeno()" [class.apagado]="!comecou()">
+  <div class="figuras">
+    <!-- O bolo visto de fora -->
+    <svg class="bolo" viewBox="0 0 200 150" role="img" [attr.aria-label]="'Desenho do bolo: ' + legenda()">
+      <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
+        <!-- prato -->
+        <ellipse cx="100" cy="126" [attr.rx]="larguraDoPrato()" ry="10" fill="#ffffff" />
+
+        @if (redondo()) {
+          <path [attr.d]="lateralRedonda()" [attr.fill]="corCobertura()" />
+          <ellipse cx="100" cy="62" [attr.rx]="largura() / 2" ry="10" [attr.fill]="corCobertura()" />
+        } @else {
+          <polygon [attr.points]="lado()" [attr.fill]="corCobertura()" />
+          <rect [attr.x]="esquerda()" y="62" [attr.width]="largura()" height="58" rx="3" [attr.fill]="corCobertura()" />
+          <polygon [attr.points]="tampo()" [attr.fill]="corCobertura()" />
+        }
+
+        <!-- Detalhe da cobertura -->
+        @if (cobertura() === 'ganache') {
+          @for (pingo of pingos(); track $index) {
+            <rect [attr.x]="pingo.x" [attr.y]="beirada() - 4" width="10" [attr.height]="pingo.altura" rx="5" [attr.fill]="corCobertura()" />
+          }
+        } @else if (cobertura() === 'chantininho') {
+          @for (x of bolinhas(); track $index) {
+            <circle [attr.cx]="x" [attr.cy]="beirada()" r="5" fill="#ffffff" />
+          }
+        } @else if (cobertura() === 'pasta-americana') {
+          <!-- fita na base do bolo -->
+          <rect [attr.x]="esquerda()" y="104" [attr.width]="largura()" height="9" fill="#ff8fb8" />
+        }
+
+        <!-- Decoração em cima -->
+        @if (decoracao() === 'floral') {
+          @for (deslocamento of [-22, 0, 22]; track deslocamento) {
+            <circle [attr.cx]="meioDoTopo().x + deslocamento" [attr.cy]="meioDoTopo().y - (deslocamento === 0 ? 8 : 3)" r="8" fill="#ff8fb8" />
+            <circle [attr.cx]="meioDoTopo().x + deslocamento" [attr.cy]="meioDoTopo().y - (deslocamento === 0 ? 8 : 3)" r="3" fill="#ffc94d" stroke-width="2" />
+          }
+        } @else if (decoracao() === 'tema') {
+          <line [attr.x1]="meioDoTopo().x" [attr.y1]="meioDoTopo().y" [attr.x2]="meioDoTopo().x" [attr.y2]="meioDoTopo().y - 30" />
+          <rect [attr.x]="meioDoTopo().x - 42" [attr.y]="meioDoTopo().y - 54" width="84" height="26" rx="8" fill="#ffc94d" />
+          <text [attr.x]="meioDoTopo().x" [attr.y]="meioDoTopo().y - 37" text-anchor="middle" stroke="none" fill="#3b2418" class="texto-tema">
+            {{ tema() }}
+          </text>
+        }
+      </g>
+
+      <!-- Granulado da decoração simples (sem contorno) -->
+      @if (decoracao() === 'simples' && comecou()) {
+        <g>
+          <rect [attr.x]="meioDoTopo().x - 26" [attr.y]="meioDoTopo().y - 3" width="8" height="3.5" rx="1.75" fill="#e5484d" />
+          <rect [attr.x]="meioDoTopo().x - 8" [attr.y]="meioDoTopo().y - 6" width="8" height="3.5" rx="1.75" fill="#3b82f6" />
+          <rect [attr.x]="meioDoTopo().x + 10" [attr.y]="meioDoTopo().y - 2" width="8" height="3.5" rx="1.75" fill="#22a06b" />
+          <rect [attr.x]="meioDoTopo().x - 16" [attr.y]="meioDoTopo().y + 3" width="8" height="3.5" rx="1.75" fill="#ffc94d" />
+          <rect [attr.x]="meioDoTopo().x + 2" [attr.y]="meioDoTopo().y + 3" width="8" height="3.5" rx="1.75" fill="#b8336a" />
+        </g>
+      }
+    </svg>
+
+    <!-- A fatia: mostra a massa e o recheio por dentro -->
+    @if (!pequeno()) {
+      <svg class="fatia" viewBox="0 0 60 96" role="img" aria-label="Fatia mostrando a massa e o recheio">
+        <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
+          <rect x="6" y="14" width="48" height="10" rx="3" [attr.fill]="corCobertura()" />
+          <rect x="6" y="24" width="48" height="16" [attr.fill]="corMassa()" />
+          <rect x="6" y="40" width="48" height="8" [attr.fill]="corRecheio()" />
+          <rect x="6" y="48" width="48" height="16" [attr.fill]="corMassa()" />
+          <rect x="6" y="64" width="48" height="8" [attr.fill]="corRecheio()" />
+          <rect x="6" y="72" width="48" height="16" rx="3" [attr.fill]="corMassa()" />
+        </g>
+      </svg>
+    }
+  </div>
+
+  @if (!pequeno()) {
+    <figcaption>
+      @if (comecou()) {
+        {{ legenda() }} <small>(desenho ilustrativo)</small>
+      } @else {
+        Escolha as opções e o seu bolo aparece aqui
+      }
+    </figcaption>
+  }
+</figure>

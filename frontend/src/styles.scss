@@ -122,9 +122,11 @@ input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; marg
   align-items: start;
 }
 .montagem__escolhas { display: flex; flex-direction: column; gap: 20px; }
+.desenho-celular { display: none; padding: 14px; }
 @media (max-width: 900px) {
   .montagem { grid-template-columns: minmax(0, 1fr); }
   .montagem app-previa { display: none; }
+  .desenho-celular { display: block; }
 }
 
 .titulo-tela h1 { font-size: 30px; }

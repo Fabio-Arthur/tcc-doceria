@@ -16,7 +16,17 @@
   justify-content: space-between;
   gap: 12px;
 }
-.valores { display: flex; flex-direction: column; }
+.miniatura { flex: none; }
+.valores { flex: 1; display: flex; flex-direction: column; }
 .valores span { font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
 .valores strong { font-family: var(--fonte-titulo); font-size: 26px; line-height: 1.1; }
 .valores small { font-weight: 700; color: #a0522d; }
+.botao { white-space: nowrap; }
+
+/* Celular estreito: tudo um pouco menor pra caber numa linha */
+@media (max-width: 420px) {
+  .barra { padding: 10px 12px; }
+  .barra__dentro { gap: 10px; }
+  .valores strong { font-size: 22px; }
+  .botao { padding: 0 14px; font-size: 16px; }
+}

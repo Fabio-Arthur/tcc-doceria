@@ -8,6 +8,8 @@
     </div>
 
     @if (pedido.querBolo()) {
+      <div class="caixa desenho-celular"><app-desenho-do-bolo /></div>
+
       @if (!pedido.boloCompleto()) {
         <p class="aviso">
           Falta escolher algumas opções do bolo.

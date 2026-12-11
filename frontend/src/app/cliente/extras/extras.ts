@@ -2,13 +2,14 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { DECORACOES, PRODUTOS_AVULSOS } from '../../dados/cardapio-exemplo';
+import { DesenhoDoBolo } from '../desenho-do-bolo/desenho-do-bolo';
 import { Etapas } from '../etapas/etapas';
 import { PedidoEmAndamento } from '../pedido-em-andamento';
 import { Previa } from '../previa/previa';
 import { ResumoFixo } from '../resumo-fixo/resumo-fixo';
 
 @Component({
-  imports: [CurrencyPipe, Etapas, Previa, ResumoFixo, RouterLink],
+  imports: [CurrencyPipe, DesenhoDoBolo, Etapas, Previa, ResumoFixo, RouterLink],
   selector: 'app-extras',
   styleUrl: './extras.scss',
   templateUrl: './extras.html',

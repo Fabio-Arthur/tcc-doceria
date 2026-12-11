@@ -7,6 +7,9 @@
       <p>Escolha uma opção de cada. O preço vai mudando conforme você escolhe.</p>
     </div>
 
+    <!-- No celular a prévia do lado some, então o desenho aparece aqui em cima -->
+    <div class="caixa desenho-celular"><app-desenho-do-bolo /></div>
+
     <!-- Um bloco pra cada grupo (tamanho, formato, massa, recheio, cobertura) -->
     @for (grupo of grupos; track grupo.id) {
       <section class="caixa grupo">

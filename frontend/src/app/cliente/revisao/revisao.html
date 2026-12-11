@@ -21,6 +21,7 @@
       </div>
 
       @if (pedido.linhasDoBolo().length > 0) {
+        <app-desenho-do-bolo />
         <h3><i class="ph-bold ph-cake"></i> Bolo</h3>
         @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
           <div class="linha">

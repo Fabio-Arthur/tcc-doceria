@@ -1,5 +1,8 @@
 <div class="barra">
   <div class="barra__dentro">
+    @if (pedido.querBolo()) {
+      <app-desenho-do-bolo class="miniatura" [pequeno]="true" />
+    }
     <div class="valores">
       <span>Subtotal</span>
       <strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong>

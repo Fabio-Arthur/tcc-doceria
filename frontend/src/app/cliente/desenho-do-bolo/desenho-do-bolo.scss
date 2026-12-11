@@ -1,0 +1,19 @@
+:host { display: block; }
+
+.desenho { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.figuras { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; }
+
+.bolo { width: 100%; max-width: 240px; height: auto; }
+.fatia { width: 48px; height: auto; flex: none; margin-bottom: 18px; }
+
+/* Antes de escolher, o desenho fica apagadinho */
+.apagado svg { opacity: 0.35; }
+
+.texto-tema { font-family: var(--fonte-titulo); font-weight: 600; font-size: 12px; }
+
+figcaption { text-align: center; font-weight: 800; }
+figcaption small { font-weight: 600; color: var(--chocolate-suave); }
+
+/* Miniatura: só o bolo, pequeno */
+.pequeno .bolo { width: 64px; }
+.pequeno.apagado svg { opacity: 0.25; }

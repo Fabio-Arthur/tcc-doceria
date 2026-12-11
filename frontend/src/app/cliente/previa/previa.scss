@@ -1,5 +1,13 @@
 :host { display: block; }
-.previa { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.previa {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 130px); /* não passa da barra de baixo; se for maior, rola por dentro */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 h2, h3 { display: flex; align-items: center; gap: 6px; }
 h2 { font-size: 22px; }
 h3 { margin-top: 8px; font-size: 16px; }

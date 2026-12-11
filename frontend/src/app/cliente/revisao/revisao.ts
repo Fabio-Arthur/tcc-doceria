@@ -1,6 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { DesenhoDoBolo } from '../desenho-do-bolo/desenho-do-bolo';
 import { Etapas } from '../etapas/etapas';
 import { PedidoEmAndamento } from '../pedido-em-andamento';
 
@@ -8,7 +9,7 @@ import { PedidoEmAndamento } from '../pedido-em-andamento';
 const DIAS_DE_ANTECEDENCIA = 3;
 
 @Component({
-  imports: [CurrencyPipe, Etapas, RouterLink],
+  imports: [CurrencyPipe, DesenhoDoBolo, Etapas, RouterLink],
   selector: 'app-revisao',
   styleUrl: './revisao.scss',
   templateUrl: './revisao.html',
