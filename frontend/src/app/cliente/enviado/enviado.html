@@ -1,11 +1,14 @@
 @if (pedido.codigoEnviado()) {
+  <app-etapas [atual]="4" />
+
   <div class="caixa pronto">
     <img class="festa" src="logo.svg" alt="" />
-    <h1>Pedido enviado!</h1>
+    <h1>Pedido anotado!</h1>
     <p class="codigo">Código do pedido: <strong>{{ pedido.codigoEnviado() }}</strong></p>
 
     <div class="passo-sinal">
-      <h2>Falta só o sinal</h2>
+      <h2><i class="ph-bold ph-hand-coins"></i> Agora é só pagar o sinal</h2>
+      <p class="aviso-sinal">O bolo só começa a ser feito depois que o sinal é pago.</p>
       <p>
         Pra confirmar, pague o sinal de <strong>{{ pedido.totalEnviado() / 2 | currency: 'BRL' }}</strong>
         (50% de {{ pedido.totalEnviado() | currency: 'BRL' }}) no Pix.

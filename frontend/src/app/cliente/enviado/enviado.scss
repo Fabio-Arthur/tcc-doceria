@@ -22,7 +22,8 @@ p { margin: 0; font-weight: 600; }
   border: var(--contorno);
   border-radius: 20px;
 }
-.passo-sinal h2 { font-size: 22px; }
+.passo-sinal h2 { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 22px; }
+.aviso-sinal { padding: 8px 12px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 12px; font-weight: 800; }
 
 .pix { display: flex; align-items: center; gap: 14px; text-align: left; }
 .pix__qr {

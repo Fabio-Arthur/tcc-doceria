@@ -9,5 +9,6 @@ import { Component, input } from '@angular/core';
 })
 export class Etapas {
   atual = input.required<number>();
-  nomes = ['Bolo', 'Decoração e extras', 'Revisão'];
+  // A etapa 4 (sinal) deixa claro que o pedido só começa depois de pagar a primeira parte
+  nomes = ['Bolo', 'Decoração e extras', 'Revisão', 'Sinal'];
 }

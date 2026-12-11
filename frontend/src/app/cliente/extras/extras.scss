@@ -40,3 +40,6 @@
 }
 .contador button:disabled { opacity: 0.35; cursor: not-allowed; }
 .contador button:not(:disabled):active { transform: translateY(2px); }
+
+.detalhes { display: flex; flex-direction: column; gap: 14px; }
+.detalhes h2 { margin-bottom: 0; }

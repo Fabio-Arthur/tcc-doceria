@@ -44,6 +44,12 @@
         }
       }
 
+      @if (pedido.querBolo() && pedido.frase()) {
+        <p class="nota"><i class="ph-bold ph-pencil-simple"></i> Frase no bolo: "{{ pedido.frase() }}"</p>
+      }
+      @if (pedido.restricoes()) {
+        <p class="nota"><i class="ph-bold ph-warning-circle"></i> Restrição: {{ pedido.restricoes() }}</p>
+      }
       @if (pedido.observacoes()) {
         <p class="nota"><i class="ph-bold ph-note-pencil"></i> {{ pedido.observacoes() }}</p>
       }

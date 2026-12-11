@@ -24,7 +24,10 @@ export class PedidoEmAndamento {
 
   // ----- Docinhos e salgados: quantos de cada (ex.: { brigadeiro: 50 }) -----
   quantidades = signal<Record<string, number>>({});
-  observacoes = signal('');
+  // Detalhes separados em campos (fica mais fácil pra confeiteira ler)
+  frase = signal(''); // o que vai escrito no bolo
+  restricoes = signal(''); // ex.: sem lactose, sem glúten
+  observacoes = signal(''); // o resto
 
   // ----- Dados do cliente (tela de revisão) -----
   nome = signal('');
@@ -107,6 +110,8 @@ export class PedidoEmAndamento {
     this.decoracao.set('simples');
     this.tema.set('');
     this.quantidades.set({});
+    this.frase.set('');
+    this.restricoes.set('');
     this.observacoes.set('');
     this.entrega.set(false);
     this.endereco.set('');

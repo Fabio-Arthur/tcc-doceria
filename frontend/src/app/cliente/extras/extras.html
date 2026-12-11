@@ -78,14 +78,25 @@
       </div>
     </section>
 
-    <section class="caixa grupo">
+    <!-- Detalhes: cada coisa no seu campo, pra confeiteira não perder nada -->
+    <section class="caixa grupo detalhes">
+      <h2><i class="ph-bold ph-note-pencil"></i> Detalhes (opcional)</h2>
+
+      @if (pedido.querBolo()) {
+        <label class="campo">
+          <span>Frase escrita no bolo</span>
+          <input type="text" maxlength="40" placeholder="Ex.: Parabéns, Ana!" [value]="pedido.frase()" (input)="pedido.frase.set(texto($event))" />
+        </label>
+      }
+
       <label class="campo">
-        <span><i class="ph-bold ph-note-pencil"></i> Observações (opcional)</span>
-        <textarea
-          placeholder="Ex.: escrever 'Parabéns, Ana!' no bolo, sem lactose..."
-          [value]="pedido.observacoes()"
-          (input)="pedido.observacoes.set(texto($event))"
-        ></textarea>
+        <span>Alguma restrição?</span>
+        <input type="text" placeholder="Ex.: sem lactose, sem glúten, alergia a amendoim" [value]="pedido.restricoes()" (input)="pedido.restricoes.set(texto($event))" />
+      </label>
+
+      <label class="campo">
+        <span>Outras observações</span>
+        <textarea placeholder="Ex.: cores da festa, horário da festa..." [value]="pedido.observacoes()" (input)="pedido.observacoes.set(texto($event))"></textarea>
       </label>
     </section>
   </div>

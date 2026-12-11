@@ -1,10 +1,11 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Etapas } from '../etapas/etapas';
 import { PedidoEmAndamento } from '../pedido-em-andamento';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, Etapas, RouterLink],
   selector: 'app-enviado',
   styleUrl: './enviado.scss',
   templateUrl: './enviado.html',
