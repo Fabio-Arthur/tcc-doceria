@@ -4,13 +4,12 @@
     <svg class="bolo" viewBox="0 0 200 150" role="img" [attr.aria-label]="'Desenho do bolo: ' + legenda()">
       <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
         <!-- prato -->
-        <ellipse cx="100" cy="126" [attr.rx]="larguraDoPrato()" ry="10" fill="#ffffff" />
+        <ellipse cx="100" cy="124" [attr.rx]="larguraDoPrato()" ry="14" fill="#ffffff" />
 
         @if (redondo()) {
           <path [attr.d]="lateralRedonda()" [attr.fill]="corCobertura()" />
           <ellipse cx="100" cy="62" [attr.rx]="largura() / 2" ry="10" [attr.fill]="corCobertura()" />
         } @else {
-          <polygon [attr.points]="lado()" [attr.fill]="corCobertura()" />
           <rect [attr.x]="esquerda()" y="62" [attr.width]="largura()" height="58" rx="3" [attr.fill]="corCobertura()" />
           <polygon [attr.points]="tampo()" [attr.fill]="corCobertura()" />
         }

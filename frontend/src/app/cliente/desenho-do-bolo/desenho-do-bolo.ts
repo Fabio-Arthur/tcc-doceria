@@ -53,15 +53,11 @@ export class DesenhoDoBolo {
     return this.escolha('formato') === 'retangular' ? Math.min(base * 1.25, 160) : base;
   });
 
-  /** Na caixa (quadrado/retangular) o lado aparece só à direita.
-      Por isso puxo o bolo 6 pra esquerda: assim ele fica no meio do prato. */
-  private deslocamento = computed(() => (this.redondo() ? 0 : 6));
+  /** O prato é maior que o bolo, pra as quinas ficarem sempre em cima dele (mas cabe no desenho) */
+  larguraDoPrato = computed(() => Math.min(this.largura() / 2 + 24, 98));
 
-  /** O prato é um pouco maior que o bolo (mas cabe no desenho) */
-  larguraDoPrato = computed(() => Math.min(this.largura() / 2 + 18 + this.deslocamento(), 98));
-
-  esquerda = computed(() => 100 - this.largura() / 2 - this.deslocamento()); // onde o bolo começa
-  direita = computed(() => 100 + this.largura() / 2 - this.deslocamento()); // onde o bolo termina
+  esquerda = computed(() => 100 - this.largura() / 2); // onde o bolo começa
+  direita = computed(() => 100 + this.largura() / 2); // onde o bolo termina
 
   corCobertura = computed(() => CORES_DA_COBERTURA[this.escolha('cobertura')] ?? '#fff1cc');
   corMassa = computed(() => CORES_DA_MASSA[this.escolha('massa')] ?? '#ffe7a3');
@@ -79,9 +75,8 @@ export class DesenhoDoBolo {
     () => `M ${this.esquerda()} 62 V 120 A ${this.largura() / 2} 10 0 0 0 ${this.direita()} 120 V 62 Z`,
   );
 
-  /** Bolo quadrado/retangular: o tampo (em cima) e o lado direito, pra parecer uma caixa */
-  tampo = computed(() => `${this.esquerda()},62 ${this.esquerda() + 12},50 ${this.direita() + 12},50 ${this.direita()},62`);
-  lado = computed(() => `${this.direita()},62 ${this.direita() + 12},50 ${this.direita() + 12},108 ${this.direita()},120`);
+  /** Bolo quadrado/retangular visto de frente: o tampo é um trapézio em cima (igual dos dois lados) */
+  tampo = computed(() => `${this.esquerda()},62 ${this.esquerda() + 10},50 ${this.direita() - 10},50 ${this.direita()},62`);
 
   /** A altura da beirada da frente (onde ficam os pingos e as bolinhas) */
   beirada = computed(() => (this.redondo() ? 72 : 62));
