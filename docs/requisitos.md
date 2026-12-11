@@ -47,9 +47,9 @@ Depois da entrevista, troque pra "mãe" o que ela confirmar e risque o que ela n
 | RF19 | Cliente deixa avaliação depois da entrega; avaliações aparecem no cardápio | board |
 | RF21 | IA pra ajudar o cliente a montar o pedido / tirar dúvidas | board |
 | RF22 | Várias confeitarias no mesmo sistema (cada uma com seu painel e link) | board |
-| RF23 | Prévia desenhada do bolo, mudando conforme o cliente escolhe (tamanho, formato, cobertura) | Fabo, 11/12 |
+| RF23 | Prévia desenhada do bolo, mudando conforme o cliente escolhe (tamanho, formato, cobertura) ✅ feito no front | Fabo, 11/12 |
 | RF24 | Galeria com fotos de bolos que a mãe já fez, pra servir de referência ao cliente | Fabo, 11/12 |
-| RF25 | Observações separadas em campos (frase no bolo, restrições, cores...) em vez de um texto só | Fabo, 11/12 |
+| RF25 | Observações separadas em campos (frase no bolo, restrições, cores...) em vez de um texto só ✅ feito no front | Fabo, 11/12 |
 | RF26 | Painel instalável como app no PC e no celular da mãe (PWA) | Fabo, 11/12 |
 
 ## Não funcionais

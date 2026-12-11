@@ -101,6 +101,11 @@ de fora ser só acabamento.
 - [x] Cardápio: mudar preço, pausar e criar opções
 - [x] Clientes: quem já pediu, quantas vezes e quanto gastou
 - [x] Botões do detalhe ("Recebi o sinal", "Marcar como pronto") mudando o pedido em todas as telas
+- [x] Pesquisa de sistemas parecidos (docs/pesquisa-sites-parecidos.md)
+- [x] Desenho do bolo que muda conforme o cliente escolhe (o diferencial!)
+- [x] Painel no celular: pedidos de hoje e o que produzir aparecem primeiro
+- [x] Detalhes do pedido em campos (frase no bolo, restrições) e o sinal como etapa 4
+- [x] 10 testes automáticos das regras principais (`npm test`)
 - [ ] Separar em dois projetos (cliente e painel), juntos, pra entender
 - [ ] Ler o código todo com calma (dia de estudo)
 - [ ] Mostrar o painel pra mãe e anotar o que ela achar
