@@ -18,7 +18,8 @@ docs/requisitos.md.
 - O Fabo é iniciante: está aprendendo Angular e FastAPI neste projeto. Explique em português simples.
 
 ## Stack e comandos
-(frontend/ e backend/ ainda não existem: o Fabo vai criar do zero, aprendendo. Ajude explicando.)
+(frontend/ já existe: todas as telas do TCC 1, com dados de exemplo. backend/ ainda não existe: começa
+no TCC 2, em 18/12, o Fabo criando do zero e aprendendo. Ajude explicando.)
 - backend/: FastAPI + SQLAlchemy 2 (Mapped/mapped_column) + Alembic + PostgreSQL, gerenciado com uv.
   `uv run fastapi dev app/main.py` · `uv run pytest` · `uv run alembic revision --autogenerate -m "..."`
 - frontend/: Angular 22, componentes standalone, signals, control flow `@if/@for`,

@@ -34,7 +34,7 @@ git push                                               # manda pro GitHub
 **Pro sistema:** Planejamento: requisitos, cronograma, tecnologias (Angular, FastAPI, PostgreSQL) e
 repositório no GitHub.
 
-## 4 · 04/12 · Painel da confeiteira: dashboard
+## 4 · 04/12 · Painel da confeiteira: dashboard ✅
 **Pro sistema:** Projeto Angular criado e dashboard da confeiteira com pedidos de exemplo: menu,
 cartões de resumo e calendário do mês (clicar no dia mostra os pedidos dele). Funciona no PC e
 no celular.
@@ -46,7 +46,7 @@ no celular.
 - [x] Abrir no celular pela rede de casa
 - [x] Commit + push
 
-## 5 · 11/12 · Todas as telas do front
+## 5 · 11/12 · Todas as telas do front ✅
 **Meta:** terminar o painel e fazer as telas do cliente. **Fim do TCC 1: todas as telas prontas,
 ainda com dados de exemplo.**
 
@@ -106,9 +106,17 @@ de fora ser só acabamento.
 - [x] Painel no celular: pedidos de hoje e o que produzir aparecem primeiro
 - [x] Detalhes do pedido em campos (frase no bolo, restrições) e o sinal como etapa 4
 - [x] 10 testes automáticos das regras principais (`npm test`)
-- [ ] Separar em dois projetos (cliente e painel), juntos, pra entender
+- [x] Desenho do bolo centralizado no prato (o bolo saía pra fora)
+- [x] Aviso de privacidade na revisão: pra que servem o nome e o WhatsApp (RNF05, LGPD)
+- [x] Slides da apresentação do TCC 1 (16 slides com prints das telas)
+
+## 12 a 17/12 · Fechar o TCC 1 (antes do primeiro encontro do TCC 2)
+- [ ] Mandar pro GitHub os commits do dia 11/12 (`git push`)
+- [ ] Conferir o DIARIO.md de 04/12 e 11/12 (rascunho do Claude) e ajustar com as minhas palavras
 - [ ] Ler o código todo com calma (dia de estudo)
 - [ ] Mostrar o painel pra mãe e anotar o que ela achar
+- [ ] Separar em dois projetos (cliente e painel), juntos, pra entender
+- [ ] (opcional) Prévia no ar pros colegas verem (GitHub Pages), só com dados de exemplo
 
 ---
 
@@ -246,7 +254,8 @@ e, quando o pagamento cai, o pedido vira "confirmado" sozinho (webhook). Plano B
 **Pro sistema:** Sistema no ar com link: front, API e banco publicados.
 
 - [ ] Escolher onde publicar (com o Claude, opções grátis ou baratas)
-- [ ] Gerar o front de produção: `npx ng build`
+- [ ] Gerar o front de produção: `npx ng build` (são dois: o site do cliente e o painel)
+- [ ] (se der tempo) Painel instalável como app no PC e no celular da mãe (PWA, RF26)
 - [ ] Banco na nuvem + migrações: `uv run alembic upgrade head`
 - [ ] Senhas e chaves só nas configurações do servidor, nunca no código
 - [ ] Testar o pedido inteiro pelo celular, no 4G (fora do Wi-Fi de casa)
@@ -273,7 +282,7 @@ login, pagamento).
 ## 11 · 12/02 (sex) · Ensaio
 **Pro sistema:** Ensaio da apresentação e vídeo da demonstração (plano B se a internet cair).
 
-- [ ] Slides
+- [ ] Slides (partir dos slides do TCC 1 e trocar os prints pelos do sistema no ar)
 - [ ] Gravar o vídeo do pedido do começo ao fim
 - [ ] Treinar as perguntas da banca: "por que fez assim?" (banco, sinal, login, preço na API)
 

@@ -24,15 +24,17 @@ docs/       cronograma e requisitos por camada
 DIARIO.md   3 linhas por dia de trabalho (vira a seção "Desenvolvimento" do TCC)
 ```
 
-`frontend/` (Angular) e `backend/` (FastAPI) vão ser criados pelo Fabo, passo a passo.
+`frontend/` (Angular): todas as telas prontas, com dados de exemplo (TCC 1).
+`backend/` (FastAPI): começa no TCC 2, em 18/12.
 
 ## Andamento
 
 Segue os 17 encontros da Proway ([docs/cronograma.md](docs/cronograma.md)), com requisitos por
 camada em [docs/requisitos.md](docs/requisitos.md):
 
-- [ ] **Telas do cliente** (até 11/12): pedido do começo ao fim, com dados de exemplo
+- [x] **Telas do cliente e do painel** (até 11/12): pedido do começo ao fim, com dados de exemplo
 - [ ] **API do pedido** (até 19/01): cardápio e pedidos no banco, login da confeiteira
 - [ ] **Painel** (até 27/01): agenda, confirmar orçamento, situação, clientes, cardápio
+      (as telas já estão prontas; falta ligar na API)
 - [ ] **Dinheiro e publicação** (até 01/02): sinal com Pix manual, resumo do mês, no ar, piloto
 - [ ] **Extras**: WhatsApp, calendário de dias livres, avaliações, pagamento online, IA
