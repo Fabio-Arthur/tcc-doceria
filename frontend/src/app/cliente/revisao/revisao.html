@@ -87,6 +87,11 @@
         @if (tentouEnviar() && erros().whatsapp) { <span class="campo__erro">{{ erros().whatsapp }}</span> }
       </label>
 
+      <!-- LGPD (RNF05): dizer pro cliente pra que servem os dados dele -->
+      <small class="privacidade">
+        <i class="ph-bold ph-lock-key"></i> Seu nome e WhatsApp servem só pra combinar e entregar este pedido.
+      </small>
+
       <div class="campo">
         <span>Como quer receber?</span>
         <div class="escolha-dupla">

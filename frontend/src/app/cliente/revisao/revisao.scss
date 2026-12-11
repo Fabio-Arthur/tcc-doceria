@@ -37,6 +37,7 @@ h3 { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 1
 
 .lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .dica { margin-top: -6px; color: var(--chocolate-suave); font-weight: 700; }
+.privacidade { margin-top: -6px; color: var(--chocolate-suave); font-size: 15px; }
 .enviar { width: 100%; min-height: 56px; font-size: 19px; }
 
 @media (max-width: 420px) {
