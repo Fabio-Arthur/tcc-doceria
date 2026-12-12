@@ -1,22 +1,33 @@
-.pagina { display: flex; flex-direction: column; gap: 20px; }
+/* No PC a página tem a altura exata da tela: o topo fica parado e só a lista rola por dentro */
+.pagina { display: flex; flex-direction: column; gap: 14px; height: calc(100vh - 48px); }
 
-header h1 { font-size: 34px; }
-header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
+.topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.topo h1 { font-size: 34px; }
+.topo p { margin: 2px 0 0; color: var(--chocolate-suave); font-weight: 600; }
 
-.busca { max-width: 420px; }
+/* Busca com a lupa dentro do campo */
+.busca { position: relative; flex: 0 1 340px; }
+.busca i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--chocolate-suave); }
+.busca input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px 8px 40px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: var(--contorno);
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 600;
+}
+.busca input:focus { outline: 3px solid var(--baunilha); outline-offset: 2px; }
 
 /* Botões de filtro: rolam pro lado no celular */
-.filtros {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-}
+.filtros { flex: none; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
 .filtro {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 14px;
   background: var(--branco);
   border: var(--contorno);
@@ -32,46 +43,59 @@ header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
   font-size: 13px;
 }
 .filtro.ativo { box-shadow: 0 4px 0 var(--chocolate); }
+.filtro:hover { filter: brightness(0.97); }
 
-.lista { display: flex; flex-direction: column; gap: 14px; }
+/* ----- A lista: as mesmas colunas no título e em cada linha (por isso fica tudo alinhado) ----- */
+.colunas, .pedido {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 112px 160px 104px 116px;
+  align-items: center;
+  column-gap: 16px;
+}
+.colunas {
+  flex: none;
+  padding: 0 19px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--chocolate-suave);
+}
+.direita { text-align: right; }
+
+.lista { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 0 4px 10px 0; }
 
 .pedido {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
+  flex: none;
+  padding: 8px 16px;
   background: var(--branco);
   border: var(--contorno);
-  border-radius: 20px;
-  box-shadow: 0 5px 0 var(--chocolate);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--chocolate);
   transition: transform 0.08s;
 }
 .pedido:hover { background: var(--baunilha-clara); }
 .pedido:active { transform: translateY(3px); }
 
 .pedido__data {
-  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 72px;
-  padding: 8px 4px;
+  padding: 3px 4px;
   background: var(--morango);
   border: 2px solid var(--chocolate);
-  border-radius: 14px;
+  border-radius: 12px;
+  line-height: 1.2;
 }
-.pedido__data strong { font-family: var(--fonte-titulo); font-size: 20px; }
-.pedido__data span { font-size: 14px; font-weight: 700; }
+.pedido__data strong { font-family: var(--fonte-titulo); font-size: 18px; }
+.pedido__data span { font-size: 13px; font-weight: 700; }
 
-.pedido__meio { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.pedido__cliente { font-weight: 800; font-size: 18px; }
-.pedido__resumo { color: var(--chocolate-suave); }
-.pedido__tipo { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
-
-.pedido__fim { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.pedido__valor { font-family: var(--fonte-titulo); font-size: 20px; }
-.pedido__sinal { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: #a0522d; }
+.pedido__meio { min-width: 0; display: flex; flex-direction: column; }
+.pedido__cliente { font-weight: 800; font-size: 17px; }
+.pedido__resumo { color: var(--chocolate-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pedido__tipo { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.pedido__sinal { display: flex; align-items: center; gap: 4px; font-weight: 800; color: #a0522d; }
 .pedido__sinal.pago { color: var(--verde); }
+.pedido__valor { font-family: var(--fonte-titulo); font-size: 19px; text-align: right; }
 
 .vazio {
   margin: 0;
@@ -83,17 +107,20 @@ header p { margin: 4px 0 0; color: var(--chocolate-suave); font-weight: 600; }
   font-weight: 700;
 }
 
-/* Celular: as informações da direita descem pra baixo */
-@media (max-width: 560px) {
-  .pedido { flex-wrap: wrap; gap: 12px; }
-  .pedido__data { width: 60px; }
-  .pedido__fim {
-    flex: 1 1 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 10px;
-    border-top: 2px dashed var(--linha-clara);
+/* Tela média/celular: a página volta a rolar normal e cada pedido vira um cartãozinho */
+@media (max-width: 1000px) {
+  .pagina { height: auto; }
+  .lista { overflow: visible; mask-image: none; -webkit-mask-image: none; }
+  .colunas { display: none; }
+  .pedido {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas: 'data meio valor' 'data tipo situacao' 'data sinal situacao';
+    row-gap: 2px;
   }
+  .pedido__data { grid-area: data; align-self: start; }
+  .pedido__meio { grid-area: meio; }
+  .pedido__valor { grid-area: valor; }
+  .pedido__tipo { grid-area: tipo; font-size: 14px; }
+  .pedido__situacao { grid-area: situacao; justify-self: end; }
+  .pedido__sinal { grid-area: sinal; font-size: 14px; }
 }

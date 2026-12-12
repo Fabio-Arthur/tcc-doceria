@@ -1,34 +1,42 @@
 <div class="pagina">
-  <header>
-    <h1>Pedidos</h1>
-    <p>Clique num pedido pra ver tudo dele.</p>
+  <!-- Título e busca na mesma linha (economiza altura) -->
+  <header class="topo">
+    <div>
+      <h1>Pedidos</h1>
+      <p>
+        {{ pedidosVisiveis().length }} {{ pedidosVisiveis().length === 1 ? 'pedido' : 'pedidos' }}
+        {{ filtro() ? 'com esse filtro' : 'no total' }} · clique num pedido pra ver tudo dele
+      </p>
+    </div>
+    <label class="busca">
+      <i class="ph-bold ph-magnifying-glass"></i>
+      <input #campoBusca type="search" placeholder="Buscar cliente..." aria-label="Buscar cliente" (input)="busca.set(campoBusca.value)" />
+    </label>
   </header>
 
-  <!-- Busca por nome: a cada letra digitada, guarda no signal "busca" -->
-  <label class="campo busca">
-    <span><i class="ph-bold ph-magnifying-glass"></i> Buscar cliente</span>
-    <input #campoBusca type="search" placeholder="Digite o nome..." (input)="busca.set(campoBusca.value)" />
-  </label>
-
-  <!-- Filtro por situação: cada botão muda o ?situacao= do endereço -->
-  <nav class="filtros">
-    <a class="filtro" [class.ativo]="filtro() === 'todos'" routerLink="." [queryParams]="{}">
-      Todos <span>{{ quantos('todos') }}</span>
-    </a>
+  <!-- Filtro por situação: clica pra ligar, clica de novo pra desligar (aí mostra todos) -->
+  <nav class="filtros" aria-label="Filtrar por situação">
     @for (situacao of situacoes; track situacao.id) {
       <a
         class="filtro"
         [class.ativo]="filtro() === situacao.id"
         routerLink="."
-        [queryParams]="{ situacao: situacao.id }"
+        [queryParams]="filtro() === situacao.id ? {} : { situacao: situacao.id }"
         [style.background]="filtro() === situacao.id ? 'var(--baunilha)' : situacao.cor"
+        [attr.title]="filtro() === situacao.id ? 'Clique de novo pra ver todos' : null"
       >
         {{ situacao.nome }} <span>{{ quantos(situacao.id) }}</span>
+        @if (filtro() === situacao.id) { <i class="ph-bold ph-x"></i> }
       </a>
     }
   </nav>
 
-  <section class="lista">
+  <!-- Os títulos das colunas (as linhas embaixo usam as mesmas colunas, por isso ficam alinhadas) -->
+  <div class="colunas" aria-hidden="true">
+    <span>Quando</span><span>Cliente e pedido</span><span>Como</span><span>Situação</span><span>Sinal</span><span class="direita">Valor</span>
+  </div>
+
+  <section class="lista rolagem" appRolagemComFade>
     @for (pedido of pedidosVisiveis(); track pedido.id) {
       <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
         <div class="pedido__data">
@@ -42,21 +50,19 @@
               {{ item.quantidade > 1 ? item.quantidade + ' ' : '' }}{{ item.nome }}@if (!$last) {, }
             }
           </span>
-          <span class="pedido__tipo">
-            <i class="ph-bold" [class]="pedido.entrega ? 'ph-truck' : 'ph-storefront'"></i>
-            {{ pedido.entrega ? 'Entrega' : 'Retirada' }}
-          </span>
         </div>
-        <div class="pedido__fim">
-          <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
-            {{ nomeDaSituacao(pedido.situacao) }}
-          </span>
-          <strong class="pedido__valor">{{ total(pedido) | currency: 'BRL' }}</strong>
-          <span class="pedido__sinal" [class.pago]="pedido.sinalPago">
-            <i class="ph-bold" [class]="pedido.sinalPago ? 'ph-check-circle' : 'ph-hourglass-medium'"></i>
-            {{ pedido.sinalPago ? 'Sinal pago' : 'Sinal pendente' }}
-          </span>
-        </div>
+        <span class="pedido__tipo">
+          <i class="ph-bold" [class]="pedido.entrega ? 'ph-truck' : 'ph-storefront'"></i>
+          {{ pedido.entrega ? 'Entrega' : 'Retirada' }}
+        </span>
+        <span class="pedido__situacao">
+          <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">{{ nomeDaSituacao(pedido.situacao) }}</span>
+        </span>
+        <span class="pedido__sinal" [class.pago]="pedido.sinalPago">
+          <i class="ph-bold" [class]="pedido.sinalPago ? 'ph-check-circle' : 'ph-hourglass-medium'"></i>
+          {{ pedido.sinalPago ? 'Pago' : 'Pendente' }}
+        </span>
+        <strong class="pedido__valor">{{ total(pedido) | currency: 'BRL' }}</strong>
       </a>
     } @empty {
       <p class="vazio">Nenhum pedido encontrado com esse filtro.</p>

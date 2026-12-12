@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PRODUTOS_AVULSOS } from '../../dados/cardapio-exemplo';
 import { paraTexto } from '../../dados/modelos';
+import { mascaraDeTelefone } from '../../dados/telefone';
 import { PedidosDoPainel } from '../pedidos-do-painel';
 
 /** Uma linha de item enquanto a confeiteira está digitando */
@@ -59,6 +60,13 @@ export class NovoPedido {
   /** Pega o texto digitado num campo */
   texto(evento: Event): string {
     return (evento.target as HTMLInputElement).value;
+  }
+
+  /** WhatsApp com máscara: arruma o que aparece no campo e guarda já formatado */
+  digitarWhatsapp(evento: Event) {
+    const campo = evento.target as HTMLInputElement;
+    campo.value = mascaraDeTelefone(campo.value);
+    this.whatsapp.set(campo.value);
   }
 
   /** Muda um pedaço de um item (ex.: a quantidade do item 2) */

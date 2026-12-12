@@ -2,21 +2,21 @@
 .dashboard {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 /* ----- Cartões ----- */
 .cartoes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); /* quantos couberem por linha */
-  gap: 18px;
+  /* 5 cartões numa linha; o último ("A receber") um pouco mais largo, pro valor caber */
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+  gap: 14px;
 }
 .cartao {
   display: flex;
-  flex-direction: column;   /* ícone em cima, texto embaixo: o valor cabe inteiro */
-  align-items: flex-start;
-  gap: 10px;
-  padding: 16px 18px;
+  align-items: center;   /* ícone do lado do texto: o cartão fica baixinho */
+  gap: 12px;
+  padding: 12px 14px;
   background: var(--branco);
   border: var(--contorno);
   border-radius: 20px;
@@ -29,15 +29,19 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border: var(--contorno);
-  border-radius: 16px;
-  font-size: 26px;
+  border-radius: 14px;
+  font-size: 22px;
 }
 .cartao__titulo { display: block; font-size: 14px; font-weight: 700; color: var(--chocolate-suave); }
 .cartao > div { min-width: 0; }
-.cartao__valor { display: block; font-family: var(--fonte-titulo); font-size: 26px; line-height: 1.1; white-space: nowrap; }
+.cartao__valor { display: block; font-family: var(--fonte-titulo); font-size: 23px; line-height: 1.1; white-space: nowrap; }
+/* Tela média: os cartões quebram em mais linhas, pra não espremer */
+@media (max-width: 1100px) {
+  .cartoes { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
 
 /* ----- Agenda: calendário + pedidos do dia, lado a lado (no celular, empilha) ----- */
 .agenda {
@@ -97,7 +101,7 @@
 }
 
 .dia {
-  min-height: 72px;
+  min-height: 62px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -158,22 +162,54 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 .do-dia {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
-.titulo-dia { display: flex; align-items: center; gap: 8px; font-size: 24px; }
+.do-dia__topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.titulo-dia { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.contagem {
+  padding: 0 10px;
+  background: var(--branco);
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  font-weight: 800;
+}
+.ver-proximos {
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 2px solid var(--chocolate);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ver-proximos:hover { background: var(--baunilha-clara); }
+
+/* A lista rola por dentro: cabem 2 cartões inteiros e a pontinha do 3º, sumindo no degradê */
+.lista-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 272px;
+  padding: 0 4px 8px 0; /* espaço pra sombra do cartão não ser cortada */
+}
 .titulo-dia .etiqueta { background: var(--chocolate); color: var(--branco); }
 
 .pedido {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px;
+  gap: 4px;
+  padding: 10px 14px;
   background: var(--branco);
   border: var(--contorno);
   border-radius: 20px;
@@ -188,10 +224,10 @@
   justify-content: space-between;
   gap: 8px;
 }
-.pedido__hora { display: flex; align-items: center; gap: 6px; font-family: var(--fonte-titulo); font-size: 20px; }
+.pedido__hora { display: flex; align-items: center; gap: 6px; font-family: var(--fonte-titulo); font-size: 18px; }
 .pedido__cliente { font-weight: 800; font-size: 17px; }
-.pedido__resumo { color: var(--chocolate-suave); }
-.pedido__rodape { padding-top: 8px; border-top: 2px dashed var(--linha-clara); font-weight: 700; }
+.pedido__resumo { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--chocolate-suave); }
+.pedido__rodape { padding-top: 6px; border-top: 2px dashed var(--linha-clara); font-weight: 700; }
 .pedido__rodape strong { font-family: var(--fonte-titulo); font-size: 18px; }
 
 .vazio {
@@ -207,7 +243,7 @@
 /* Celular: calendário mais compacto (só o número de pedidos na bolinha) */
 /* ----- Produzir nos próximos 7 dias ----- */
 .producao { display: flex; flex-direction: column; gap: 6px; }
-.producao h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 20px; }
+.producao h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 20px; }
 .producao__linha {
   display: flex;
   justify-content: space-between;

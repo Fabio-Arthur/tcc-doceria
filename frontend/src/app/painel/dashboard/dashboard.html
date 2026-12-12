@@ -63,36 +63,43 @@
     </section>
 
     <div class="lateral">
-      <!-- Pedidos do dia clicado. Clicar num pedido abre o detalhe. -->
+      <!-- Os próximos pedidos (ou os do dia clicado). 2 aparecem; o resto rola por dentro. -->
       <section class="do-dia">
-        <h2 class="titulo-dia">
-          {{ paraData(diaSelecionado()) | date: "EEEE, d/MM" }}
-          @if (diaSelecionado() === hoje) { <span class="etiqueta">hoje</span> }
-        </h2>
+        <div class="do-dia__topo">
+          @if (diaSelecionado(); as dia) {
+            <h2 class="titulo-dia">
+              {{ paraData(dia) | date: "EEEE, d/MM" }}
+              @if (dia === hoje) { <span class="etiqueta">hoje</span> }
+            </h2>
+            <button type="button" class="ver-proximos" (click)="selecionar(dia)">Ver próximos</button>
+          } @else {
+            <h2 class="titulo-dia">Próximos pedidos</h2>
+            <span class="contagem">{{ proximos().length }}</span>
+          }
+        </div>
 
-        @for (pedido of pedidosDoDia(); track pedido.id) {
-          <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
-            <div class="pedido__topo">
-              <strong class="pedido__hora"><i class="ph-bold ph-clock"></i> {{ pedido.hora }}</strong>
-              <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
-                {{ nomeDaSituacao(pedido.situacao) }}
-              </span>
-            </div>
-            <span class="pedido__cliente">{{ pedido.cliente }}</span>
-            <span class="pedido__resumo">
-              {{ pedido.itens[0].nome }}@if (pedido.itens.length > 1) { e mais {{ pedido.itens.length - 1 }} }
-            </span>
-            <div class="pedido__rodape">
-              <span>
-                <i class="ph-bold" [class]="pedido.entrega ? 'ph-truck' : 'ph-storefront'"></i>
-                {{ pedido.entrega ? 'Entrega' : 'Retirada' }}
-              </span>
-              <strong>{{ total(pedido) | currency: 'BRL' }}</strong>
-            </div>
-          </a>
-        } @empty {
-          <p class="vazio">Nenhum pedido neste dia.</p>
-        }
+        <div class="rolagem lista-lateral" appRolagemComFade>
+          @for (pedido of pedidosDaLateral(); track pedido.id) {
+            <a class="pedido" [routerLink]="['/painel/pedidos', pedido.id]">
+              <div class="pedido__topo">
+                <strong class="pedido__hora"><i class="ph-bold ph-clock"></i> {{ quando(pedido) }}</strong>
+                <span class="etiqueta" [style.background]="corDaSituacao(pedido.situacao)">
+                  {{ nomeDaSituacao(pedido.situacao) }}
+                </span>
+              </div>
+              <span class="pedido__cliente">{{ pedido.cliente }}</span>
+              <div class="pedido__rodape">
+                <span class="pedido__resumo">
+                  <i class="ph-bold" [class]="pedido.entrega ? 'ph-truck' : 'ph-storefront'"></i>
+                  {{ pedido.itens[0].nome }}@if (pedido.itens.length > 1) { e mais {{ pedido.itens.length - 1 }} }
+                </span>
+                <strong>{{ total(pedido) | currency: 'BRL' }}</strong>
+              </div>
+            </a>
+          } @empty {
+            <p class="vazio">{{ diaSelecionado() ? 'Nenhum pedido neste dia.' : 'Nenhum pedido pela frente.' }}</p>
+          }
+        </div>
       </section>
 
       <!-- O que produzir nos próximos 7 dias -->

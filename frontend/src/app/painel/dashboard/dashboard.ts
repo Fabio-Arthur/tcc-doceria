@@ -1,8 +1,10 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { corDaSituacao, nomeDaSituacao, paraData, paraTexto, totalDoPedido } from '../../dados/modelos';
+import { Pedido } from '../../dados/modelos';
 import { PedidosDoPainel } from '../pedidos-do-painel';
+import { RolagemComFade } from '../rolagem-com-fade';
 
 /** O formato de um cartão de resumo (o "formulário em branco"). */
 interface CartaoResumo {
@@ -27,7 +29,7 @@ interface ItemProducao {
 }
 
 @Component({
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, RolagemComFade, RouterLink],
   selector: 'app-dashboard',
   styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',
@@ -40,7 +42,8 @@ export class Dashboard {
   hoje = paraTexto(new Date());
 
   // signal = uma "caixinha" que avisa a tela quando o valor muda.
-  diaSelecionado = signal(this.hoje); // o dia que a confeiteira clicou (começa em hoje)
+  // O dia que a confeiteira clicou. null = nenhum: a lateral mostra os PRÓXIMOS pedidos.
+  diaSelecionado = signal<string | null>(null);
   mesVisivel = signal(this.primeiroDiaDoMes(new Date())); // o mês que aparece no calendário
 
   // computed = calculado a partir de signals. Quando eles mudam, se refaz sozinho.
@@ -100,12 +103,37 @@ export class Dashboard {
     return lista;
   });
 
-  pedidosDoDia = computed(() =>
+  /** Os próximos pedidos: de hoje em diante, que ainda não foram entregues, o mais perto primeiro */
+  proximos = computed(() =>
     this.caderno
       .naAgenda()
-      .filter((p) => p.data === this.diaSelecionado())
-      .sort((a, b) => a.hora.localeCompare(b.hora)),
+      .filter((p) => p.data >= this.hoje && p.situacao !== 'entregue')
+      .sort((a, b) => a.data.localeCompare(b.data) || a.hora.localeCompare(b.hora)),
   );
+
+  /** O que aparece na lateral: os pedidos do dia clicado ou, se nenhum, os próximos */
+  pedidosDaLateral = computed(() => {
+    const dia = this.diaSelecionado();
+    if (dia === null) return this.proximos();
+    return this.caderno
+      .naAgenda()
+      .filter((p) => p.data === dia)
+      .sort((a, b) => a.hora.localeCompare(b.hora));
+  });
+
+  // A lista da lateral (pra voltar pro topo quando troca de dia)
+  private listaDaLateral = viewChild(RolagemComFade);
+
+  /** Quando o pedido é: "Hoje · 09:00", "Amanhã · 15:00", "Sáb 19/12 · 16:00" */
+  quando(pedido: Pedido): string {
+    if (this.diaSelecionado() !== null) return pedido.hora; // dia escolhido: todos são do mesmo dia
+    const amanha = paraTexto(new Date(Date.now() + 24 * 60 * 60 * 1000));
+    if (pedido.data === this.hoje) return `Hoje · ${pedido.hora}`;
+    if (pedido.data === amanha) return `Amanhã · ${pedido.hora}`;
+    const data = paraData(pedido.data);
+    const diaEMes = `${String(data.getDate()).padStart(2, '0')}/${String(data.getMonth() + 1).padStart(2, '0')}`;
+    return `${this.nomesDaSemana[data.getDay()]} ${diaEMes} · ${pedido.hora}`;
+  }
 
   // O que produzir nos próximos 7 dias (só pedidos com sinal pago e ainda não prontos).
   // Soma tudo com o mesmo nome: 3 pedidos de brigadeiro viram uma linha só.
@@ -117,7 +145,7 @@ export class Dashboard {
       const paraFazer = pedido.situacao === 'confirmado' || pedido.situacao === 'em-producao';
       if (!naSemana || !paraFazer) continue;
       for (const item of pedido.itens) {
-        const nome = item.nome.startsWith('Bolo ') && item.nome !== 'Bolo de pote' ? 'Bolos' : item.nome;
+        const nome = item.nome.startsWith('Bolo ') ? 'Bolos' : item.nome;
         somas.set(nome, (somas.get(nome) ?? 0) + item.quantidade);
       }
     }
@@ -130,8 +158,10 @@ export class Dashboard {
   corDaSituacao = corDaSituacao;
   paraData = paraData;
 
+  /** Clicou num dia: mostra os pedidos dele. Clicou de novo no mesmo: volta pros próximos. */
   selecionar(data: string) {
-    this.diaSelecionado.set(data);
+    this.diaSelecionado.update((atual) => (atual === data ? null : data));
+    this.listaDaLateral()?.voltarProTopo();
   }
 
   /** Vai pro mês anterior (-1) ou pro próximo (+1) */
@@ -142,7 +172,8 @@ export class Dashboard {
 
   voltarPraHoje() {
     this.mesVisivel.set(this.primeiroDiaDoMes(new Date()));
-    this.diaSelecionado.set(this.hoje);
+    this.diaSelecionado.set(null);
+    this.listaDaLateral()?.voltarProTopo();
   }
 
   private primeiroDiaDoMes(data: Date): Date {

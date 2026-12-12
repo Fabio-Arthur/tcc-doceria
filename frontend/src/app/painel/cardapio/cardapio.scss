@@ -1,11 +1,12 @@
-.pagina { display: flex; flex-direction: column; gap: 20px; }
+.pagina { display: flex; flex-direction: column; gap: 14px; }
 
-header h1 { font-size: 34px; }
+header h1 { font-size: 32px; }
 header p { margin: 4px 0 0; max-width: 720px; color: var(--chocolate-suave); font-weight: 600; }
 header strong { color: var(--chocolate); }
 
 .aviso {
   display: flex;
+  font-size: 14px;
   align-items: center;
   gap: 8px;
   margin: 0;
@@ -16,15 +17,73 @@ header strong { color: var(--chocolate); }
   font-weight: 700;
 }
 
+/* 3 caixas por fileira, e as da mesma fileira com a mesma altura (stretch = esticar).
+   Assim cabe tudo numa tela HD sem rolar, e os quadrados ficam alinhados. */
 .grupos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
 }
-.grupo { display: flex; flex-direction: column; gap: 10px; }
-.grupo h2 { display: flex; align-items: center; gap: 8px; font-size: 21px; margin-bottom: 4px; }
+@media (max-width: 1100px) { .grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .grupos { grid-template-columns: minmax(0, 1fr); } }
+
+.grupo { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; }
+.grupo h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; }
 .largo { grid-column: 1 / -1; }
+
+.grupo__topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.botao-editar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 2px solid var(--chocolate);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+/* Com mouse, o botão pode ser mais baixinho */
+@media (pointer: fine) { .botao-editar { min-height: 36px; } }
+.botao-editar:hover { background: var(--baunilha-clara); }
+
+.dica { color: var(--chocolate-suave); font-weight: 700; }
+
+/* Modo ler: lista limpa, nome de um lado e preço do outro */
+.leitura { list-style: none; margin: 0; padding: 0; }
+.leitura li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 2px dashed var(--linha-clara);
+  font-weight: 700;
+}
+.leitura li:last-child { border-bottom: none; }
+.leitura__nome { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.leitura__preco { display: flex; align-items: baseline; gap: 6px; } /* preço e "de 25 em 25" na mesma linha */
+.leitura__preco small { font-weight: 700; color: var(--chocolate-suave); }
+.leitura .pausada { color: var(--chocolate-suave); }
+.leitura .pausada strong { text-decoration: line-through; }
+.selo {
+  padding: 2px 8px;
+  background: var(--branco);
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Docinhos e salgados no modo ler: duas colunas no PC */
+.leitura--colunas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 32px; }
+.leitura--colunas li { border-bottom: none; } /* em colunas, o tracejado ficava torto na última fileira */
 
 input {
   min-height: 44px;
@@ -95,3 +154,41 @@ input:focus { outline: 3px solid var(--baunilha); outline-offset: 1px; }
   .avulsos-titulos, .avulso-linha { grid-template-columns: minmax(0, 1fr) 76px 64px 44px; gap: 6px; }
   .preco input { width: 68px; }
 }
+
+/* ---------- A janela pop-up ---------- */
+.janela {
+  width: min(560px, calc(100vw - 24px));
+  max-height: 85vh;
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--creme);
+  color: var(--chocolate);
+  border: 3px solid var(--chocolate);
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--chocolate);
+}
+/* Só mostra como coluna quando está aberta (fechada, o dialog fica escondido) */
+.janela[open] { display: flex; flex-direction: column; gap: 10px; }
+
+/* O fundo atrás da janela: escurece um pouco e borra a tela */
+.janela::backdrop {
+  background: rgb(59 36 24 / 0.35);
+  backdrop-filter: blur(5px);
+}
+
+.janela__topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.janela__topo h2 { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.fechar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 2px solid var(--chocolate);
+  border-radius: 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+.janela .pronto { width: 100%; min-height: 52px; }
