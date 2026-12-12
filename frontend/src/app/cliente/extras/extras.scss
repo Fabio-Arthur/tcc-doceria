@@ -8,19 +8,20 @@
 }
 .aviso a { text-decoration: underline; }
 
-.tema { margin-top: 14px; }
+.grupo h2 { margin-bottom: 2px; }
+.dica { margin: 0 0 12px; color: var(--chocolate-suave); font-weight: 700; font-size: 14px; }
 
-.avulsos { display: flex; flex-direction: column; gap: 8px; }
+/* O que já foi adicionado */
+.avulsos { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 .avulso {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
-  border: 2px solid var(--linha-clara);
+  padding: 6px 6px 6px 14px;
+  background: var(--baunilha-clara);
+  border: 2px solid var(--chocolate);
   border-radius: 16px;
 }
-.avulso.tem { border-color: var(--chocolate); background: var(--baunilha-clara); }
-.avulso__icone { display: grid; place-items: center; width: 40px; height: 40px; background: var(--morango); border: 2px solid var(--chocolate); border-radius: 12px; font-size: 22px; }
 .avulso__info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .avulso__info small { color: var(--chocolate-suave); font-weight: 700; }
 
@@ -38,8 +39,35 @@
   font-weight: 700;
   cursor: pointer;
 }
-.contador button:disabled { opacity: 0.35; cursor: not-allowed; }
-.contador button:not(:disabled):active { transform: translateY(2px); }
+.contador button:active { transform: translateY(2px); }
+
+/* Botões de "+ Adicionar": tracejados, pra parecer um espaço vazio esperando algo */
+.adicionar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 10px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 3px dashed #c9b3a3;
+  border-radius: 16px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.mais:hover { border-color: var(--chocolate); background: var(--baunilha-clara); }
+.mais.aberto { background: var(--baunilha); border: var(--contorno); box-shadow: 0 3px 0 var(--chocolate); }
+.mais--solto { width: 100%; }
+
+/* A listinha de "qual?" */
+.escolher { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.escolher__titulo { font-weight: 800; }
+.escolher .opcao { min-height: 52px; }
 
 .detalhes { display: flex; flex-direction: column; gap: 14px; }
 .detalhes h2 { margin-bottom: 0; }

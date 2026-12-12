@@ -1,0 +1,104 @@
+/* A bancada: 3 caixinhas | o bolo | 3 caixinhas (igual ao rabisco do Fabo) */
+.bancada {
+  --vao: 14px; /* o espaço entre as caixinhas e o bolo: é por ali que passa a linha */
+  --tracejado: #c9b3a3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
+  column-gap: var(--vao);
+  row-gap: 10px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.bancada__bolo {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+.bancada__bolo app-desenho-do-bolo { width: 100%; }
+
+/* Cada caixinha: o nome do grupo e o que foi escolhido */
+.caixinha {
+  position: relative;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 8px 10px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 3px dashed var(--tracejado); /* tracejada = ainda falta escolher */
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.caixinha.direita { grid-column: 3; }
+.caixinha.feita { border: var(--contorno); }
+.caixinha.aberta { background: var(--baunilha); border: var(--contorno); box-shadow: 0 4px 0 var(--chocolate); }
+.caixinha:hover:not(.aberta) { background: var(--baunilha-clara); }
+
+.caixinha__titulo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--chocolate-suave);
+}
+.caixinha.aberta .caixinha__titulo { color: var(--chocolate); }
+.caixinha__escolha { font-family: var(--fonte-titulo); font-weight: 600; font-size: 16px; line-height: 1.15; }
+.caixinha:not(.feita) .caixinha__escolha { color: #a08878; }
+
+/* A linha que liga a caixinha ao bolo: tracejada até escolher, cheia depois */
+.caixinha::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3px);
+  width: var(--vao);
+  margin-top: -1.5px;
+  border-top: 3px dashed var(--tracejado);
+}
+.caixinha.direita::after { left: auto; right: calc(100% + 3px); }
+.caixinha.feita::after { border-top: var(--contorno); }
+
+/* A gaveta com as opções */
+.gaveta { padding: 14px; }
+.gaveta h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; margin-bottom: 10px; }
+.gaveta h2 small { margin-left: auto; font-family: var(--fonte-texto); font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
+.gaveta .opcao { min-height: 56px; }
+.campo-extra { margin-top: 12px; }
+.campo-extra small { font-weight: 600; color: var(--chocolate-suave); }
+
+/* "Não quero bolo": um link discreto, sem ocupar o espaço de um botão grande */
+.sem-bolo {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  color: var(--chocolate-suave);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Celular estreito: caixinhas mais justas */
+@media (max-width: 420px) {
+  .bancada { --vao: 10px; row-gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+  .caixinha { min-height: 68px; padding: 6px; border-radius: 14px; }
+  .caixinha__titulo { gap: 3px; font-size: 11.5px; }
+  .caixinha__escolha { font-size: 15px; }
+  .bancada__bolo { padding: 4px; border-radius: 20px; }
+}

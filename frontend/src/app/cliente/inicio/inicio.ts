@@ -17,7 +17,7 @@ export class Inicio {
   // O bolo mais barato (o menor tamanho), pro "a partir de R$ 90"
   precoMinimoBolo = Math.min(...GRUPOS_DO_BOLO[0].opcoes.map((o) => o.preco));
 
-  categorias = ['Docinhos', 'Salgados', 'Outros'] as const;
+  categorias = ['Docinhos', 'Salgados'] as const;
   produtosDa(categoria: string) {
     return PRODUTOS_AVULSOS.filter((p) => p.categoria === categoria);
   }

@@ -15,5 +15,14 @@ figcaption { text-align: center; font-weight: 800; }
 figcaption small { font-weight: 600; color: var(--chocolate-suave); }
 
 /* Miniatura: só o bolo, pequeno */
-.pequeno .bolo { width: 64px; }
+.pequeno .bolo { width: var(--largura-miniatura, 64px); }
 .pequeno.apagado svg { opacity: 0.25; }
+
+/* Espaço estreito (o meio da bancada, no celular): a fatia vai pra baixo do bolo.
+   O "container" mede a largura da caixa onde o desenho está, não a da tela. */
+.desenho:not(.pequeno) { container-type: inline-size; width: 100%; }
+@container (max-width: 230px) {
+  .figuras { flex-direction: column; align-items: center; gap: 0; }
+  .fatia { width: 40px; margin-bottom: 0; }
+  figcaption { font-size: 13px; line-height: 1.2; }
+}

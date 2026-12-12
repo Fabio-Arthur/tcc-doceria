@@ -45,6 +45,8 @@ export const GRUPOS_DO_BOLO: GrupoDeOpcoes[] = [
       { id: 'chantininho', nome: 'Chantininho', preco: 0 },
       { id: 'ganache', nome: 'Ganache', preco: 20 },
       { id: 'pasta-americana', nome: 'Pasta americana', preco: 40 },
+      // Naked / no acetato: sem cobertura por fora, dá pra ver as camadas
+      { id: 'sem-cobertura', nome: 'Sem cobertura', detalhe: 'camadas à mostra', preco: 0 },
     ],
   },
 ];
@@ -67,5 +69,4 @@ export const PRODUTOS_AVULSOS: ProdutoAvulso[] = [
   { id: 'coxinha', nome: 'Coxinha', icone: 'ph-bowl-food', categoria: 'Salgados', precoUnitario: 0.9, pacote: 25 },
   { id: 'quibe', nome: 'Quibe', icone: 'ph-bowl-food', categoria: 'Salgados', precoUnitario: 1.2, pacote: 25 },
   { id: 'empadinha', nome: 'Empadinha', icone: 'ph-bowl-food', categoria: 'Salgados', precoUnitario: 1.2, pacote: 25 },
-  { id: 'bolo-de-pote', nome: 'Bolo de pote', icone: 'ph-jar', categoria: 'Outros', precoUnitario: 12, pacote: 5 },
 ];

@@ -3,102 +3,93 @@
 <div class="montagem">
   <div class="montagem__escolhas">
     <div class="titulo-tela">
-      <h1>Decoração e extras</h1>
-      <p>{{ pedido.querBolo() ? 'Deixe o bolo do seu jeito e adicione docinhos e salgados.' : 'Escolha os docinhos e salgados.' }}</p>
+      <h1>Mais alguma coisa?</h1>
+      <p>{{ pedido.querBolo() ? 'Tudo aqui é opcional.' : 'Escolha os docinhos e salgados.' }}</p>
     </div>
 
     @if (pedido.querBolo()) {
-      <div class="caixa desenho-celular"><app-desenho-do-bolo /></div>
-
       @if (!pedido.boloCompleto()) {
         <p class="aviso">
           Falta escolher algumas opções do bolo.
           <a routerLink="/pedido/bolo">Voltar pro bolo</a>
         </p>
       }
-
-      <!-- Decoração: escolhe uma -->
-      <section class="caixa grupo">
-        <h2><i class="ph-bold" [class]="decoracoes.icone"></i> {{ decoracoes.titulo }}</h2>
-        <div class="opcoes">
-          @for (opcao of decoracoes.opcoes; track opcao.id) {
-            <button
-              type="button"
-              class="opcao"
-              [class.escolhida]="pedido.decoracao() === opcao.id"
-              (click)="pedido.escolher(decoracoes, opcao)"
-            >
-              <span class="opcao__nome">{{ opcao.nome }}</span>
-              <span class="opcao__detalhe">{{ opcao.detalhe }}</span>
-              <span class="opcao__preco">{{ opcao.preco === 0 ? 'incluso' : '+ ' + (opcao.preco | currency: 'BRL') }}</span>
-            </button>
-          }
-        </div>
-
-        <!-- O campo do tema só aparece se escolheu "Tema personalizado" -->
-        @if (pedido.decoracao() === 'tema') {
-          <label class="campo tema">
-            <span>Qual o tema?</span>
-            <input
-              type="text"
-              placeholder="Ex.: dinossauros, Frozen, time de futebol..."
-              [value]="pedido.tema()"
-              (input)="pedido.tema.set(texto($event))"
-            />
-          </label>
-        }
-      </section>
     } @else {
       <button type="button" class="botao botao--secundario" (click)="queroBoloTambem()"><i class="ph-bold ph-cake"></i> Quero um bolo também</button>
     }
 
-    <!-- Docinhos e salgados: botões de + e − -->
+    <!-- Docinhos e salgados: só aparece o que a pessoa adicionou, mais os botões de adicionar -->
     <section class="caixa grupo">
-      <h2><i class="ph-bold ph-cookie"></i> Docinhos e salgados</h2>
-      <div class="avulsos">
-        @for (produto of produtos; track produto.id) {
-          <div class="avulso" [class.tem]="quantidadeDe(produto.id) > 0">
-            <span class="avulso__icone"><i class="ph-bold" [class]="produto.icone"></i></span>
-            <div class="avulso__info">
-              <strong>{{ produto.nome }}</strong>
-              <small>{{ produto.precoUnitario | currency: 'BRL' }} cada · de {{ produto.pacote }} em {{ produto.pacote }}</small>
-            </div>
-            <div class="contador">
-              <button
-                type="button"
-                aria-label="Tirar"
-                [disabled]="quantidadeDe(produto.id) === 0"
-                (click)="pedido.mudarQuantidade(produto, -1)"
-              >−</button>
-              <span>{{ quantidadeDe(produto.id) }}</span>
-              <button type="button" aria-label="Adicionar" (click)="pedido.mudarQuantidade(produto, 1)">+</button>
-            </div>
-          </div>
-        }
-      </div>
-    </section>
+      <h2><i class="ph-bold ph-cookie"></i> Quer docinhos ou salgados?</h2>
+      <p class="dica">Vendidos de 25 em 25.</p>
 
-    <!-- Detalhes: cada coisa no seu campo, pra confeiteira não perder nada -->
-    <section class="caixa grupo detalhes">
-      <h2><i class="ph-bold ph-note-pencil"></i> Detalhes (opcional)</h2>
-
-      @if (pedido.querBolo()) {
-        <label class="campo">
-          <span>Frase escrita no bolo</span>
-          <input type="text" maxlength="40" placeholder="Ex.: Parabéns, Ana!" [value]="pedido.frase()" (input)="pedido.frase.set(texto($event))" />
-        </label>
+      @if (adicionados().length > 0) {
+        <div class="avulsos">
+          @for (produto of adicionados(); track produto.id) {
+            <div class="avulso">
+              <div class="avulso__info">
+                <strong>{{ produto.nome }}</strong>
+                <small>{{ produto.precoUnitario | currency: 'BRL' }} cada</small>
+              </div>
+              <div class="contador">
+                <!-- Chegou a zero? Sai da lista sozinho -->
+                <button type="button" [attr.aria-label]="'Tirar 25 de ' + produto.nome" (click)="pedido.mudarQuantidade(produto, -1)">−</button>
+                <span>{{ quantidadeDe(produto.id) }}</span>
+                <button type="button" [attr.aria-label]="'Pôr mais 25 de ' + produto.nome" (click)="pedido.mudarQuantidade(produto, 1)">+</button>
+              </div>
+            </div>
+          }
+        </div>
       }
 
-      <label class="campo">
-        <span>Alguma restrição?</span>
-        <input type="text" placeholder="Ex.: sem lactose, sem glúten, alergia a amendoim" [value]="pedido.restricoes()" (input)="pedido.restricoes.set(texto($event))" />
-      </label>
+      <div class="adicionar">
+        @for (categoria of categorias; track categoria) {
+          <button
+            type="button"
+            class="mais"
+            [class.aberto]="aberta() === categoria"
+            [attr.aria-expanded]="aberta() === categoria"
+            (click)="alternar(categoria)"
+          >
+            <i class="ph-bold ph-plus"></i> Adicionar {{ nomeNoBotao[categoria] }}
+          </button>
+        }
+      </div>
 
-      <label class="campo">
-        <span>Outras observações</span>
-        <textarea placeholder="Ex.: cores da festa, horário da festa..." [value]="pedido.observacoes()" (input)="pedido.observacoes.set(texto($event))"></textarea>
-      </label>
+      <!-- A listinha pra escolher qual (abre embaixo dos botões) -->
+      @if (aberta(); as categoria) {
+        <div class="escolher">
+          <span class="escolher__titulo">Qual {{ nomeNoBotao[categoria] }}?</span>
+          <div class="opcoes">
+            @for (produto of produtosDa(categoria); track produto.id) {
+              <button type="button" class="opcao" (click)="adicionar(produto)">
+                <span class="opcao__nome">{{ produto.nome }}</span>
+                <span class="opcao__preco">{{ produto.precoUnitario | currency: 'BRL' }} cada</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
     </section>
+
+    <!-- Restrição e observação: fechadas até a pessoa precisar -->
+    @if (mostrarObservacoes()) {
+      <section class="caixa grupo detalhes">
+        <h2><i class="ph-bold ph-note-pencil"></i> Observações</h2>
+        <label class="campo">
+          <span>Alguma restrição?</span>
+          <input type="text" placeholder="Ex.: sem lactose, sem glúten, alergia a amendoim" [value]="pedido.restricoes()" (input)="pedido.restricoes.set(texto($event))" />
+        </label>
+        <label class="campo">
+          <span>Outras observações</span>
+          <textarea placeholder="Ex.: cores da festa, horário da festa..." [value]="pedido.observacoes()" (input)="pedido.observacoes.set(texto($event))"></textarea>
+        </label>
+      </section>
+    } @else {
+      <button type="button" class="mais mais--solto" (click)="mostrarObservacoes.set(true)">
+        <i class="ph-bold ph-plus"></i> Adicionar restrição ou observação
+      </button>
+    }
   </div>
 
   <app-previa />

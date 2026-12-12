@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { DesenhoDoBolo } from '../desenho-do-bolo/desenho-do-bolo';
 import { PedidoEmAndamento } from '../pedido-em-andamento';
 
@@ -12,4 +12,5 @@ import { PedidoEmAndamento } from '../pedido-em-andamento';
 })
 export class Previa {
   pedido = inject(PedidoEmAndamento);
+  comDesenho = input(true); // na tela do bolo, o desenho já está no meio da bancada
 }

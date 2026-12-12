@@ -1,7 +1,7 @@
 <aside class="caixa previa">
   <h2><i class="ph-bold ph-receipt"></i> Seu pedido</h2>
 
-  @if (pedido.querBolo()) {
+  @if (pedido.querBolo() && comDesenho()) {
     <app-desenho-do-bolo />
   }
 

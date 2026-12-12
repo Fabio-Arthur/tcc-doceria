@@ -111,6 +111,14 @@ input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; marg
 }
 .campo__erro { color: #b3261e; font-size: 14px; }
 
+/* Lista que rola por dentro (painel). Enquanto tiver mais embaixo, a diretiva
+   appRolagemComFade põe a classe "tem-mais" e o fim da lista vai sumindo num degradê. */
+.rolagem { overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.rolagem.tem-mais {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 70px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 70px), transparent);
+}
+
 /* ----- Telas de montar o pedido (cliente) ----- */
 
 /* Escolhas na esquerda, prévia do pedido na direita. No celular, a prévia some
@@ -127,6 +135,12 @@ input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; marg
   .montagem { grid-template-columns: minmax(0, 1fr); }
   .montagem app-previa { display: none; }
   .desenho-celular { display: block; }
+}
+@media (max-width: 560px) {
+  .caixa { padding: 16px; }
+  .montagem__escolhas { gap: 14px; }
+  .titulo-tela h1 { font-size: 26px; }
+  .titulo-tela p { font-size: 15px; }
 }
 
 .titulo-tela h1 { font-size: 30px; }

@@ -93,7 +93,7 @@ export interface ProdutoAvulso {
   id: string;
   nome: string;
   icone: string;
-  categoria: 'Docinhos' | 'Salgados' | 'Outros';
+  categoria: 'Docinhos' | 'Salgados';
   precoUnitario: number;
   pacote: number; // de quanto em quanto aumenta
   disponivel?: boolean;

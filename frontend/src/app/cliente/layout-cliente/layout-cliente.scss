@@ -8,11 +8,16 @@
   border-bottom: var(--contorno);
 }
 .marca { display: flex; align-items: center; gap: 10px; }
-.marca__logo { width: 48px; height: 48px; }
-.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 26px; color: var(--rosa-escuro); }
+.marca__logo { height: 56px; width: auto; }
+
+@media (max-width: 560px) {
+  .cabecalho { padding: 6px 16px; }
+  .marca__logo { height: 50px; }
+  .miolo { padding-top: 12px; }
+}
 
 .miolo {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 20px 16px 120px; /* espaço embaixo pra barra do subtotal não tampar nada */
+  padding: 20px 16px 32px;
 }

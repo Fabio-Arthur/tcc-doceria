@@ -1,3 +1,7 @@
+/* A barra fica "flutuando" embaixo da tela. Este espaço reservado no fim da página
+   garante que ela não tampe o último pedaço da tela (e só existe onde tem barra). */
+:host { display: block; height: 96px; }
+
 .barra {
   position: fixed;
   left: 0;

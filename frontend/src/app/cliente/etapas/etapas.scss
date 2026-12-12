@@ -1,7 +1,7 @@
 .etapas {
   display: flex;
   gap: 8px;
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   padding: 0;
   list-style: none;
 }
@@ -10,7 +10,7 @@ li {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 6px 10px;
   background: var(--branco);
   border: 2px solid var(--linha-clara);
   border-radius: 14px;

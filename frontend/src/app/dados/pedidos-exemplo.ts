@@ -32,7 +32,7 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
   {
     id: 4, data: '2026-12-11', hora: '09:00', cliente: 'Ana Prado', whatsapp: '(47) 99999-0104',
     entrega: false, endereco: '',
-    itens: [{ nome: 'Bolo de pote', detalhes: ['Sabores sortidos'], quantidade: 20, precoUnitario: 12 }],
+    itens: [{ nome: 'Empadinha', detalhes: ['Frango'], quantidade: 200, precoUnitario: 1.2 }],
     tema: '', observacoes: '', sinalPago: true, situacao: 'pronto',
   },
   {

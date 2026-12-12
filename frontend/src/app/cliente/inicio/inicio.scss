@@ -11,7 +11,30 @@
 .destaque h1 { font-size: 36px; line-height: 1.1; }
 .destaque p { margin: 0; font-size: 17px; font-weight: 600; max-width: 520px; }
 .destaque__botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.destaque__bolo { width: 150px; height: 150px; flex: none; transform: rotate(6deg); }
+.destaque__foto {
+  width: 220px;
+  height: 220px;
+  flex: none;
+  object-fit: cover;
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+  transform: rotate(3deg);
+}
+
+/* Galeria: 3 fotos lado a lado; no celular, arrasta pro lado */
+.galeria {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  scroll-snap-type: x mandatory;
+}
+.foto { margin: 0; padding: 10px; scroll-snap-align: start; }
+.foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+.foto figcaption { margin-top: 8px; font-weight: 800; text-align: center; }
 
 .como-funciona { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .passo {
@@ -38,7 +61,8 @@
 
 .secao { font-size: 28px; }
 
-.cardapio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+/* Bolo na linha de cima; Docinhos e Salgados dividem a linha de baixo */
+.cardapio { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 
 .produto--bolo {
   grid-column: 1 / -1;
@@ -72,7 +96,10 @@
 @media (max-width: 560px) {
   .destaque { padding: 20px; }
   .destaque h1 { font-size: 28px; }
-  .destaque__bolo { display: none; }
+  .destaque { flex-direction: column; align-items: stretch; }
+  .destaque__foto { order: -1; width: 100%; height: 190px; transform: none; }
+  .galeria { grid-auto-columns: 75%; }
+  .cardapio { grid-template-columns: 1fr; }
   .destaque__botoes .botao { flex: 1 1 100%; }
   .produto--bolo { flex-wrap: wrap; }
   .produto--bolo .botao { flex: 1 1 100%; }

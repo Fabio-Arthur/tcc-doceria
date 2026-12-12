@@ -22,11 +22,11 @@ export const routes: Routes = [
     path: '',
     component: LayoutCliente,
     children: [
-      { path: '', component: Inicio, title: 'Confeite-se' },
-      { path: 'pedido/bolo', component: MonteSeuBolo, title: 'Monte seu bolo · Confeite-se' },
-      { path: 'pedido/extras', component: Extras, title: 'Decoração e extras · Confeite-se' },
-      { path: 'pedido/revisao', component: Revisao, title: 'Revisão · Confeite-se' },
-      { path: 'pedido/enviado', component: Enviado, title: 'Pedido enviado · Confeite-se' },
+      { path: '', component: Inicio, title: 'LuAntunes Doceria' },
+      { path: 'pedido/bolo', component: MonteSeuBolo, title: 'Monte seu bolo · LuAntunes Doceria' },
+      { path: 'pedido/extras', component: Extras, title: 'Docinhos e detalhes · LuAntunes Doceria' },
+      { path: 'pedido/revisao', component: Revisao, title: 'Revisão · LuAntunes Doceria' },
+      { path: 'pedido/enviado', component: Enviado, title: 'Pedido enviado · LuAntunes Doceria' },
     ],
   },
 

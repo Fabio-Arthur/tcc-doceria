@@ -3,15 +3,28 @@
     <!-- O bolo visto de fora -->
     <svg class="bolo" viewBox="0 0 200 150" role="img" [attr.aria-label]="'Desenho do bolo: ' + legenda()">
       <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
-        <!-- prato -->
-        <ellipse cx="100" cy="124" [attr.rx]="larguraDoPrato()" ry="14" fill="#ffffff" />
+        <!-- prato, com a aba (a borda de dentro, mais clarinha) -->
+        <ellipse cx="100" [attr.cy]="meioDoPrato" [attr.rx]="larguraDoPrato()" [attr.ry]="alturaDoPrato()" fill="#ffffff" />
+        <ellipse cx="100" [attr.cy]="meioDoPrato" [attr.rx]="larguraDoPrato() * 0.8" [attr.ry]="alturaDoPrato() * 0.8" fill="none" stroke="#ecd9c8" stroke-width="2" />
 
         @if (redondo()) {
-          <path [attr.d]="lateralRedonda()" [attr.fill]="corCobertura()" />
-          <ellipse cx="100" cy="62" [attr.rx]="largura() / 2" ry="10" [attr.fill]="corCobertura()" />
+          <path [attr.d]="lateralRedonda()" [attr.fill]="corDaLateral()" />
+          @if (semCobertura()) {
+            @for (faixa of faixasDeRecheio(); track $index) {
+              <path [attr.d]="faixa" [attr.fill]="corRecheio()" stroke-width="1.5" />
+            }
+            <path [attr.d]="lateralRedonda()" fill="none" />
+          }
+          <ellipse cx="100" [attr.cy]="topo" [attr.rx]="largura() / 2" [attr.ry]="profundidade() / 2" [attr.fill]="corDoTopo()" />
         } @else {
-          <rect [attr.x]="esquerda()" y="62" [attr.width]="largura()" height="58" rx="3" [attr.fill]="corCobertura()" />
-          <polygon [attr.points]="tampo()" [attr.fill]="corCobertura()" />
+          <rect [attr.x]="esquerda()" [attr.y]="frenteEmCima()" [attr.width]="largura()" height="56" rx="3" [attr.fill]="corDaLateral()" />
+          @if (semCobertura()) {
+            @for (faixa of faixasDeRecheio(); track $index) {
+              <path [attr.d]="faixa" [attr.fill]="corRecheio()" stroke-width="1.5" />
+            }
+            <rect [attr.x]="esquerda()" [attr.y]="frenteEmCima()" [attr.width]="largura()" height="56" rx="3" fill="none" />
+          }
+          <polygon [attr.points]="tampo()" [attr.fill]="corDoTopo()" />
         }
 
         <!-- Detalhe da cobertura -->
@@ -25,7 +38,7 @@
           }
         } @else if (cobertura() === 'pasta-americana') {
           <!-- fita na base do bolo -->
-          <rect [attr.x]="esquerda()" y="104" [attr.width]="largura()" height="9" fill="#ff8fb8" />
+          <rect [attr.x]="esquerda()" [attr.y]="alturaDaFita()" [attr.width]="largura()" height="9" fill="#ff8fb8" />
         }
 
         <!-- Decoração em cima -->
@@ -59,7 +72,7 @@
     @if (!pequeno()) {
       <svg class="fatia" viewBox="0 0 60 96" role="img" aria-label="Fatia mostrando a massa e o recheio">
         <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
-          <rect x="6" y="14" width="48" height="10" rx="3" [attr.fill]="corCobertura()" />
+          <rect x="6" y="14" width="48" height="10" rx="3" [attr.fill]="corDoTopo()" />
           <rect x="6" y="24" width="48" height="16" [attr.fill]="corMassa()" />
           <rect x="6" y="40" width="48" height="8" [attr.fill]="corRecheio()" />
           <rect x="6" y="48" width="48" height="16" [attr.fill]="corMassa()" />
