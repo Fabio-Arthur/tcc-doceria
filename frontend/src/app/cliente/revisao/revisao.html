@@ -16,26 +16,36 @@
     <!-- Resumo do que foi escolhido -->
     <section class="caixa resumo">
       <div class="resumo__topo">
-        <h2>Seu pedido</h2>
+        <h2><i class="ph-bold ph-receipt"></i> Seu pedido</h2>
         <a routerLink="/pedido/bolo">Alterar</a>
       </div>
 
       @if (pedido.linhasDoBolo().length > 0) {
-        <app-desenho-do-bolo />
-        <h3><i class="ph-bold ph-cake"></i> Bolo</h3>
-        @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
-          <div class="linha">
-            <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
-            <span>{{ linha.valor === 0 ? 'incluso' : (linha.valor | currency: 'BRL') }}</span>
+        <!-- O bolo numa linha só (o cliente já viu cada parte na tela anterior) -->
+        <div class="item-bolo">
+          <app-desenho-do-bolo [pequeno]="true" />
+          <div class="item-bolo__texto">
+            <strong>{{ nomeDoBolo() }}</strong>
+            <small>{{ partesDoBolo() }}</small>
           </div>
-        }
+          <strong class="item-bolo__preco">{{ precoDoBolo() | currency: 'BRL' }}</strong>
+        </div>
+        <!-- <details> = um "abre e fecha" que já vem pronto no HTML -->
+        <details class="partes">
+          <summary>Ver o preço de cada parte</summary>
+          @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
+            <div class="linha">
+              <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
+              <span>{{ linha.valor === 0 ? 'incluso' : (linha.valor | currency: 'BRL') }}</span>
+            </div>
+          }
+        </details>
         @if (pedido.tema()) {
           <p class="nota"><i class="ph-bold ph-palette"></i> Tema: {{ pedido.tema() }}</p>
         }
       }
 
       @if (pedido.linhasAvulsas().length > 0) {
-        <h3><i class="ph-bold ph-cookie"></i> Docinhos e salgados</h3>
         @for (linha of pedido.linhasAvulsas(); track linha.nome) {
           <div class="linha">
             <span>{{ linha.titulo }} {{ linha.nome }}</span>
@@ -66,26 +76,28 @@
 
     <!-- Dados do cliente -->
     <section class="caixa dados">
-      <h2>Seus dados</h2>
+      <h2><i class="ph-bold ph-user"></i> Seus dados</h2>
 
-      <label class="campo">
-        <span>Nome</span>
-        <input type="text" autocomplete="name" [value]="pedido.nome()" (input)="pedido.nome.set(texto($event))" />
-        @if (tentouEnviar() && erros().nome) { <span class="campo__erro">{{ erros().nome }}</span> }
-      </label>
+      <div class="lado-a-lado">
+        <label class="campo">
+          <span>Nome</span>
+          <input type="text" autocomplete="name" [value]="pedido.nome()" (input)="pedido.nome.set(texto($event))" />
+          @if (tentouEnviar() && erros().nome) { <span class="campo__erro">{{ erros().nome }}</span> }
+        </label>
 
-      <label class="campo">
-        <span>WhatsApp</span>
-        <input
-          type="tel"
-          inputmode="tel"
-          autocomplete="tel"
-          placeholder="(47) 99999-9999"
-          [value]="pedido.whatsapp()"
-          (input)="pedido.whatsapp.set(texto($event))"
-        />
-        @if (tentouEnviar() && erros().whatsapp) { <span class="campo__erro">{{ erros().whatsapp }}</span> }
-      </label>
+        <label class="campo">
+          <span>WhatsApp</span>
+          <input
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="(47) 99999-9999"
+            [value]="pedido.whatsapp()"
+            (input)="digitarWhatsapp($event)"
+          />
+          @if (tentouEnviar() && erros().whatsapp) { <span class="campo__erro">{{ erros().whatsapp }}</span> }
+        </label>
+      </div>
 
       <!-- LGPD (RNF05): dizer pro cliente pra que servem os dados dele -->
       <small class="privacidade">
@@ -117,26 +129,34 @@
           @if (tentouEnviar() && erros().endereco) { <span class="campo__erro">{{ erros().endereco }}</span> }
         </label>
       }
+    </section>
 
-      <div class="lado-a-lado">
-        <label class="campo">
-          <span>Data</span>
-          <input type="date" [min]="dataMinima" [value]="pedido.data()" (input)="pedido.data.set(texto($event))" />
-          @if (tentouEnviar() && erros().data) { <span class="campo__erro">{{ erros().data }}</span> }
-        </label>
-
-        <label class="campo">
-          <span>Horário</span>
-          <select [value]="pedido.hora()" (change)="pedido.hora.set(texto($event))">
-            <option value="">Escolha</option>
-            @for (horario of horarios; track horario) {
-              <option [value]="horario" [selected]="horario === pedido.hora()">{{ horario }}</option>
-            }
-          </select>
-          @if (tentouEnviar() && erros().hora) { <span class="campo__erro">{{ erros().hora }}</span> }
-        </label>
+    <!-- Quando: dia e hora, e o botão de enviar no fim (é o último passo) -->
+    <section class="caixa quando">
+      <div class="campo">
+        <span>Que dia?</span>
+        <small class="dica">Pedidos com pelo menos {{ antecedencia }} dias de antecedência.</small>
+        <app-calendario [dataMinima]="dataMinima" />
+        @if (tentouEnviar() && erros().data) { <span class="campo__erro">{{ erros().data }}</span> }
       </div>
-      <small class="dica">Pedidos com pelo menos {{ antecedencia }} dias de antecedência.</small>
+
+      <div class="campo">
+        <span>Que horas?</span>
+        <div class="horarios">
+          @for (horario of horarios; track horario) {
+            <button
+              type="button"
+              class="opcao"
+              [class.escolhida]="horario === pedido.hora()"
+              [attr.aria-pressed]="horario === pedido.hora()"
+              (click)="pedido.hora.set(horario)"
+            >
+              {{ horario }}
+            </button>
+          }
+        </div>
+        @if (tentouEnviar() && erros().hora) { <span class="campo__erro">{{ erros().hora }}</span> }
+      </div>
 
       <button type="button" class="botao enviar" [disabled]="enviando()" (click)="enviar()">
         {{ enviando() ? 'Enviando...' : 'Enviar pedido' }}

@@ -1,0 +1,40 @@
+<div class="calendario">
+  <div class="calendario__topo">
+    <button type="button" class="seta" aria-label="Mês anterior" [disabled]="!podeVoltar()" (click)="mudarMes(-1)">
+      <i class="ph-bold ph-caret-left"></i>
+    </button>
+    <strong class="calendario__mes">{{ mes() | date: "MMMM 'de' yyyy" }}</strong>
+    <button type="button" class="seta" aria-label="Próximo mês" (click)="mudarMes(1)">
+      <i class="ph-bold ph-caret-right"></i>
+    </button>
+  </div>
+
+  <div class="grade">
+    @for (letra of letrasDaSemana; track $index) {
+      <span class="semana">{{ letra }}</span>
+    }
+    @for (dia of dias(); track $index) {
+      @if (dia) {
+        <button
+          type="button"
+          class="dia"
+          [class.escolhido]="dia.texto === pedido.data()"
+          [disabled]="!dia.livre"
+          [attr.aria-pressed]="dia.texto === pedido.data()"
+          (click)="escolher(dia)"
+        >
+          {{ dia.numero }}
+        </button>
+      } @else {
+        <span></span>
+      }
+    }
+  </div>
+
+  @if (escolhida(); as data) {
+    <p class="calendario__escolhido">
+      <i class="ph-bold ph-calendar-check"></i>
+      <span>{{ data | date: "EEEE, d 'de' MMMM" }}</span>
+    </p>
+  }
+</div>

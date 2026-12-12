@@ -1,45 +1,99 @@
-:host { display: flex; flex-direction: column; gap: 20px; }
+:host { display: flex; flex-direction: column; gap: 14px; }
 
 .vazio { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 520px; }
 .vazio p { margin: 0; }
 
-.grade { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
-.resumo { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.dados { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+/* ----- Como as caixas se arrumam -----
+   Celular: uma embaixo da outra (recibo, dados, quando).
+   Tela média: recibo na esquerda; dados e quando empilhados na direita.
+   PC: as 3 lado a lado, pra caber tudo sem rolar a tela. */
+.grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 720px) {
+  .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .resumo { grid-row: span 2; }
+}
+@media (min-width: 1040px) {
+  /* recibo mais largo, dados mais estreito (é curto), calendário no meio-termo */
+  .grade { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1.1fr); }
+  .resumo { grid-row: auto; }
+}
 
-h2 { font-size: 22px; }
-h3 { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px; }
+.resumo, .dados, .quando { display: flex; flex-direction: column; gap: 12px; }
 
+h2 { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+
+/* ----- O recibo (Seu pedido) ----- */
+.resumo { gap: 10px; font-size: 17px; }
+.resumo h2 { font-size: 26px; }
 .resumo__topo { display: flex; justify-content: space-between; align-items: center; }
 .resumo__topo a { font-weight: 800; text-decoration: underline; color: var(--chocolate-suave); padding: 8px 0; }
 
 .linha { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
-.linha small { display: block; font-size: 12px; font-weight: 800; color: var(--chocolate-suave); }
+.linha small { display: block; font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
 .linha > span:last-child { flex: none; font-weight: 800; }
 
-.nota { margin: 4px 0 0; padding: 10px 12px; background: var(--creme); border-radius: 12px; font-weight: 600; }
+/* O bolo numa linha: miniatura | nome e partes | preço */
+.item-bolo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'mini texto preco';
+  align-items: center;
+  column-gap: 12px;
+}
+.item-bolo app-desenho-do-bolo { grid-area: mini; --largura-miniatura: 92px; }
+.item-bolo__texto { grid-area: texto; display: flex; flex-direction: column; gap: 2px; }
+.item-bolo__texto strong { font-family: var(--fonte-titulo); font-weight: 600; font-size: 18px; line-height: 1.2; }
+.item-bolo__texto small { color: var(--chocolate-suave); font-weight: 700; font-size: 14px; line-height: 1.3; }
+.item-bolo__preco { grid-area: preco; font-weight: 800; font-size: 18px; }
+
+/* Celular: o preço do bolo desce pra baixo do texto (assim o nome cabe numa linha) */
+@media (max-width: 560px) {
+  .resumo { font-size: 16px; }
+  .item-bolo { grid-template-areas: 'mini texto' 'mini preco'; grid-template-columns: auto minmax(0, 1fr); row-gap: 4px; }
+  .item-bolo app-desenho-do-bolo { --largura-miniatura: 80px; }
+  .item-bolo__preco { justify-self: end; }
+  .destaque { padding: 10px 12px; }
+}
+
+.partes { padding: 0 0 2px; }
+.partes summary { min-height: 32px; display: flex; align-items: center; color: var(--chocolate-suave); font-weight: 800; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.partes[open] { display: flex; flex-direction: column; gap: 6px; }
+
+.nota { margin: 0; padding: 10px 12px; background: var(--creme); border-radius: 12px; font-weight: 600; font-size: 16px; }
 
 .contas {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 4px;
   padding-top: 12px;
   border-top: 2px dashed var(--linha-clara);
 }
-.total { font-size: 18px; }
-.total strong { font-family: var(--fonte-titulo); font-size: 24px; }
-.destaque { padding: 8px 12px; background: var(--baunilha-clara); border: 2px solid var(--chocolate); border-radius: 12px; }
+.total { align-items: baseline; font-size: 20px; }
+.total strong { font-family: var(--fonte-titulo); font-size: 32px; }
+.destaque { padding: 10px 14px; background: var(--baunilha-clara); border: 2px solid var(--chocolate); border-radius: 12px; }
 .contas small { color: var(--chocolate-suave); font-weight: 700; }
 
+/* ----- Seus dados ----- */
+/* O WhatsApp é um pouco mais largo, pra "(47) 99999-9999" caber inteiro */
+.lado-a-lado { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; }
+.lado-a-lado input { width: 100%; min-width: 0; }
+/* No PC a coluna dos dados é estreita: Nome e WhatsApp um embaixo do outro */
+@media (min-width: 1040px) { .lado-a-lado { grid-template-columns: minmax(0, 1fr); } }
+.privacidade { margin-top: -4px; color: var(--chocolate-suave); font-size: 14px; }
 .escolha-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .escolha-dupla .opcao { min-height: 52px; align-items: center; justify-content: center; }
 
-.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.dica { margin-top: -6px; color: var(--chocolate-suave); font-weight: 700; }
-.privacidade { margin-top: -6px; color: var(--chocolate-suave); font-size: 15px; }
+/* ----- Quando ----- */
+.dica { margin-top: -2px; color: var(--chocolate-suave); font-weight: 700; }
+/* Horários em botões: 5 por linha (9 horários = 2 linhas) */
+.horarios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.horarios .opcao { min-height: 44px; padding: 0; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
 .enviar { width: 100%; min-height: 56px; font-size: 19px; }
 
-@media (max-width: 420px) {
-  .lado-a-lado { grid-template-columns: 1fr; }
+/* Com mouse (PC), os botões podem ser um pouco mais baixos: o dedo não precisa acertar */
+@media (pointer: fine) {
+  .horarios .opcao { min-height: 38px; }
+  .escolha-dupla .opcao { min-height: 46px; }
+  .enviar { min-height: 50px; }
 }
