@@ -117,6 +117,20 @@ de fora ser só acabamento.
 - [ ] Mostrar o painel pra mãe e anotar o que ela achar
 - [ ] Separar em dois projetos (cliente e painel), juntos, pra entender
 - [ ] (opcional) Prévia no ar pros colegas verem (GitHub Pages), só com dados de exemplo
+      → preparado em `.github/workflows/publicar-site.yml` (ainda fora do GitHub: o login do `gh`
+      precisa da permissão `workflow`). Só publicar depois de separar o painel do site do cliente.
+
+## 18/12 · O que aconteceu de verdade (encontro 5 do TCC 1 no sistema do professor)
+O plano era começar o banco e a API, mas o professor e a mãe pediram uma mudança importante no
+fluxo do pedido, e a semana foi pra ela e pro site no celular.
+- [x] A confeiteira confirma ANTES do cliente pagar: cartão "Pra conferir", Aceitar/Recusar no painel
+- [x] Protótipo do cliente no celular (docs/prototipos/cliente-celular.html) com as leis de UX
+- [x] Monte seu bolo com gaveta, desenho novo, docinhos em abas, revisão em blocos, início com foto
+- [x] Acompanhar o pedido: linha do tempo, link pro WhatsApp e botão no painel pra avisar o cliente
+- [x] Logo da LuAntunes no painel (sai o nome Confeite-se)
+- [x] Slides atualizados e diário do sistema do professor preenchido
+- [ ] **Atrasado:** desenho do banco, projeto FastAPI e conexão com o PostgreSQL (abaixo) →
+      adiantar nas férias, junto com a API do cardápio, antes de 20/01
 
 ---
 
