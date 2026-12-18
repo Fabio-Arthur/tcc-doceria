@@ -3,6 +3,7 @@
 
 /** As etapas de um pedido. Pedido nunca é apagado: só muda de situação. */
 export type Situacao =
+  | 'aguardando-confirmacao' // o cliente mandou; a confeiteira ainda vai conferir
   | 'aguardando-sinal'
   | 'confirmado'
   | 'em-producao'
@@ -12,6 +13,7 @@ export type Situacao =
 
 /** Nome bonito e cor de cada situação, pra mostrar na tela. */
 export const SITUACOES: { id: Situacao; nome: string; cor: string }[] = [
+  { id: 'aguardando-confirmacao', nome: 'Pra conferir', cor: '#ffd3a8' },
   { id: 'aguardando-sinal', nome: 'Aguardando sinal', cor: 'var(--baunilha-clara)' },
   { id: 'confirmado', nome: 'Confirmado', cor: 'var(--lilas)' },
   { id: 'em-producao', nome: 'Em produção', cor: 'var(--morango)' },

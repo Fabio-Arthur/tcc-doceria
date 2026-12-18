@@ -69,4 +69,6 @@ export const PRODUTOS_AVULSOS: ProdutoAvulso[] = [
   { id: 'coxinha', nome: 'Coxinha', icone: 'ph-bowl-food', categoria: 'Salgados', precoUnitario: 0.9, pacote: 25 },
   { id: 'quibe', nome: 'Quibe', icone: 'ph-bowl-food', categoria: 'Salgados', precoUnitario: 1.2, pacote: 25 },
   { id: 'empadinha', nome: 'Empadinha', icone: 'ph-bowl-food', categoria: 'Salgados', precoUnitario: 1.2, pacote: 25 },
+  // A mãe também faz hambúrguer. Preço de exemplo: confirmar com ela (e se vende mini ou normal)
+  { id: 'mini-hamburguer', nome: 'Mini hambúrguer', icone: 'ph-hamburger', categoria: 'Salgados', precoUnitario: 2.5, pacote: 25 },
 ];

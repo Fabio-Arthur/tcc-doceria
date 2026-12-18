@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, signal } from '@angular/core';
 import { Pedido, Situacao } from '../dados/modelos';
 import { PEDIDOS_EXEMPLO } from '../dados/pedidos-exemplo';
 
@@ -6,12 +6,39 @@ import { PEDIDOS_EXEMPLO } from '../dados/pedidos-exemplo';
 // Todas as telas do painel (dashboard, lista, detalhe, novo pedido) usam este mesmo caderno,
 // então o que muda numa tela aparece nas outras.
 //
-// Por enquanto fica só na memória (recarregou a página, volta ao exemplo).
-// No TCC 2, cada método aqui chama a API e o banco guarda de verdade.
+// Por enquanto fica guardado no NAVEGADOR (localStorage), igual um caderninho na gaveta:
+// recarregou a página, continua lá. E as abas conversam: o cliente manda o pedido numa aba
+// e ele aparece no painel na outra. No TCC 2, isso tudo vira a API e o banco de verdade.
+const CHAVE = 'confeite-se:pedidos';
+
+function lerDoNavegador(): Pedido[] {
+  try {
+    const guardado = globalThis.localStorage?.getItem(CHAVE);
+    if (guardado) return JSON.parse(guardado);
+  } catch {
+    // guardado estragado: começa do exemplo
+  }
+  // structuredClone = faz uma cópia, pra não mexer nos dados de exemplo originais
+  return structuredClone(PEDIDOS_EXEMPLO);
+}
+
 @Injectable({ providedIn: 'root' })
 export class PedidosDoPainel {
-  // structuredClone = faz uma cópia, pra não mexer nos dados de exemplo originais
-  private lista = signal<Pedido[]>(structuredClone(PEDIDOS_EXEMPLO));
+  private lista = signal<Pedido[]>(lerDoNavegador());
+
+  constructor() {
+    // Toda vez que a lista muda, guarda no navegador
+    effect(() => globalThis.localStorage?.setItem(CHAVE, JSON.stringify(this.lista())));
+    // Outra aba mudou a lista? Atualiza esta também (o evento "storage" só chega nas OUTRAS abas)
+    globalThis.addEventListener?.('storage', (evento) => {
+      if (evento.key === CHAVE && evento.newValue) this.lista.set(JSON.parse(evento.newValue));
+    });
+  }
+
+  /** Volta tudo pros pedidos de exemplo (pra recomeçar a demonstração) */
+  restaurarExemplo() {
+    this.lista.set(structuredClone(PEDIDOS_EXEMPLO));
+  }
 
   /** Todos os pedidos (só leitura: pra mudar, usa os métodos abaixo) */
   todos = this.lista.asReadonly();
@@ -25,6 +52,11 @@ export class PedidosDoPainel {
 
   mudarSituacao(id: number, situacao: Situacao) {
     this.alterar(id, (pedido) => ({ ...pedido, situacao }));
+  }
+
+  /** A confeiteira conferiu e aceitou: agora o cliente pode pagar o sinal */
+  aceitar(id: number) {
+    this.alterar(id, (pedido) => ({ ...pedido, situacao: 'aguardando-sinal' }));
   }
 
   /** Regra da mãe: chegou o sinal de 50% → o pedido está confirmado */

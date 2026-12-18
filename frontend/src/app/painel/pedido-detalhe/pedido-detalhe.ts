@@ -6,7 +6,7 @@ import { corDaSituacao, nomeDaSituacao, paraData, Situacao, totalDoPedido } from
 import { PedidosDoPainel } from '../pedidos-do-painel';
 
 // O caminho normal de um pedido, na ordem.
-const CAMINHO: Situacao[] = ['aguardando-sinal', 'confirmado', 'em-producao', 'pronto', 'entregue'];
+const CAMINHO: Situacao[] = ['aguardando-confirmacao', 'aguardando-sinal', 'confirmado', 'em-producao', 'pronto', 'entregue'];
 
 @Component({
   imports: [CurrencyPipe, DatePipe, RouterLink],
@@ -62,6 +62,17 @@ export class PedidoDetalhe {
   recebiOSinal(id: number) {
     // Regra da mãe: o pedido só é confirmado quando o sinal de 50% é pago
     this.caderno.receberSinal(id);
+  }
+
+  /** Nova regra (pedido da mãe e do professor): a confeiteira confere ANTES do cliente pagar */
+  aceitar(id: number) {
+    this.caderno.aceitar(id);
+  }
+
+  recusar(id: number) {
+    if (confirm('Recusar este pedido? Avise o cliente pelo WhatsApp. Ele fica guardado como cancelado.')) {
+      this.caderno.mudarSituacao(id, 'cancelado');
+    }
   }
 
   avancar(id: number) {

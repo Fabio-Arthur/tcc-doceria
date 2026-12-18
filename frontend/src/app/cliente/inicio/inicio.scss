@@ -1,40 +1,48 @@
 :host { display: flex; flex-direction: column; gap: 24px; }
 
+/* ----- Fundo: as fotos grandes, desfocadas e misturadas com a cor do site ----- */
+.fundo-fotos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fundo-fotos::after { /* uma "película" creme e rosa por cima das fotos, pro texto continuar fácil de ler */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(255 246 236 / 0.55), rgb(255 224 236 / 0.6) 55%, rgb(255 246 236 / 0.7));
+}
+.fundo-fotos img {
+  position: absolute;
+  width: clamp(220px, 30vw, 440px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 10px solid var(--branco);
+  border-radius: 28px;
+  box-shadow: 0 10px 0 rgb(59 36 24 / 0.25);
+  filter: blur(3px) saturate(1.1);
+  opacity: 0.85;
+}
+.f1 { top: 8%; left: -4%; transform: rotate(-8deg); }
+.f2 { top: 4%; right: -3%; transform: rotate(7deg); }
+.f3 { bottom: -6%; left: 14%; transform: rotate(5deg); }
+.f4 { bottom: 2%; right: 10%; transform: rotate(-6deg); }
+
+/* O destaque fica translúcido: dá pra ver as fotos desfocadas atrás */
 .destaque {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 28px;
-  background: var(--morango);
+  padding: 32px;
+  background: rgb(255 224 236 / 0.82);
+  backdrop-filter: blur(8px);
 }
 .destaque__texto { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .destaque h1 { font-size: 36px; line-height: 1.1; }
 .destaque p { margin: 0; font-size: 17px; font-weight: 600; max-width: 520px; }
 .destaque__botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.destaque__foto {
-  width: 220px;
-  height: 220px;
-  flex: none;
-  object-fit: cover;
-  border: var(--contorno);
-  border-radius: 24px;
-  box-shadow: var(--sombra);
-  transform: rotate(3deg);
-}
-
-/* Galeria: 3 fotos lado a lado; no celular, arrasta pro lado */
-.galeria {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(220px, 1fr);
-  gap: 14px;
-  overflow-x: auto;
-  padding: 4px 4px 12px;
-  scroll-snap-type: x mandatory;
-}
-.foto { margin: 0; padding: 10px; scroll-snap-align: start; }
-.foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
-.foto figcaption { margin-top: 8px; font-weight: 800; text-align: center; }
 
 .como-funciona { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .passo {
@@ -97,10 +105,17 @@
   .destaque { padding: 20px; }
   .destaque h1 { font-size: 28px; }
   .destaque { flex-direction: column; align-items: stretch; }
-  .destaque__foto { order: -1; width: 100%; height: 190px; transform: none; }
-  .galeria { grid-auto-columns: 75%; }
   .cardapio { grid-template-columns: 1fr; }
   .destaque__botoes .botao { flex: 1 1 100%; }
   .produto--bolo { flex-wrap: wrap; }
   .produto--bolo .botao { flex: 1 1 100%; }
+}
+
+/* Celular: as fotos do fundo ficam maiores e mais pro centro (as margens são finas) */
+@media (max-width: 560px) {
+  .fundo-fotos img { width: 62vw; }
+  .f1 { top: 10%; left: -14%; }
+  .f2 { top: 34%; right: -16%; }
+  .f3 { bottom: 14%; left: -10%; }
+  .f4 { bottom: -4%; right: -8%; }
 }

@@ -151,4 +151,22 @@ export const PEDIDOS_EXEMPLO: Pedido[] = [
     ],
     tema: '', observacoes: 'Cliente desistiu.', sinalPago: false, situacao: 'cancelado',
   },
+  // Pedidos que acabaram de chegar pelo site: a confeiteira ainda precisa aceitar
+  {
+    id: 19, data: '2026-12-22', hora: '15:00', cliente: 'Paula Nunes', whatsapp: '(47) 99999-0119',
+    entrega: false, endereco: '',
+    itens: [
+      { nome: 'Bolo 20 cm', detalhes: ['Quadrado', 'Massa: red velvet', 'Recheio: ninho com morango', 'Cobertura: sem cobertura', 'Decoração floral'], quantidade: 1, precoUnitario: 205 },
+    ],
+    tema: '', observacoes: 'Frase no bolo: "Feliz Natal, vó!"', sinalPago: false, situacao: 'aguardando-confirmacao',
+  },
+  {
+    id: 20, data: '2026-12-27', hora: '10:00', cliente: 'Marcos Lopes', whatsapp: '(47) 99999-0120',
+    entrega: true, endereco: 'Rua Itajaí, 88 - Vila Nova',
+    itens: [
+      { nome: 'Mini hambúrguer', detalhes: [], quantidade: 50, precoUnitario: 2.5 },
+      { nome: 'Coxinha', detalhes: [], quantidade: 100, precoUnitario: 0.9 },
+    ],
+    tema: '', observacoes: '', sinalPago: false, situacao: 'aguardando-confirmacao',
+  },
 ];

@@ -6,7 +6,18 @@ describe('Caderno de pedidos do painel', () => {
 
   beforeEach(() => {
     TestBed.resetTestingModule(); // cada teste começa com o caderno novinho
+    localStorage.clear(); // e sem nada guardado no navegador
     caderno = TestBed.inject(PedidosDoPainel);
+  });
+
+  it('o pedido do site só vai pro sinal depois que a confeiteira aceita', () => {
+    // O pedido 19 dos exemplos chegou pelo site e está "pra conferir"
+    expect(caderno.buscar(19)?.situacao).toBe('aguardando-confirmacao');
+
+    caderno.aceitar(19);
+
+    expect(caderno.buscar(19)?.situacao).toBe('aguardando-sinal');
+    expect(caderno.buscar(19)?.sinalPago).toBe(false); // aceitar não é pagar
   });
 
   it('receber o sinal confirma o pedido (regra da mãe)', () => {

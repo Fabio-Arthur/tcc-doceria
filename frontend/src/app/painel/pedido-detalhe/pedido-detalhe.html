@@ -26,6 +26,20 @@
       <p class="aviso cancelado"><i class="ph-bold ph-x-circle"></i> Este pedido foi cancelado. Ele continua guardado pra histórico.</p>
     }
 
+    <!-- Pedido novo do site: a confeiteira decide aqui em cima, sem precisar rolar -->
+    @if (situacao() === 'aguardando-confirmacao') {
+      <section class="caixa conferir">
+        <i class="ph-bold ph-bell-ringing conferir__icone"></i>
+        <p><strong>Pedido novo do site.</strong> Confira a data e os itens: o cliente só recebe o Pix do sinal depois que você aceitar.</p>
+        <button type="button" class="botao aceitar" (click)="aceitar(pedido.id)">
+          <i class="ph-bold ph-check-fat"></i> Aceitar pedido
+        </button>
+        <button type="button" class="botao botao--secundario" (click)="recusar(pedido.id)">
+          <i class="ph-bold ph-x"></i> Recusar
+        </button>
+      </section>
+    }
+
     <div class="grade">
       <!-- O que foi pedido -->
       <section class="caixa itens">
@@ -83,12 +97,12 @@
           <div class="linha"><span>Na entrega</span><strong>{{ total() / 2 | currency: 'BRL' }}</strong></div>
           <p class="sinal" [class.pago]="sinalPago()">
             <i class="ph-bold" [class]="sinalPago() ? 'ph-check-circle' : 'ph-hourglass-medium'"></i>
-            {{ sinalPago() ? 'Sinal pago' : 'Esperando o Pix do sinal' }}
+            {{ sinalPago() ? 'Sinal pago' : situacao() === 'aguardando-confirmacao' ? 'Pix liberado depois de aceitar' : 'Esperando o Pix do sinal' }}
           </p>
         </section>
 
         <!-- Ações: mudam o pedido no caderno (salvar no banco de verdade vem no TCC 2) -->
-        @if (situacao() !== 'cancelado' && situacao() !== 'entregue') {
+        @if (situacao() !== 'cancelado' && situacao() !== 'entregue' && situacao() !== 'aguardando-confirmacao') {
           <section class="caixa acoes">
             <h2><i class="ph-bold ph-list-checks"></i> Ações</h2>
             @if (!sinalPago()) {
@@ -101,7 +115,7 @@
               </button>
             }
             <button type="button" class="botao botao--secundario largo" (click)="cancelar(pedido.id)">Cancelar pedido</button>
-            <small>Por enquanto as mudanças somem se recarregar a página.</small>
+            <small>Por enquanto fica guardado só neste navegador (no TCC 2 vai pro banco).</small>
           </section>
         }
       </div>

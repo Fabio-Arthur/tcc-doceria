@@ -7,6 +7,7 @@ describe('Pedido do cliente (subtotal e sinal)', () => {
 
   beforeEach(() => {
     TestBed.resetTestingModule();
+    localStorage.clear();
     pedido = TestBed.inject(PedidoEmAndamento);
   });
 

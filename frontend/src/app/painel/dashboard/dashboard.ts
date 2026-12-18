@@ -65,7 +65,14 @@ export class Dashboard {
     return [
       { icone: 'ph-package', titulo: 'Pedidos no mês', valor: String(pedidos.length), cor: 'var(--morango)', filtro: {} },
       { icone: 'ph-truck', titulo: 'Entregas', valor: String(entregas), cor: 'var(--menta)', filtro: {} },
-      { icone: 'ph-storefront', titulo: 'Retiradas', valor: String(pedidos.length - entregas), cor: 'var(--baunilha-clara)', filtro: {} },
+      // Pedidos novos do site esperando a confeiteira aceitar (de qualquer mês: é o mais urgente)
+      {
+        icone: 'ph-bell-ringing',
+        titulo: 'Pra conferir',
+        valor: String(this.caderno.naAgenda().filter((p) => p.situacao === 'aguardando-confirmacao').length),
+        cor: '#ffd3a8',
+        filtro: { situacao: 'aguardando-confirmacao' },
+      },
       {
         icone: 'ph-hourglass-medium',
         titulo: 'Aguardando sinal',

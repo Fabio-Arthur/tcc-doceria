@@ -1,34 +1,66 @@
-@if (pedido.codigoEnviado()) {
-  <app-etapas [atual]="4" />
+@if (pedido.pedidoEnviado(); as enviado) {
+  <app-etapas [atual]="enviado.situacao === 'aguardando-confirmacao' ? 4 : 5" />
 
   <div class="caixa pronto">
-    <img class="festa" src="logo.svg" alt="" />
-    <h1>Pedido anotado!</h1>
-    <p class="codigo">Código do pedido: <strong>{{ pedido.codigoEnviado() }}</strong></p>
+    <p class="codigo">Pedido <strong>CS-{{ enviado.id }}</strong> · {{ total() | currency: 'BRL' }}</p>
 
-    <div class="passo-sinal">
-      <h2><i class="ph-bold ph-hand-coins"></i> Agora é só pagar o sinal</h2>
-      <p class="aviso-sinal">O bolo só começa a ser feito depois que o sinal é pago.</p>
-      <p>
-        Pra confirmar, pague o sinal de <strong>{{ pedido.totalEnviado() / 2 | currency: 'BRL' }}</strong>
-        (50% de {{ pedido.totalEnviado() | currency: 'BRL' }}) no Pix.
-        Assim que o pagamento cair, o pedido é confirmado e entra na agenda da confeiteira.
-      </p>
+    <!-- A linha do tempo do cliente: enviado → confeiteira confere → sinal → na agenda -->
+    <ol class="trilha">
+      <li class="feito"><span class="bolinha"><i class="ph-bold ph-check"></i></span> Enviado</li>
+      <li [class.feito]="passou(enviado.situacao, 2)" [class.atual]="enviado.situacao === 'aguardando-confirmacao'">
+        <span class="bolinha">@if (passou(enviado.situacao, 2)) { <i class="ph-bold ph-check"></i> } @else { 2 }</span> Confeiteira confere
+      </li>
+      <li [class.feito]="passou(enviado.situacao, 3)" [class.atual]="enviado.situacao === 'aguardando-sinal'">
+        <span class="bolinha">@if (passou(enviado.situacao, 3)) { <i class="ph-bold ph-check"></i> } @else { 3 }</span> Sinal
+      </li>
+      <li [class.feito]="passou(enviado.situacao, 3)">
+        <span class="bolinha">@if (passou(enviado.situacao, 3)) { <i class="ph-bold ph-check"></i> } @else { 4 }</span> Na agenda
+      </li>
+    </ol>
 
-      <!-- O Pix de verdade (QR code gerado pela API) chega no TCC 2 -->
-      <div class="pix">
-        <div class="pix__qr">QR code<br />do Pix</div>
-        <div class="pix__texto">
-          <strong>Pix copia e cola</strong>
-          <code>00020126...exemplo</code>
-          <small>Demonstração: o Pix de verdade vem na próxima etapa do projeto.</small>
+    @switch (enviado.situacao) {
+      @case ('aguardando-confirmacao') {
+        <div class="passo esperando">
+          <i class="ph-bold ph-hourglass-medium icone-grande"></i>
+          <h1>Pedido enviado!</h1>
+          <p>A confeiteira vai conferir a data e os itens. Quando ela aceitar, <strong>esta tela atualiza sozinha</strong> e libera o Pix do sinal. Ela também te avisa no WhatsApp.</p>
+          <small>Ainda não precisa pagar nada.</small>
         </div>
-      </div>
-    </div>
+      }
+      @case ('aguardando-sinal') {
+        <div class="passo sinal">
+          <h1><i class="ph-bold ph-confetti"></i> A confeiteira aceitou!</h1>
+          <p>
+            Pra garantir o seu dia, pague o sinal de <strong>{{ total() / 2 | currency: 'BRL' }}</strong>
+            (50% de {{ total() | currency: 'BRL' }}) no Pix.
+          </p>
+          <!-- O Pix de verdade (QR code gerado pela API) chega no TCC 2 -->
+          <div class="pix">
+            <div class="pix__qr">QR code<br />do Pix</div>
+            <div class="pix__texto">
+              <strong>Pix copia e cola</strong>
+              <code>00020126...exemplo</code>
+              <small>Demonstração: o Pix de verdade vem na próxima etapa do projeto.</small>
+            </div>
+          </div>
+          <p class="resto">O restante ({{ total() / 2 | currency: 'BRL' }}) é pago na entrega ou na retirada.</p>
+        </div>
+      }
+      @case ('cancelado') {
+        <div class="passo recusado">
+          <h1>Não deu dessa vez</h1>
+          <p>A confeiteira não conseguiu aceitar este pedido (talvez a agenda do dia esteja cheia). Ela te chama no WhatsApp pra combinar outra data.</p>
+        </div>
+      }
+      @default {
+        <div class="passo sinal">
+          <h1><i class="ph-bold ph-check-circle"></i> Tudo certo!</h1>
+          <p>O sinal foi recebido e o seu pedido está na agenda da confeiteira.</p>
+        </div>
+      }
+    }
 
-    <p class="resto">O restante ({{ pedido.totalEnviado() / 2 | currency: 'BRL' }}) é pago na entrega ou na retirada.</p>
-
-    <button type="button" class="botao" (click)="fazerOutro()">Fazer outro pedido</button>
+    <button type="button" class="botao botao--secundario" (click)="fazerOutro()">Fazer outro pedido</button>
   </div>
 } @else {
   <div class="caixa pronto">
