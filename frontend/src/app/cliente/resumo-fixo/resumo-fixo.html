@@ -1,19 +1,27 @@
+<!-- A notinha: sobe de baixo, em cima da barra -->
+@if (notinhaAberta()) {
+  <div class="veu" (click)="notinhaAberta.set(false)"></div>
+  <div class="notinha"><app-previa [comDesenho]="false" /></div>
+}
 <div class="barra">
   <div class="barra__dentro">
-    @if (pedido.querBolo()) {
-      <app-desenho-do-bolo class="miniatura" [pequeno]="true" />
-    }
-    <div class="valores">
-      <span>Subtotal</span>
-      <strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong>
-      @if (!podeAvancar() && dica()) {
-        <small>{{ dica() }}</small>
+    <!-- Tocar no bolinho ou no subtotal abre a notinha com tudo o que já foi escolhido -->
+    <button type="button" class="ver-pedido" [attr.aria-expanded]="notinhaAberta()" (click)="notinhaAberta.set(!notinhaAberta())">
+      @if (pedido.querBolo()) {
+        <app-desenho-do-bolo class="miniatura" [pequeno]="true" />
       }
-    </div>
+      <span class="valores">
+        <span>Subtotal <i class="ph-bold" [class]="notinhaAberta() ? 'ph-caret-down' : 'ph-caret-up'"></i> <u>{{ notinhaAberta() ? 'fechar' : 'ver pedido' }}</u></span>
+        <strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong>
+        @if (!podeAvancar() && dica()) {
+          <small>{{ dica() }}</small>
+        }
+      </span>
+    </button>
     @if (podeAvancar()) {
-      <a class="botao" [routerLink]="proximo()">{{ textoBotao() }} <i class="ph-bold ph-arrow-right"></i></a>
+      <a class="botao" [class.so-celular]="!botaoNoPc()" [routerLink]="proximo()">{{ textoBotao() }} <i class="ph-bold ph-arrow-right"></i></a>
     } @else {
-      <button class="botao" type="button" disabled>{{ textoBotao() }} <i class="ph-bold ph-arrow-right"></i></button>
+      <button class="botao" [class.so-celular]="!botaoNoPc()" type="button" disabled>{{ textoBotao() }} <i class="ph-bold ph-arrow-right"></i></button>
     }
   </div>
 </div>

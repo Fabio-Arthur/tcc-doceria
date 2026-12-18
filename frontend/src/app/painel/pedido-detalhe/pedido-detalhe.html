@@ -114,6 +114,9 @@
                 Marcar como "{{ nomeDaSituacao(proxima) }}"
               </button>
             }
+            <a class="botao botao--secundario largo" [href]="linkDoAviso()" target="_blank" rel="noopener">
+              <i class="ph-bold ph-whatsapp-logo"></i> {{ situacao() === 'aguardando-sinal' ? 'Avisar o cliente que aceitou' : 'Mandar o link de acompanhar' }}
+            </a>
             <button type="button" class="botao botao--secundario largo" (click)="cancelar(pedido.id)">Cancelar pedido</button>
             <small>Por enquanto fica guardado só neste navegador (no TCC 2 vai pro banco).</small>
           </section>

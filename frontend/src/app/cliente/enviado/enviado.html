@@ -1,70 +1,104 @@
-@if (pedido.pedidoEnviado(); as enviado) {
-  <app-etapas [atual]="enviado.situacao === 'aguardando-confirmacao' ? 4 : 5" />
+@if (mostrado(); as enviado) {
+  @if (!veioPeloLink) {
+    <app-etapas [atual]="enviado.situacao === 'aguardando-confirmacao' ? 4 : 5" />
+  }
 
-  <div class="caixa pronto">
-    <p class="codigo">Pedido <strong>CS-{{ enviado.id }}</strong> · {{ total() | currency: 'BRL' }}</p>
-
-    <!-- A linha do tempo do cliente: enviado → confeiteira confere → sinal → na agenda -->
-    <ol class="trilha">
-      <li class="feito"><span class="bolinha"><i class="ph-bold ph-check"></i></span> Enviado</li>
-      <li [class.feito]="passou(enviado.situacao, 2)" [class.atual]="enviado.situacao === 'aguardando-confirmacao'">
-        <span class="bolinha">@if (passou(enviado.situacao, 2)) { <i class="ph-bold ph-check"></i> } @else { 2 }</span> Confeiteira confere
-      </li>
-      <li [class.feito]="passou(enviado.situacao, 3)" [class.atual]="enviado.situacao === 'aguardando-sinal'">
-        <span class="bolinha">@if (passou(enviado.situacao, 3)) { <i class="ph-bold ph-check"></i> } @else { 3 }</span> Sinal
-      </li>
-      <li [class.feito]="passou(enviado.situacao, 3)">
-        <span class="bolinha">@if (passou(enviado.situacao, 3)) { <i class="ph-bold ph-check"></i> } @else { 4 }</span> Na agenda
-      </li>
-    </ol>
-
-    @switch (enviado.situacao) {
-      @case ('aguardando-confirmacao') {
-        <div class="passo esperando">
+  <div class="acompanhar">
+    <!-- O cartão do topo: muda de cor e de texto conforme a situação -->
+    <section
+      class="caixa topo"
+      [class.esperando]="enviado.situacao === 'aguardando-confirmacao'"
+      [class.recusado]="enviado.situacao === 'cancelado'"
+    >
+      @if (enviado.situacao !== 'aguardando-confirmacao' && enviado.situacao !== 'cancelado') {
+        <!-- confete: o final feliz é o que a pessoa lembra -->
+        <svg class="confete" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#3b2418" stroke-width="2">
+            <rect x="22" y="20" width="10" height="16" rx="3" fill="#ff8fb8" transform="rotate(-20 27 28)" />
+            <rect x="282" y="22" width="10" height="16" rx="3" fill="#ffc94d" transform="rotate(25 287 30)" />
+            <rect x="296" y="150" width="8" height="14" rx="3" fill="#ff8fb8" transform="rotate(40 300 157)" />
+            <rect x="14" y="150" width="8" height="14" rx="3" fill="#ffc94d" transform="rotate(-35 18 157)" />
+          </g>
+        </svg>
+      }
+      <span class="codigo">CS-{{ enviado.id }}</span>
+      @switch (enviado.situacao) {
+        @case ('aguardando-confirmacao') {
           <i class="ph-bold ph-hourglass-medium icone-grande"></i>
           <h1>Pedido enviado!</h1>
-          <p>A confeiteira vai conferir a data e os itens. Quando ela aceitar, <strong>esta tela atualiza sozinha</strong> e libera o Pix do sinal. Ela também te avisa no WhatsApp.</p>
-          <small>Ainda não precisa pagar nada.</small>
-        </div>
-      }
-      @case ('aguardando-sinal') {
-        <div class="passo sinal">
-          <h1><i class="ph-bold ph-confetti"></i> A confeiteira aceitou!</h1>
-          <p>
-            Pra garantir o seu dia, pague o sinal de <strong>{{ total() / 2 | currency: 'BRL' }}</strong>
-            (50% de {{ total() | currency: 'BRL' }}) no Pix.
-          </p>
-          <!-- O Pix de verdade (QR code gerado pela API) chega no TCC 2 -->
-          <div class="pix">
-            <div class="pix__qr">QR code<br />do Pix</div>
-            <div class="pix__texto">
-              <strong>Pix copia e cola</strong>
-              <code>00020126...exemplo</code>
-              <small>Demonstração: o Pix de verdade vem na próxima etapa do projeto.</small>
-            </div>
-          </div>
-          <p class="resto">O restante ({{ total() / 2 | currency: 'BRL' }}) é pago na entrega ou na retirada.</p>
-        </div>
-      }
-      @case ('cancelado') {
-        <div class="passo recusado">
+          <p>A confeiteira vai conferir a data e os itens. Quando ela aceitar, esta tela atualiza e libera o Pix do sinal.</p>
+        }
+        @case ('aguardando-sinal') {
+          <h1>A confeiteira aceitou!</h1>
+          <p>Seu pedido de <b>{{ enviado.data + 'T12:00' | date: "EEEE, d/MM" }} às {{ enviado.hora }}</b> está quase garantido.</p>
+        }
+        @case ('cancelado') {
           <h1>Não deu dessa vez</h1>
           <p>A confeiteira não conseguiu aceitar este pedido (talvez a agenda do dia esteja cheia). Ela te chama no WhatsApp pra combinar outra data.</p>
-        </div>
+        }
+        @default {
+          <h1>Tudo certo!</h1>
+          <p>Sinal recebido: seu pedido de <b>{{ enviado.data + 'T12:00' | date: "EEEE, d/MM" }} às {{ enviado.hora }}</b> está na agenda.</p>
+        }
       }
-      @default {
-        <div class="passo sinal">
-          <h1><i class="ph-bold ph-check-circle"></i> Tudo certo!</h1>
-          <p>O sinal foi recebido e o seu pedido está na agenda da confeiteira.</p>
-        </div>
-      }
+    </section>
+
+    <!-- A linha do tempo em pé (cabe melhor no celular) -->
+    @if (enviado.situacao !== 'cancelado') {
+      <ol class="caixa linha-do-tempo">
+        <li class="feito">
+          <span class="bolinha"><i class="ph-bold ph-check"></i></span>
+          <div><strong>Pedido enviado</strong><small>{{ total() | currency: 'BRL' }} · ainda sem pagar nada</small></div>
+        </li>
+        <li [class.feito]="passou(enviado.situacao, 2)" [class.agora]="enviado.situacao === 'aguardando-confirmacao'">
+          <span class="bolinha"><i class="ph-bold" [class]="passou(enviado.situacao, 2) ? 'ph-check' : 'ph-magnifying-glass'"></i></span>
+          <div>
+            <strong>{{ passou(enviado.situacao, 2) ? 'Confeiteira aceitou' : 'Confeiteira conferindo' }}</strong>
+            <small>{{ passou(enviado.situacao, 2) ? 'data e itens conferidos' : 'ela confere a data e os itens' }}</small>
+          </div>
+        </li>
+        <li [class.feito]="passou(enviado.situacao, 3)" [class.agora]="enviado.situacao === 'aguardando-sinal'">
+          <span class="bolinha"><i class="ph-bold" [class]="passou(enviado.situacao, 3) ? 'ph-check' : 'ph-pix-logo'"></i></span>
+          <div class="passo-sinal">
+            <strong>{{ passou(enviado.situacao, 3) ? 'Sinal pago' : 'Pague o sinal: ' + (total() / 2 | currency: 'BRL') }}</strong>
+            <small>50% agora, o resto ({{ total() / 2 | currency: 'BRL' }}) na entrega ou retirada</small>
+            @if (enviado.situacao === 'aguardando-sinal') {
+              <!-- O Pix de verdade (QR code gerado pela API) chega no TCC 2 -->
+              <div class="pix">
+                <i class="ph-bold ph-qr-code"></i>
+                <div>
+                  <b>Pix copia e cola</b>
+                  <code>00020126...exemplo</code>
+                </div>
+              </div>
+              <small class="demo">Demonstração: o Pix de verdade vem na próxima etapa do projeto.</small>
+            }
+          </div>
+        </li>
+        <li [class.feito]="passou(enviado.situacao, 3)">
+          <span class="bolinha"><i class="ph-bold" [class]="passou(enviado.situacao, 3) ? 'ph-check' : 'ph-calendar-check'"></i></span>
+          <div><strong>Na agenda!</strong><small>aí é só esperar o dia</small></div>
+        </li>
+      </ol>
     }
 
-    <button type="button" class="botao botao--secundario" (click)="fazerOutro()">Fazer outro pedido</button>
+    <!-- Pra voltar aqui depois: o link vai pro WhatsApp da pessoa -->
+    <div class="acoes">
+      <a class="botao largo whatsapp" [href]="linkDoWhatsapp()" target="_blank" rel="noopener">
+        <i class="ph-bold ph-whatsapp-logo"></i> Guardar o link no meu WhatsApp
+      </a>
+      <small>Toque no link quando quiser ver como está o seu pedido.</small>
+      @if (!veioPeloLink) {
+        <button type="button" class="botao botao--secundario largo" (click)="fazerOutro()">Fazer outro pedido</button>
+      }
+    </div>
   </div>
 } @else {
-  <div class="caixa pronto">
-    <h1>Nenhum pedido enviado ainda</h1>
+  <div class="caixa vazio">
+    <h1>Pedido não encontrado</h1>
+    <p>Confira o link, ou faça um pedido novo.</p>
+    <!-- Enquanto não tem servidor (TCC 2), o pedido fica guardado só no navegador onde foi feito -->
+    <small class="aviso-demo">Nesta versão de demonstração, o pedido só aparece no mesmo navegador em que foi feito.</small>
     <a class="botao" routerLink="/">Ver o cardápio</a>
   </div>
 }

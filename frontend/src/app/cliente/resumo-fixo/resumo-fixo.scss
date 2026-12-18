@@ -20,7 +20,38 @@
   justify-content: space-between;
   gap: 12px;
 }
+.ver-pedido {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--chocolate);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ver-pedido u { color: var(--rosa-escuro); }
 .miniatura { flex: none; }
+
+/* A notinha que sobe */
+.veu { position: fixed; inset: 0; z-index: 8; background: rgb(59 36 24 / 0.25); }
+.notinha {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 9;
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  translate: -50% 0;
+  animation: subir 0.2s ease-out;
+}
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .notinha { animation: none; } }
 .valores { flex: 1; display: flex; flex-direction: column; }
 .valores span { font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
 .valores strong { font-family: var(--fonte-titulo); font-size: 26px; line-height: 1.1; }
@@ -33,4 +64,9 @@
   .barra__dentro { gap: 10px; }
   .valores strong { font-size: 22px; }
   .botao { padding: 0 14px; font-size: 16px; }
+}
+
+/* Telas que já têm o próprio botão de seguir no PC (a gaveta do bolo): aqui some, pra não ter dois */
+@media (min-width: 901px) {
+  .so-celular { display: none; }
 }

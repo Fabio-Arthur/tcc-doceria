@@ -18,58 +18,47 @@
       <button type="button" class="botao botao--secundario" (click)="queroBoloTambem()"><i class="ph-bold ph-cake"></i> Quero um bolo também</button>
     }
 
-    <!-- Docinhos e salgados: só aparece o que a pessoa adicionou, mais os botões de adicionar -->
+    <!-- Docinhos e salgados em abas: nunca uma lista enorme de uma vez -->
     <section class="caixa grupo">
-      <h2><i class="ph-bold ph-cookie"></i> Quer docinhos ou salgados?</h2>
-      <p class="dica">Vendidos de 25 em 25.</p>
-
-      @if (adicionados().length > 0) {
-        <div class="avulsos">
-          @for (produto of adicionados(); track produto.id) {
-            <div class="avulso">
-              <div class="avulso__info">
-                <strong>{{ produto.nome }}</strong>
-                <small>{{ produto.precoUnitario | currency: 'BRL' }} cada</small>
-              </div>
-              <div class="contador">
-                <!-- Chegou a zero? Sai da lista sozinho -->
-                <button type="button" [attr.aria-label]="'Tirar 25 de ' + produto.nome" (click)="pedido.mudarQuantidade(produto, -1)">−</button>
-                <span>{{ quantidadeDe(produto.id) }}</span>
-                <button type="button" [attr.aria-label]="'Pôr mais 25 de ' + produto.nome" (click)="pedido.mudarQuantidade(produto, 1)">+</button>
-              </div>
-            </div>
-          }
-        </div>
-      }
-
-      <div class="adicionar">
+      <div class="abas" role="tablist">
         @for (categoria of categorias; track categoria) {
           <button
             type="button"
-            class="mais"
-            [class.aberto]="aberta() === categoria"
-            [attr.aria-expanded]="aberta() === categoria"
-            (click)="alternar(categoria)"
+            role="tab"
+            class="aba"
+            [class.ativa]="aba() === categoria"
+            [attr.aria-selected]="aba() === categoria"
+            (click)="aba.set(categoria)"
           >
-            <i class="ph-bold ph-plus"></i> Adicionar {{ nomeNoBotao[categoria] }}
+            <i class="ph-bold" [class]="categoria === 'Docinhos' ? 'ph-cookie' : 'ph-bowl-food'"></i> {{ categoria }}
+            @if (quantosNa(categoria) > 0) {
+              <span class="aba__conta">{{ quantosNa(categoria) }}</span>
+            }
           </button>
         }
       </div>
+      <p class="dica"><i class="ph-bold ph-package"></i> Vendidos de 25 em 25: cada <b>+</b> põe mais 25.</p>
 
-      <!-- A listinha pra escolher qual (abre embaixo dos botões) -->
-      @if (aberta(); as categoria) {
-        <div class="escolher">
-          <span class="escolher__titulo">Qual {{ nomeNoBotao[categoria] }}?</span>
-          <div class="opcoes">
-            @for (produto of produtosDa(categoria); track produto.id) {
-              <button type="button" class="opcao" (click)="adicionar(produto)">
-                <span class="opcao__nome">{{ produto.nome }}</span>
-                <span class="opcao__preco">{{ produto.precoUnitario | currency: 'BRL' }} cada</span>
-              </button>
-            }
+      <div class="itens" role="tabpanel">
+        @for (produto of produtosDa(aba()); track produto.id) {
+          @let quantidade = quantidadeDe(produto.id);
+          <div class="item" [class.tem]="quantidade > 0">
+            <span class="item__icone"><i class="ph-bold" [class]="produto.icone"></i></span>
+            <div class="item__info">
+              <strong>{{ produto.nome }}</strong>
+              <small>
+                {{ produto.precoUnitario | currency: 'BRL' }} cada
+                @if (quantidade > 0) { · {{ quantidade * produto.precoUnitario | currency: 'BRL' }} }
+              </small>
+            </div>
+            <div class="contador">
+              <button type="button" [disabled]="quantidade === 0" [attr.aria-label]="'Tirar 25 de ' + produto.nome" (click)="pedido.mudarQuantidade(produto, -1)">−</button>
+              <span>{{ quantidade }}</span>
+              <button type="button" class="contador__mais" [attr.aria-label]="'Pôr mais 25 de ' + produto.nome" (click)="pedido.mudarQuantidade(produto, 1)">+</button>
+            </div>
           </div>
-        </div>
-      }
+        }
+      </div>
     </section>
 
     <!-- Restrição e observação: fechadas até a pessoa precisar -->
@@ -92,7 +81,7 @@
     }
   </div>
 
-  <app-previa />
+  <app-previa [comDesenho]="false" />
 </div>
 
 <app-resumo-fixo

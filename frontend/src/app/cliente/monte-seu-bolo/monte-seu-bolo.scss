@@ -1,83 +1,93 @@
-/* A bancada: 3 caixinhas | o bolo | 3 caixinhas (igual ao rabisco do Fabo) */
-.bancada {
-  --vao: 14px; /* o espaço entre as caixinhas e o bolo: é por ali que passa a linha */
-  --tracejado: #c9b3a3;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
-  column-gap: var(--vao);
-  row-gap: 10px;
-  width: 100%;
-  max-width: 680px;
-  margin: 0 auto;
-}
+/* PC: o bolo e as fichinhas na esquerda, a gaveta de opções fixa na direita */
+.montagem { grid-template-columns: minmax(0, 1fr) 380px; }
+.gaveta { position: sticky; top: 16px; }
 
-.bancada__bolo {
-  grid-column: 2;
-  grid-row: 1 / 4;
+/* Barrinha de progresso das 6 escolhas */
+.progresso { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; font-weight: 800; color: var(--chocolate-suave); }
+.progresso__trilho { flex: 1; max-width: 320px; height: 12px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 99px; overflow: hidden; }
+.progresso__trilho i { display: block; height: 100%; background: var(--morango-forte); border-radius: 99px; transition: width 0.3s; }
+
+/* O palco: o bolo grandão em cima de um fundo listrado de confeitaria */
+.palco {
+  position: relative;
   display: grid;
   place-items: center;
-  padding: 8px;
-  background: var(--branco);
+  padding: 18px 12px 10px;
+  background:
+    radial-gradient(circle at 50% 58%, #fff 0 34%, transparent 35%),
+    repeating-linear-gradient(45deg, #ffe9f1 0 14px, var(--morango) 14px 28px);
   border: var(--contorno);
   border-radius: 24px;
   box-shadow: var(--sombra);
 }
-.bancada__bolo app-desenho-do-bolo { width: 100%; }
+.palco app-desenho-do-bolo { width: 100%; max-width: 340px; }
+.palco__preco {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 1;
+  padding: 3px 10px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  background: var(--branco);
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+}
 
-/* Cada caixinha: o nome do grupo e o que foi escolhido */
-.caixinha {
-  position: relative;
-  grid-column: 1;
+/* As fichinhas: 3 por linha */
+.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ficha {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  min-height: 72px;
+  min-height: 66px;
   padding: 8px 10px;
   background: var(--branco);
   color: var(--chocolate);
-  border: 3px dashed var(--tracejado); /* tracejada = ainda falta escolher */
+  border: 3px dashed #c9b3a3; /* tracejada = ainda falta escolher */
   border-radius: 16px;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.caixinha.direita { grid-column: 3; }
-.caixinha.feita { border: var(--contorno); }
-.caixinha.aberta { background: var(--baunilha); border: var(--contorno); box-shadow: 0 4px 0 var(--chocolate); }
-.caixinha:hover:not(.aberta) { background: var(--baunilha-clara); }
+.ficha.feita { background: var(--menta); border: var(--contorno); }
+.ficha.aberta { background: var(--baunilha-clara); border: var(--contorno); box-shadow: 0 4px 0 var(--chocolate); }
+.ficha__titulo { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
+.ficha__ok { margin-left: auto; color: var(--verde); }
+.ficha__escolha { font-family: var(--fonte-titulo); font-weight: 600; font-size: 16px; line-height: 1.15; }
+.ficha:not(.feita) .ficha__escolha { color: #a08878; }
 
-.caixinha__titulo {
+/* A gaveta com as opções. No PC: uma caixa normal, sempre à mostra. */
+.gaveta {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--chocolate-suave);
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--branco);
+  border: var(--contorno);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
 }
-.caixinha.aberta .caixinha__titulo { color: var(--chocolate); }
-.caixinha__escolha { font-family: var(--fonte-titulo); font-weight: 600; font-size: 16px; line-height: 1.15; }
-.caixinha:not(.feita) .caixinha__escolha { color: #a08878; }
-
-/* A linha que liga a caixinha ao bolo: tracejada até escolher, cheia depois */
-.caixinha::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 3px);
-  width: var(--vao);
-  margin-top: -1.5px;
-  border-top: 3px dashed var(--tracejado);
-}
-.caixinha.direita::after { left: auto; right: calc(100% + 3px); }
-.caixinha.feita::after { border-top: var(--contorno); }
-
-/* A gaveta com as opções */
-.gaveta { padding: 14px; }
-.gaveta h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; margin-bottom: 10px; }
+.gaveta h2 { display: flex; align-items: center; gap: 8px; font-size: 21px; }
 .gaveta h2 small { margin-left: auto; font-family: var(--fonte-texto); font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
-.gaveta .opcao { min-height: 56px; }
-.campo-extra { margin-top: 12px; }
+.gaveta .opcoes { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+/* Cada opção numa linha: nome e detalhe na esquerda, preço na direita (cabe mais sem rolar) */
+.gaveta .opcao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 54px;
+  padding: 8px 14px;
+  text-align: left;
+}
+.gaveta .opcao__nome { grid-column: 1; }
+.gaveta .opcao__detalhe { grid-column: 1; }
+.gaveta .opcao__preco { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.gaveta__alca, .gaveta__fechar, .veu { display: none; }
+.gaveta__proximo { align-self: flex-end; width: auto; }
+.gaveta__proximo:disabled { opacity: 0.5; cursor: default; }
 .campo-extra small { font-weight: 600; color: var(--chocolate-suave); }
 
 /* "Não quero bolo": um link discreto, sem ocupar o espaço de um botão grande */
@@ -94,11 +104,65 @@
   cursor: pointer;
 }
 
-/* Celular estreito: caixinhas mais justas */
+/* ----- Celular e tablet: a gaveta sobe de baixo, por cima da tela (igual iFood, Google Maps) ----- */
+@media (max-width: 900px) {
+  .montagem { grid-template-columns: minmax(0, 1fr); }
+  .veu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgb(59 36 24 / 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .veu.visivel { opacity: 1; pointer-events: auto; }
+
+  .gaveta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 21;
+    top: auto;
+    max-height: 66dvh;
+    overflow: auto;
+    padding: 8px 16px 18px;
+    border-width: 3px 0 0;
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -6px 24px rgb(59 36 24 / 0.18);
+    translate: 0 105%;
+    visibility: hidden;
+    transition: translate 0.25s ease-out, visibility 0.25s;
+  }
+  .gaveta.aberta { translate: 0 0; visibility: visible; }
+  .gaveta__alca { display: block; width: 44px; height: 5px; margin: 0 auto; background: #d6c2b2; border-radius: 9px; }
+  .gaveta__fechar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
+    background: none;
+    border: 0;
+    color: var(--chocolate);
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .gaveta h2 small { margin-left: auto; }
+  .gaveta__proximo { align-self: stretch; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaveta, .veu, .progresso__trilho i { transition: none; }
+}
+
+/* Celular estreito: fichinhas mais justas */
 @media (max-width: 420px) {
-  .bancada { --vao: 10px; row-gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
-  .caixinha { min-height: 68px; padding: 6px; border-radius: 14px; }
-  .caixinha__titulo { gap: 3px; font-size: 11.5px; }
-  .caixinha__escolha { font-size: 15px; }
-  .bancada__bolo { padding: 4px; border-radius: 20px; }
+  .fichas { gap: 8px; }
+  .ficha { min-height: 60px; padding: 6px 8px; border-radius: 14px; }
+  .ficha__titulo { gap: 3px; font-size: 11.5px; }
+  .ficha__escolha { font-size: 15px; }
+  .palco { padding: 14px 6px 6px; border-radius: 20px; }
 }

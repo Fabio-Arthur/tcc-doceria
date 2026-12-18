@@ -8,159 +8,182 @@
   </div>
 } @else {
   <div class="titulo-tela">
-    <h1>Revise seu pedido</h1>
-    <p>Confira tudo e diga quando e onde quer receber.</p>
+    <h1>Quase lá!</h1>
+    <p>Diga quando e como quer receber. Você ainda não paga nada.</p>
   </div>
 
+  <!-- Celular: uma coluna (recibo fechadinho em cima e os 3 blocos).
+       PC: na esquerda o que a pessoa preenche; na direita o recibo com o botão (igual carrinho de loja). -->
   <div class="grade">
-    <!-- Resumo do que foi escolhido -->
-    <section class="caixa resumo">
-      <div class="resumo__topo">
-        <h2><i class="ph-bold ph-receipt"></i> Seu pedido</h2>
-        <a routerLink="/pedido/bolo">Alterar</a>
-      </div>
+    <div class="preencher">
+      <!-- 1. Quando -->
+      <section class="caixa bloco">
+        <h2><span class="numero">1</span> Quando?</h2>
+        <small class="dica">Pedidos com pelo menos {{ antecedencia }} dias de antecedência.</small>
 
-      @if (pedido.linhasDoBolo().length > 0) {
-        <!-- O bolo numa linha só (o cliente já viu cada parte na tela anterior) -->
-        <div class="item-bolo">
-          <app-desenho-do-bolo [pequeno]="true" />
-          <div class="item-bolo__texto">
-            <strong>{{ nomeDoBolo() }}</strong>
-            <small>{{ partesDoBolo() }}</small>
-          </div>
-          <strong class="item-bolo__preco">{{ precoDoBolo() | currency: 'BRL' }}</strong>
-        </div>
-        <!-- <details> = um "abre e fecha" que já vem pronto no HTML -->
-        <details class="partes">
-          <summary>Ver o preço de cada parte</summary>
-          @for (linha of pedido.linhasDoBolo(); track linha.titulo) {
-            <div class="linha">
-              <span><small>{{ linha.titulo }}</small> {{ linha.nome }}</span>
-              <span>{{ linha.valor === 0 ? 'incluso' : (linha.valor | currency: 'BRL') }}</span>
-            </div>
+        <div class="dias" role="listbox" aria-label="Escolha o dia">
+          @for (dia of dias; track dia.texto) {
+            <button
+              type="button"
+              class="dia"
+              role="option"
+              [class.escolhido]="pedido.data() === dia.texto"
+              [attr.aria-selected]="pedido.data() === dia.texto"
+              (click)="pedido.data.set(dia.texto); mostrarCalendario.set(false)"
+            >
+              <small>{{ dia.semana }}</small>
+              <b>{{ dia.dia }}</b>
+              <small>{{ dia.mes }}</small>
+            </button>
           }
-        </details>
-        @if (pedido.tema()) {
-          <p class="nota"><i class="ph-bold ph-palette"></i> Tema: {{ pedido.tema() }}</p>
+          <button type="button" class="dia outra" [class.escolhido]="dataForaDaFileira()" (click)="mostrarCalendario.set(!mostrarCalendario())">
+            <i class="ph-bold ph-calendar-dots"></i>
+            <small>{{ dataForaDaFileira() ? (pedido.data() | date: 'dd/MM') : 'outra data' }}</small>
+          </button>
+        </div>
+        @if (mostrarCalendario()) {
+          <app-calendario [dataMinima]="dataMinima" />
         }
-      }
+        @if (tentouEnviar() && erros().data) { <span class="campo__erro">{{ erros().data }}</span> }
 
-      @if (pedido.linhasAvulsas().length > 0) {
+        <div class="horarios" role="listbox" aria-label="Escolha o horário">
+          @for (horario of horarios; track horario) {
+            <button
+              type="button"
+              class="hora"
+              role="option"
+              [class.escolhido]="horario === pedido.hora()"
+              [attr.aria-selected]="horario === pedido.hora()"
+              (click)="pedido.hora.set(horario)"
+            >
+              {{ horario.replace(':00', 'h') }}
+            </button>
+          }
+        </div>
+        @if (tentouEnviar() && erros().hora) { <span class="campo__erro">{{ erros().hora }}</span> }
+      </section>
+
+      <!-- 2. Como recebe -->
+      <section class="caixa bloco">
+        <h2><span class="numero">2</span> Como recebe?</h2>
+        <div class="segmento">
+          <button type="button" [class.escolhido]="!pedido.entrega()" (click)="pedido.entrega.set(false)">
+            <i class="ph-bold ph-storefront"></i> Retiro no ateliê
+          </button>
+          <button type="button" [class.escolhido]="pedido.entrega()" (click)="pedido.entrega.set(true)">
+            <i class="ph-bold ph-truck"></i> Entrega
+          </button>
+        </div>
+        @if (pedido.entrega()) {
+          <label class="campo">
+            <span>Endereço</span>
+            <input
+              type="text"
+              autocomplete="street-address"
+              placeholder="Rua, número, bairro"
+              [value]="pedido.endereco()"
+              (input)="pedido.endereco.set(texto($event))"
+            />
+            @if (tentouEnviar() && erros().endereco) { <span class="campo__erro">{{ erros().endereco }}</span> }
+          </label>
+          <small class="dica">A taxa de entrega é combinada pelo WhatsApp.</small>
+        }
+      </section>
+
+      <!-- 3. Seus dados -->
+      <section class="caixa bloco">
+        <h2><span class="numero">3</span> Seus dados</h2>
+        <div class="lado-a-lado">
+          <label class="campo">
+            <span>Nome</span>
+            <input type="text" autocomplete="name" placeholder="Seu nome" [value]="pedido.nome()" (input)="pedido.nome.set(texto($event))" />
+            @if (tentouEnviar() && erros().nome) { <span class="campo__erro">{{ erros().nome }}</span> }
+          </label>
+          <label class="campo">
+            <span>WhatsApp</span>
+            <input
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="(47) 99999-9999"
+              [value]="pedido.whatsapp()"
+              (input)="digitarWhatsapp($event)"
+            />
+            @if (tentouEnviar() && erros().whatsapp) { <span class="campo__erro">{{ erros().whatsapp }}</span> }
+          </label>
+        </div>
+        <!-- LGPD (RNF05): dizer pro cliente pra que servem os dados dele -->
+        <small class="privacidade">
+          <i class="ph-bold ph-lock-key"></i> Seu nome e WhatsApp servem só pra combinar e entregar este pedido.
+        </small>
+      </section>
+    </div>
+
+    <!-- O recibo (a "notinha") -->
+    <aside class="caixa recibo" [class.aberto]="reciboAberto()">
+      <button type="button" class="recibo__topo" [attr.aria-expanded]="reciboAberto()" (click)="reciboAberto.set(!reciboAberto())">
+        @if (pedido.linhasDoBolo().length > 0) {
+          <app-desenho-do-bolo [pequeno]="true" />
+        }
+        <span class="recibo__titulo">
+          <strong>Seu pedido</strong>
+          <small class="so-celular">{{ reciboAberto() ? 'fechar' : 'ver tudo' }} <i class="ph-bold" [class]="reciboAberto() ? 'ph-caret-up' : 'ph-caret-down'"></i></small>
+        </span>
+        <strong class="recibo__total so-celular">{{ pedido.subtotal() | currency: 'BRL' }}</strong>
+      </button>
+
+      <div class="recibo__corpo">
+        @if (pedido.linhasDoBolo().length > 0) {
+          <div class="linha">
+            <span><b>{{ nomeDoBolo() }}</b><small>{{ partesDoBolo() }}</small></span>
+            <span>{{ precoDoBolo() | currency: 'BRL' }}</span>
+          </div>
+          @if (pedido.tema()) {
+            <p class="nota"><i class="ph-bold ph-palette"></i> Tema: {{ pedido.tema() }}</p>
+          }
+          @if (pedido.frase()) {
+            <p class="nota"><i class="ph-bold ph-pencil-simple"></i> Frase: "{{ pedido.frase() }}"</p>
+          }
+        }
         @for (linha of pedido.linhasAvulsas(); track linha.nome) {
           <div class="linha">
             <span>{{ linha.titulo }} {{ linha.nome }}</span>
             <span>{{ linha.valor | currency: 'BRL' }}</span>
           </div>
         }
-      }
-
-      @if (pedido.querBolo() && pedido.frase()) {
-        <p class="nota"><i class="ph-bold ph-pencil-simple"></i> Frase no bolo: "{{ pedido.frase() }}"</p>
-      }
-      @if (pedido.restricoes()) {
-        <p class="nota"><i class="ph-bold ph-warning-circle"></i> Restrição: {{ pedido.restricoes() }}</p>
-      }
-      @if (pedido.observacoes()) {
-        <p class="nota"><i class="ph-bold ph-note-pencil"></i> {{ pedido.observacoes() }}</p>
-      }
-
-      <div class="contas">
-        <div class="linha total"><span>Total</span><strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong></div>
-        <div class="linha destaque"><span>Sinal pra confirmar (50%)</span><strong>{{ pedido.sinal() | currency: 'BRL' }}</strong></div>
-        <div class="linha"><span>Restante, na entrega/retirada</span><span>{{ pedido.subtotal() - pedido.sinal() | currency: 'BRL' }}</span></div>
-        @if (pedido.entrega()) {
-          <small>A taxa de entrega é combinada pelo WhatsApp.</small>
+        @if (pedido.restricoes()) {
+          <p class="nota"><i class="ph-bold ph-warning-circle"></i> Restrição: {{ pedido.restricoes() }}</p>
         }
-      </div>
-    </section>
+        @if (pedido.observacoes()) {
+          <p class="nota"><i class="ph-bold ph-note-pencil"></i> {{ pedido.observacoes() }}</p>
+        }
+        <a class="alterar" routerLink="/pedido/bolo"><i class="ph-bold ph-pencil-simple"></i> Alterar o pedido</a>
 
-    <!-- Dados do cliente -->
-    <section class="caixa dados">
-      <h2><i class="ph-bold ph-user"></i> Seus dados</h2>
-
-      <div class="lado-a-lado">
-        <label class="campo">
-          <span>Nome</span>
-          <input type="text" autocomplete="name" [value]="pedido.nome()" (input)="pedido.nome.set(texto($event))" />
-          @if (tentouEnviar() && erros().nome) { <span class="campo__erro">{{ erros().nome }}</span> }
-        </label>
-
-        <label class="campo">
-          <span>WhatsApp</span>
-          <input
-            type="tel"
-            inputmode="tel"
-            autocomplete="tel"
-            placeholder="(47) 99999-9999"
-            [value]="pedido.whatsapp()"
-            (input)="digitarWhatsapp($event)"
-          />
-          @if (tentouEnviar() && erros().whatsapp) { <span class="campo__erro">{{ erros().whatsapp }}</span> }
-        </label>
-      </div>
-
-      <!-- LGPD (RNF05): dizer pro cliente pra que servem os dados dele -->
-      <small class="privacidade">
-        <i class="ph-bold ph-lock-key"></i> Seu nome e WhatsApp servem só pra combinar e entregar este pedido.
-      </small>
-
-      <div class="campo">
-        <span>Como quer receber?</span>
-        <div class="escolha-dupla">
-          <button type="button" class="opcao" [class.escolhida]="!pedido.entrega()" (click)="pedido.entrega.set(false)">
-            <span class="opcao__nome"><i class="ph-bold ph-storefront"></i> Retirar</span>
-          </button>
-          <button type="button" class="opcao" [class.escolhida]="pedido.entrega()" (click)="pedido.entrega.set(true)">
-            <span class="opcao__nome"><i class="ph-bold ph-truck"></i> Entrega</span>
-          </button>
+        <div class="contas">
+          <div class="linha total"><span>Total</span><strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong></div>
+          <div class="linha"><span>Sinal (50%), depois que a confeiteira aceitar</span><span>{{ pedido.sinal() | currency: 'BRL' }}</span></div>
+          <div class="linha"><span>Restante, na entrega/retirada</span><span>{{ pedido.subtotal() - pedido.sinal() | currency: 'BRL' }}</span></div>
         </div>
       </div>
 
-      @if (pedido.entrega()) {
-        <label class="campo">
-          <span>Endereço</span>
-          <input
-            type="text"
-            autocomplete="street-address"
-            placeholder="Rua, número, bairro"
-            [value]="pedido.endereco()"
-            (input)="pedido.endereco.set(texto($event))"
-          />
-          @if (tentouEnviar() && erros().endereco) { <span class="campo__erro">{{ erros().endereco }}</span> }
-        </label>
-      }
-    </section>
-
-    <!-- Quando: dia e hora, e o botão de enviar no fim (é o último passo) -->
-    <section class="caixa quando">
-      <div class="campo">
-        <span>Que dia?</span>
-        <small class="dica">Pedidos com pelo menos {{ antecedencia }} dias de antecedência.</small>
-        <app-calendario [dataMinima]="dataMinima" />
-        @if (tentouEnviar() && erros().data) { <span class="campo__erro">{{ erros().data }}</span> }
-      </div>
-
-      <div class="campo">
-        <span>Que horas?</span>
-        <div class="horarios">
-          @for (horario of horarios; track horario) {
-            <button
-              type="button"
-              class="opcao"
-              [class.escolhida]="horario === pedido.hora()"
-              [attr.aria-pressed]="horario === pedido.hora()"
-              (click)="pedido.hora.set(horario)"
-            >
-              {{ horario }}
-            </button>
-          }
-        </div>
-        @if (tentouEnviar() && erros().hora) { <span class="campo__erro">{{ erros().hora }}</span> }
-      </div>
-
-      <button type="button" class="botao enviar" [disabled]="enviando()" (click)="enviar()">
-        {{ enviando() ? 'Enviando...' : 'Enviar pedido' }}
+      <!-- PC: o botão fica no recibo -->
+      <button type="button" class="botao largo enviar so-pc" [disabled]="enviando()" (click)="enviar()">
+        {{ enviando() ? 'Enviando...' : 'Enviar pedido' }} <i class="ph-bold ph-paper-plane-tilt"></i>
       </button>
-    </section>
+      @if (tentouEnviar() && primeiroErro()) {
+        <small class="campo__erro so-pc">{{ primeiroErro() }}</small>
+      }
+    </aside>
+  </div>
+
+  <!-- Celular: a barra de baixo com o total e o botão, onde o dedão alcança -->
+  <div class="barra-enviar so-celular">
+    <div class="barra-enviar__valor">
+      <small>{{ tentouEnviar() && primeiroErro() ? primeiroErro() : 'Sem pagar agora' }}</small>
+      <strong>{{ pedido.subtotal() | currency: 'BRL' }}</strong>
+    </div>
+    <button type="button" class="botao enviar" [disabled]="enviando()" (click)="enviar()">
+      {{ enviando() ? 'Enviando...' : 'Enviar pedido' }} <i class="ph-bold ph-paper-plane-tilt"></i>
+    </button>
   </div>
 }

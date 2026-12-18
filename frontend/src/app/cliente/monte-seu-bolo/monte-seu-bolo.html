@@ -4,91 +4,114 @@
   <div class="montagem__escolhas">
     <div class="titulo-tela">
       <h1>Monte seu bolo</h1>
-      <p>Toque numa caixinha e escolha.</p>
+      <!-- Barrinha de progresso: ver que falta pouco anima a terminar -->
+      <div class="progresso" role="progressbar" [attr.aria-valuenow]="etapa()" aria-valuemin="0" [attr.aria-valuemax]="grupos.length">
+        <span class="progresso__trilho"><i [style.width.%]="(etapa() / grupos.length) * 100"></i></span>
+        <span>Etapa {{ etapa() }} de {{ grupos.length }}</span>
+      </div>
     </div>
 
-    <!-- A bancada: o bolo no meio e as 6 escolhas em volta, ligadas por linhas -->
-    <div class="bancada">
-      @for (grupo of grupos; track grupo.id; let i = $index) {
+    <!-- O palco: o desenho do bolo grandão, que muda a cada escolha -->
+    <div class="palco">
+      <span class="palco__preco">{{ pedido.subtotal() | currency: 'BRL' }}</span>
+      <app-desenho-do-bolo />
+    </div>
+
+    <!-- As 6 fichinhas: tracejada = falta escolher, verde = pronta -->
+    <div class="fichas">
+      @for (grupo of grupos; track grupo.id) {
+        @let escolhida = pedido.escolhida(grupo);
         <button
           type="button"
-          class="caixinha"
-          [class.direita]="i >= 3"
-          [style.grid-row]="(i % 3) + 1"
-          [class.feita]="pedido.escolhida(grupo)"
+          class="ficha"
+          [class.feita]="escolhida"
           [class.aberta]="aberto() === grupo.id"
           [attr.aria-pressed]="aberto() === grupo.id"
-          (click)="aberto.set(grupo.id)"
+          (click)="abrir(grupo)"
         >
-          <span class="caixinha__titulo"><i class="ph-bold" [class]="grupo.icone"></i> {{ grupo.titulo }}</span>
-          <span class="caixinha__escolha">{{ pedido.escolhida(grupo)?.nome ?? 'escolher' }}</span>
+          <span class="ficha__titulo">
+            <i class="ph-bold" [class]="grupo.icone"></i> {{ grupo.titulo }}
+            @if (escolhida) { <i class="ph-bold ph-check ficha__ok"></i> }
+          </span>
+          <span class="ficha__escolha">{{ escolhida?.nome ?? 'escolher' }}</span>
         </button>
       }
-      <div class="bancada__bolo"><app-desenho-do-bolo /></div>
     </div>
-
-    <!-- A gaveta: as opções da caixinha que está aberta -->
-    @let grupo = grupoAberto();
-    <section class="caixa gaveta" aria-live="polite">
-      <h2>
-        <i class="ph-bold" [class]="grupo.icone"></i> {{ grupo.titulo }}
-        <small>{{ posicaoAberta() }} de {{ grupos.length }}</small>
-      </h2>
-      <div class="opcoes">
-        @for (opcao of grupo.opcoes; track opcao.id) {
-          <button
-            type="button"
-            class="opcao"
-            [class.escolhida]="pedido.escolhida(grupo)?.id === opcao.id"
-            (click)="escolher(grupo, opcao)"
-          >
-            <span class="opcao__nome">{{ opcao.nome }}</span>
-            @if (opcao.detalhe) {
-              <span class="opcao__detalhe">{{ opcao.detalhe }}</span>
-            }
-            <!-- O tamanho mostra o preço do bolo; o resto mostra quanto SOMA -->
-            <span class="opcao__preco">
-              @if (grupo.id === 'tamanho') {
-                {{ opcao.preco | currency: 'BRL' }}
-              } @else if (opcao.preco === 0) {
-                incluso
-              } @else {
-                + {{ opcao.preco | currency: 'BRL' }}
-              }
-            </span>
-          </button>
-        }
-      </div>
-
-      <!-- Os detalhes da decoração ficam junto dela: o tema (se escolheu) e a frase -->
-      @if (grupo.id === 'decoracao') {
-        @if (pedido.decoracao() === 'tema') {
-          <label class="campo campo-extra">
-            <span>Qual o tema?</span>
-            <input
-              type="text"
-              placeholder="Ex.: dinossauros, Frozen, time de futebol..."
-              [value]="pedido.tema()"
-              (input)="pedido.tema.set(texto($event))"
-            />
-          </label>
-        }
-        <label class="campo campo-extra">
-          <span>Frase escrita no bolo <small>(opcional)</small></span>
-          <input type="text" maxlength="40" placeholder="Ex.: Parabéns, Ana!" [value]="pedido.frase()" (input)="pedido.frase.set(texto($event))" />
-        </label>
-      }
-    </section>
 
     <button type="button" class="sem-bolo" (click)="naoQueroBolo()">Não quero bolo, só docinhos e salgados</button>
   </div>
 
-  <!-- No PC, a lista com o preço de cada escolha fica do lado (o desenho já está no meio) -->
-  <app-previa [comDesenho]="false" />
+  <!-- A gaveta: no celular sobe de baixo por cima de tudo; no PC fica fixa do lado direito -->
+  <div class="veu" [class.visivel]="gavetaAberta()" (click)="gavetaAberta.set(false)"></div>
+  @let grupo = grupoAberto();
+  <section class="gaveta" [class.aberta]="gavetaAberta()" aria-live="polite">
+    <span class="gaveta__alca" aria-hidden="true"></span>
+    <h2>
+      <i class="ph-bold" [class]="grupo.icone"></i> {{ grupo.titulo }}
+      <small>{{ posicaoAberta() }} de {{ grupos.length }}</small>
+      <button type="button" class="gaveta__fechar" aria-label="Fechar" (click)="gavetaAberta.set(false)"><i class="ph-bold ph-x"></i></button>
+    </h2>
+    <div class="opcoes">
+      @for (opcao of grupo.opcoes; track opcao.id) {
+        <button
+          type="button"
+          class="opcao"
+          [class.escolhida]="pedido.escolhida(grupo)?.id === opcao.id"
+          (click)="escolher(grupo, opcao)"
+        >
+          <span class="opcao__nome">{{ opcao.nome }}</span>
+          @if (opcao.detalhe) {
+            <span class="opcao__detalhe">{{ opcao.detalhe }}</span>
+          }
+          <!-- O tamanho mostra o preço do bolo; o resto mostra quanto SOMA -->
+          <span class="opcao__preco">
+            @if (grupo.id === 'tamanho') {
+              {{ opcao.preco | currency: 'BRL' }}
+            } @else if (opcao.preco === 0) {
+              incluso
+            } @else {
+              + {{ opcao.preco | currency: 'BRL' }}
+            }
+          </span>
+        </button>
+      }
+    </div>
+
+    <!-- Os detalhes da decoração ficam junto dela: o tema (se escolheu) e a frase -->
+    @if (grupo.id === 'decoracao') {
+      @if (pedido.decoracao() === 'tema') {
+        <label class="campo campo-extra">
+          <span>Qual o tema?</span>
+          <input
+            type="text"
+            placeholder="Ex.: dinossauros, Frozen, time de futebol..."
+            [value]="pedido.tema()"
+            (input)="pedido.tema.set(texto($event))"
+          />
+        </label>
+      }
+      <label class="campo campo-extra">
+        <span>Frase escrita no bolo <small>(opcional)</small></span>
+        <input type="text" maxlength="40" placeholder="Ex.: Parabéns, Ana!" [value]="pedido.frase()" (input)="pedido.frase.set(texto($event))" />
+      </label>
+    }
+
+    <!-- Só passa pro próximo quando a pessoa quiser: dá pra comparar tamanhos, sabores... -->
+    <button type="button" class="botao largo gaveta__proximo" [disabled]="!pedido.escolhida(grupo)" (click)="avancar()">
+      @if (proximoGrupo(); as proximo) {
+        Próximo: {{ proximo.titulo }} <i class="ph-bold ph-arrow-right"></i>
+      } @else if (faltando(); as falta) {
+        Falta: {{ falta.titulo }} <i class="ph-bold ph-arrow-right"></i>
+      } @else {
+        Continuar pros docinhos <i class="ph-bold ph-arrow-right"></i>
+      }
+    </button>
+  </section>
 </div>
 
 <app-resumo-fixo
   proximo="/pedido/extras"
   [podeAvancar]="pedido.boloCompleto()"
+  [botaoNoPc]="false"
   dica="Escolha o que falta"
 />

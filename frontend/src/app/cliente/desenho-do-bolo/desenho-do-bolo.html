@@ -2,12 +2,13 @@
   <div class="figuras">
     <!-- O bolo visto de fora -->
     <svg class="bolo" viewBox="0 0 200 150" role="img" [attr.aria-label]="'Desenho do bolo: ' + legenda()">
-      <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round">
+      <g stroke="#3b2418" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
         <!-- prato, com a aba (a borda de dentro, mais clarinha) -->
-        <ellipse cx="100" [attr.cy]="meioDoPrato" [attr.rx]="larguraDoPrato()" [attr.ry]="alturaDoPrato()" fill="#ffffff" />
-        <ellipse cx="100" [attr.cy]="meioDoPrato" [attr.rx]="larguraDoPrato() * 0.8" [attr.ry]="alturaDoPrato() * 0.8" fill="none" stroke="#ecd9c8" stroke-width="2" />
+        <ellipse cx="100" [attr.cy]="meioDoPrato + 2" [attr.rx]="larguraDoPrato()" [attr.ry]="alturaDoPrato()" fill="#ffffff" />
+        <ellipse cx="100" [attr.cy]="meioDoPrato + 2" [attr.rx]="larguraDoPrato() * 0.8" [attr.ry]="alturaDoPrato() * 0.8" fill="none" stroke="#ecd9c8" stroke-width="2" />
 
         @if (redondo()) {
+          <!-- REDONDO: a lateral, as faixas de recheio (sem cobertura), a ganache e o topo -->
           <path [attr.d]="lateralRedonda()" [attr.fill]="corDaLateral()" />
           @if (semCobertura()) {
             @for (faixa of faixasDeRecheio(); track $index) {
@@ -15,37 +16,53 @@
             }
             <path [attr.d]="lateralRedonda()" fill="none" />
           }
-          <ellipse cx="100" [attr.cy]="topo" [attr.rx]="largura() / 2" [attr.ry]="profundidade() / 2" [attr.fill]="corDoTopo()" />
+          @if (cobertura() === 'ganache') {
+            <path [attr.d]="ganache()" [attr.fill]="corCobertura()" />
+          }
+          <ellipse cx="100" [attr.cy]="topo" [attr.rx]="rx()" [attr.ry]="ry()" [attr.fill]="corDoTopo()" />
         } @else {
-          <rect [attr.x]="esquerda()" [attr.y]="frenteEmCima()" [attr.width]="largura()" height="56" rx="3" [attr.fill]="corDaLateral()" />
+          <!-- QUADRADO/RETANGULAR: a frente, as faixas (sem cobertura), a ganache e o tampo -->
+          <rect [attr.x]="frenteEsq()" [attr.y]="frenteCima()" [attr.width]="frente()" height="56" [attr.fill]="corDaLateral()" />
           @if (semCobertura()) {
             @for (faixa of faixasDeRecheio(); track $index) {
               <path [attr.d]="faixa" [attr.fill]="corRecheio()" stroke-width="1.5" />
             }
-            <rect [attr.x]="esquerda()" [attr.y]="frenteEmCima()" [attr.width]="largura()" height="56" rx="3" fill="none" />
+            <rect [attr.x]="frenteEsq()" [attr.y]="frenteCima()" [attr.width]="frente()" height="56" fill="none" />
+          }
+          @if (cobertura() === 'ganache') {
+            <path [attr.d]="ganache()" [attr.fill]="corCobertura()" />
           }
           <polygon [attr.points]="tampo()" [attr.fill]="corDoTopo()" />
         }
 
-        <!-- Detalhe da cobertura -->
-        @if (cobertura() === 'ganache') {
-          @for (pingo of pingos(); track $index) {
-            <rect [attr.x]="pingo.x" [attr.y]="beirada() - 4" width="10" [attr.height]="pingo.altura" rx="5" [attr.fill]="corCobertura()" />
+        <!-- Chantininho: bolinhas de bico de confeitar em cima e embaixo -->
+        @if (cobertura() === 'chantininho') {
+          @for (p of bolinhasDeBaixo(); track $index) {
+            <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4.5" fill="#ffffff" stroke-width="2" />
           }
-        } @else if (cobertura() === 'chantininho') {
-          @for (x of bolinhas(); track $index) {
-            <circle [attr.cx]="x" [attr.cy]="beirada()" r="5" fill="#ffffff" />
+          @for (p of bolinhasDeCima(); track $index) {
+            <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" fill="#ffffff" stroke-width="2" />
           }
-        } @else if (cobertura() === 'pasta-americana') {
-          <!-- fita na base do bolo -->
-          <rect [attr.x]="esquerda()" [attr.y]="alturaDaFita()" [attr.width]="largura()" height="9" fill="#ff8fb8" />
+        }
+
+        <!-- Pasta americana: lisinha, com uma fita rosa e um lacinho na frente -->
+        @if (cobertura() === 'pasta-americana') {
+          <path [attr.d]="fita()" fill="#ff8fb8" stroke-width="2" />
+          <path [attr.d]="'M ' + laco().x + ' ' + laco().y + ' l -10 -6 v 12 Z'" fill="#ff8fb8" stroke-width="2" />
+          <path [attr.d]="'M ' + laco().x + ' ' + laco().y + ' l 10 -6 v 12 Z'" fill="#ff8fb8" stroke-width="2" />
+          <circle [attr.cx]="laco().x" [attr.cy]="laco().y" r="3" fill="#b8336a" stroke-width="2" />
         }
 
         <!-- Decoração em cima -->
         @if (decoracao() === 'floral') {
-          @for (deslocamento of [-22, 0, 22]; track deslocamento) {
-            <circle [attr.cx]="meioDoTopo().x + deslocamento" [attr.cy]="meioDoTopo().y - (deslocamento === 0 ? 8 : 3)" r="8" fill="#ff8fb8" />
-            <circle [attr.cx]="meioDoTopo().x + deslocamento" [attr.cy]="meioDoTopo().y - (deslocamento === 0 ? 8 : 3)" r="3" fill="#ffc94d" stroke-width="2" />
+          <!-- folhinhas embaixo das flores -->
+          <ellipse [attr.cx]="flores()[0].x - 9" [attr.cy]="flores()[0].y + 3" rx="6" ry="3" fill="#7cc79b" stroke-width="2" />
+          <ellipse [attr.cx]="flores()[1].x + 9" [attr.cy]="flores()[1].y + 3" rx="6" ry="3" fill="#7cc79b" stroke-width="2" />
+          @for (flor of flores(); track $index) {
+            @for (petala of flor.petalas; track $index) {
+              <circle [attr.cx]="petala.x" [attr.cy]="petala.y" r="4.5" [attr.fill]="flor.cor" stroke-width="2" />
+            }
+            <circle [attr.cx]="flor.x" [attr.cy]="flor.y" r="3" fill="#ffc94d" stroke-width="2" />
           }
         } @else if (decoracao() === 'tema') {
           <line [attr.x1]="meioDoTopo().x" [attr.y1]="meioDoTopo().y" [attr.x2]="meioDoTopo().x" [attr.y2]="meioDoTopo().y - 30" />
@@ -56,14 +73,12 @@
         }
       </g>
 
-      <!-- Granulado da decoração simples (sem contorno) -->
+      <!-- Simples: granulado colorido (contorno fininho) -->
       @if (decoracao() === 'simples' && comecou()) {
-        <g>
-          <rect [attr.x]="meioDoTopo().x - 26" [attr.y]="meioDoTopo().y - 3" width="8" height="3.5" rx="1.75" fill="#e5484d" />
-          <rect [attr.x]="meioDoTopo().x - 8" [attr.y]="meioDoTopo().y - 6" width="8" height="3.5" rx="1.75" fill="#3b82f6" />
-          <rect [attr.x]="meioDoTopo().x + 10" [attr.y]="meioDoTopo().y - 2" width="8" height="3.5" rx="1.75" fill="#22a06b" />
-          <rect [attr.x]="meioDoTopo().x - 16" [attr.y]="meioDoTopo().y + 3" width="8" height="3.5" rx="1.75" fill="#ffc94d" />
-          <rect [attr.x]="meioDoTopo().x + 2" [attr.y]="meioDoTopo().y + 3" width="8" height="3.5" rx="1.75" fill="#b8336a" />
+        <g stroke="#3b2418" stroke-width="0.8">
+          @for (g of granulado(); track $index) {
+            <rect [attr.x]="g.x - 3.5" [attr.y]="g.y - 1.5" width="7" height="3" rx="1.5" [attr.fill]="g.cor" [attr.transform]="'rotate(' + g.giro + ' ' + g.x + ' ' + g.y + ')'" />
+          }
         </g>
       }
     </svg>

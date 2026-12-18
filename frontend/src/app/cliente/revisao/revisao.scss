@@ -4,96 +4,161 @@
 .vazio p { margin: 0; }
 
 /* ----- Como as caixas se arrumam -----
-   Celular: uma embaixo da outra (recibo, dados, quando).
-   Tela média: recibo na esquerda; dados e quando empilhados na direita.
-   PC: as 3 lado a lado, pra caber tudo sem rolar a tela. */
-.grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-@media (min-width: 720px) {
-  .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .resumo { grid-row: span 2; }
-}
-@media (min-width: 1040px) {
-  /* recibo mais largo, dados mais estreito (é curto), calendário no meio-termo */
-  .grade { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1.1fr); }
-  .resumo { grid-row: auto; }
-}
+   Celular: uma coluna só (o recibo fechadinho em cima, depois os 3 blocos numerados).
+   PC: duas colunas, igual carrinho de loja: na esquerda o que preenche, na direita o recibo com o botão. */
+.grade { display: flex; flex-direction: column; gap: 14px; }
+.preencher { display: flex; flex-direction: column; gap: 14px; }
+.so-pc { display: none; }
 
-.resumo, .dados, .quando { display: flex; flex-direction: column; gap: 12px; }
-
-h2 { display: flex; align-items: center; gap: 8px; font-size: 22px; }
-
-/* ----- O recibo (Seu pedido) ----- */
-.resumo { gap: 10px; font-size: 17px; }
-.resumo h2 { font-size: 26px; }
-.resumo__topo { display: flex; justify-content: space-between; align-items: center; }
-.resumo__topo a { font-weight: 800; text-decoration: underline; color: var(--chocolate-suave); padding: 8px 0; }
-
-.linha { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
-.linha small { display: block; font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
-.linha > span:last-child { flex: none; font-weight: 800; }
-
-/* O bolo numa linha: miniatura | nome e partes | preço */
-.item-bolo {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: 'mini texto preco';
-  align-items: center;
-  column-gap: 12px;
-}
-.item-bolo app-desenho-do-bolo { grid-area: mini; --largura-miniatura: 92px; }
-.item-bolo__texto { grid-area: texto; display: flex; flex-direction: column; gap: 2px; }
-.item-bolo__texto strong { font-family: var(--fonte-titulo); font-weight: 600; font-size: 18px; line-height: 1.2; }
-.item-bolo__texto small { color: var(--chocolate-suave); font-weight: 700; font-size: 14px; line-height: 1.3; }
-.item-bolo__preco { grid-area: preco; font-weight: 800; font-size: 18px; }
-
-/* Celular: o preço do bolo desce pra baixo do texto (assim o nome cabe numa linha) */
-@media (max-width: 560px) {
-  .resumo { font-size: 16px; }
-  .item-bolo { grid-template-areas: 'mini texto' 'mini preco'; grid-template-columns: auto minmax(0, 1fr); row-gap: 4px; }
-  .item-bolo app-desenho-do-bolo { --largura-miniatura: 80px; }
-  .item-bolo__preco { justify-self: end; }
-  .destaque { padding: 10px 12px; }
+@media (min-width: 901px) {
+  .grade { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+  .recibo { position: sticky; top: 16px; }
+  .so-pc { display: flex; }
+  .so-celular { display: none !important; }
 }
 
-.partes { padding: 0 0 2px; }
-.partes summary { min-height: 32px; display: flex; align-items: center; color: var(--chocolate-suave); font-weight: 800; font-size: 15px; text-decoration: underline; cursor: pointer; }
-.partes[open] { display: flex; flex-direction: column; gap: 6px; }
+/* ----- Os blocos numerados ----- */
+.bloco { display: flex; flex-direction: column; gap: 10px; }
+.bloco h2 { display: flex; align-items: center; gap: 8px; font-size: 21px; }
+.numero {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  background: var(--baunilha);
+  border: 2px solid var(--chocolate);
+  border-radius: 50%;
+}
+.dica { margin-top: -4px; color: var(--chocolate-suave); font-weight: 700; font-size: 14px; }
 
-.nota { margin: 0; padding: 10px 12px; background: var(--creme); border-radius: 12px; font-weight: 600; font-size: 16px; }
-
-.contas {
+/* A fileira de dias: desliza pro lado com o dedo (igual app de cinema) */
+.dias {
+  display: flex;
+  gap: 8px;
+  margin: 0 -4px;
+  padding: 2px 4px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.dia {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 2px dashed var(--linha-clara);
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  min-height: 72px;
+  padding: 4px 0;
+  scroll-snap-align: start;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 2px solid var(--linha-clara);
+  border-radius: 14px;
+  font: inherit;
+  line-height: 1.1;
+  cursor: pointer;
 }
-.total { align-items: baseline; font-size: 20px; }
-.total strong { font-family: var(--fonte-titulo); font-size: 32px; }
-.destaque { padding: 10px 14px; background: var(--baunilha-clara); border: 2px solid var(--chocolate); border-radius: 12px; }
-.contas small { color: var(--chocolate-suave); font-weight: 700; }
+.dia small { font-size: 12px; font-weight: 800; color: var(--chocolate-suave); text-transform: uppercase; }
+.dia b { font-family: var(--fonte-titulo); font-size: 22px; }
+.dia.outra { width: 76px; gap: 4px; border-style: dashed; }
+.dia.outra i { font-size: 22px; }
+.dia.outra small { text-transform: none; }
+.dia.escolhido { background: var(--baunilha); border: 3px solid var(--chocolate); box-shadow: 0 3px 0 var(--chocolate); }
+.dia.escolhido small { color: var(--chocolate); }
 
-/* ----- Seus dados ----- */
-/* O WhatsApp é um pouco mais largo, pra "(47) 99999-9999" caber inteiro */
+/* Horários: 5 por linha (9 horários = 2 linhas) */
+.horarios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.hora, .segmento button {
+  min-height: 44px;
+  background: var(--branco);
+  color: var(--chocolate);
+  border: 2px solid var(--linha-clara);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.hora.escolhido { background: var(--baunilha); border-color: var(--chocolate); }
+
+/* Retiro | Entrega */
+.segmento { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.segmento button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; }
+.segmento button.escolhido { background: var(--menta); border: 3px solid var(--chocolate); }
+
+/* Seus dados: o WhatsApp um pouco mais largo, pra "(47) 99999-9999" caber inteiro */
 .lado-a-lado { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; }
 .lado-a-lado input { width: 100%; min-width: 0; }
-/* No PC a coluna dos dados é estreita: Nome e WhatsApp um embaixo do outro */
-@media (min-width: 1040px) { .lado-a-lado { grid-template-columns: minmax(0, 1fr); } }
-.privacidade { margin-top: -4px; color: var(--chocolate-suave); font-size: 14px; }
-.escolha-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.escolha-dupla .opcao { min-height: 52px; align-items: center; justify-content: center; }
+@media (max-width: 380px) { .lado-a-lado { grid-template-columns: minmax(0, 1fr); } }
+.privacidade { color: var(--chocolate-suave); font-size: 13.5px; }
 
-/* ----- Quando ----- */
-.dica { margin-top: -2px; color: var(--chocolate-suave); font-weight: 700; }
-/* Horários em botões: 5 por linha (9 horários = 2 linhas) */
-.horarios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.horarios .opcao { min-height: 44px; padding: 0; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
-.enviar { width: 100%; min-height: 56px; font-size: 19px; }
+/* ----- O recibo (a "notinha") ----- */
+.recibo { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+/* No celular, o recibo fechadinho vem primeiro (no PC fica na coluna da direita) */
+@media (max-width: 900px) { .recibo { order: -1; } }
+.recibo__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--chocolate);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.recibo__topo app-desenho-do-bolo { flex: none; --largura-miniatura: 64px; }
+.recibo__titulo { flex: 1; display: flex; flex-direction: column; }
+.recibo__titulo strong { font-family: var(--fonte-titulo); font-size: 21px; }
+.recibo__titulo small { font-weight: 800; font-size: 13px; color: var(--rosa-escuro); }
+.recibo__total { font-family: var(--fonte-titulo); font-size: 22px; }
 
-/* Com mouse (PC), os botões podem ser um pouco mais baixos: o dedo não precisa acertar */
-@media (pointer: fine) {
-  .horarios .opcao { min-height: 38px; }
-  .escolha-dupla .opcao { min-height: 46px; }
-  .enviar { min-height: 50px; }
+/* No celular o corpo do recibo só aparece aberto; no PC sempre */
+.recibo__corpo { display: none; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 2px dashed var(--linha-clara); }
+.recibo.aberto .recibo__corpo { display: flex; }
+@media (min-width: 901px) {
+  .recibo__topo { cursor: default; pointer-events: none; }
+  .recibo__topo app-desenho-do-bolo { --largura-miniatura: 90px; }
+  .recibo__corpo { display: flex; }
+}
+
+.linha { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; font-size: 15px; }
+.linha b { display: block; }
+.linha small { display: block; font-size: 13px; font-weight: 700; color: var(--chocolate-suave); }
+.linha > span:last-child { flex: none; font-weight: 800; }
+.nota { margin: 0; padding: 8px 10px; background: var(--creme); border-radius: 10px; font-weight: 600; font-size: 14px; }
+.alterar { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; font-weight: 800; font-size: 14px; text-decoration: underline; color: var(--chocolate-suave); }
+
+.contas { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 2px dashed var(--linha-clara); }
+.contas .linha { font-size: 14px; }
+.total { align-items: baseline; }
+.total span { font-size: 18px; font-weight: 800; }
+.total strong { font-family: var(--fonte-titulo); font-size: 30px; }
+
+.enviar { min-height: 54px; font-size: 18px; background: var(--morango-forte); }
+.recibo .campo__erro { justify-content: center; }
+
+/* ----- Celular: a barra de baixo com o total e o "Enviar" (perto do dedão) ----- */
+.barra-enviar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 14px;
+  background: var(--branco);
+  border-top: var(--contorno);
+}
+.barra-enviar__valor { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.barra-enviar__valor small { font-size: 12.5px; font-weight: 800; color: var(--chocolate-suave); }
+.barra-enviar__valor strong { font-family: var(--fonte-titulo); font-size: 23px; }
+@media (max-width: 900px) {
+  :host { padding-bottom: 86px; } /* espaço pra barra não cobrir o fim da tela */
 }

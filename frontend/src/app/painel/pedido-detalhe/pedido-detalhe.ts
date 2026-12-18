@@ -45,6 +45,22 @@ export class PedidoDetalhe {
     return `https://wa.me/55${numero}`;
   });
 
+  /**
+   * Avisar o cliente: abre o WhatsApp da confeiteira já com a mensagem e o link de acompanhar.
+   * Ela só aperta "enviar" (no TCC 2 dá pra mandar sozinho, por uma API de WhatsApp).
+   */
+  linkDoAviso = computed(() => {
+    const pedido = this.pedido();
+    if (!pedido) return '';
+    const link = new URL(`acompanhar/${pedido.id}`, globalThis.document?.baseURI).href;
+    const primeiroNome = pedido.cliente.split(' ')[0];
+    const mensagem =
+      pedido.situacao === 'aguardando-sinal'
+        ? `Oi, ${primeiroNome}! Aqui é da LuAntunes Doceria. Seu pedido CS-${pedido.id} foi aceito! 🎉 Pra garantir a data, é só pagar o sinal pelo link: ${link}`
+        : `Oi, ${primeiroNome}! Aqui é da LuAntunes Doceria. Você pode acompanhar o seu pedido CS-${pedido.id} por este link: ${link}`;
+    return `${this.linkWhatsapp()}?text=${encodeURIComponent(mensagem)}`;
+  });
+
   /** Qual é a próxima etapa do caminho (ou nada, se já acabou/cancelou) */
   proximaSituacao = computed(() => {
     const posicao = CAMINHO.indexOf(this.situacao());

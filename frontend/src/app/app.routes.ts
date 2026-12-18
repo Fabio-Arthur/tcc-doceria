@@ -27,22 +27,24 @@ export const routes: Routes = [
       { path: 'pedido/extras', component: Extras, title: 'Docinhos e detalhes · LuAntunes Doceria' },
       { path: 'pedido/revisao', component: Revisao, title: 'Revisão · LuAntunes Doceria' },
       { path: 'pedido/enviado', component: Enviado, title: 'Pedido enviado · LuAntunes Doceria' },
+      // O link que o cliente guarda no WhatsApp pra acompanhar o pedido
+      { path: 'acompanhar/:id', component: Enviado, title: 'Acompanhar pedido · LuAntunes Doceria' },
     ],
   },
 
   // Confeiteira
-  { path: 'login', component: Login, title: 'Entrar · Confeite-se' },
+  { path: 'login', component: Login, title: 'Entrar · Painel da confeiteira' },
   {
     path: 'painel',
     component: LayoutPainel,
     // No TCC 2 entra aqui um "porteiro" (guard) que só deixa passar quem fez login
     children: [
-      { path: '', component: Dashboard, title: 'Agenda · Confeite-se' },
-      { path: 'novo-pedido', component: NovoPedido, title: 'Novo pedido · Confeite-se' },
-      { path: 'pedidos', component: Pedidos, title: 'Pedidos · Confeite-se' },
-      { path: 'pedidos/:id', component: PedidoDetalhe, title: 'Pedido · Confeite-se' },
-      { path: 'cardapio', component: Cardapio, title: 'Cardápio · Confeite-se' },
-      { path: 'clientes', component: Clientes, title: 'Clientes · Confeite-se' },
+      { path: '', component: Dashboard, title: 'Agenda · Painel da confeiteira' },
+      { path: 'novo-pedido', component: NovoPedido, title: 'Novo pedido · Painel da confeiteira' },
+      { path: 'pedidos', component: Pedidos, title: 'Pedidos · Painel da confeiteira' },
+      { path: 'pedidos/:id', component: PedidoDetalhe, title: 'Pedido · Painel da confeiteira' },
+      { path: 'cardapio', component: Cardapio, title: 'Cardápio · Painel da confeiteira' },
+      { path: 'clientes', component: Clientes, title: 'Clientes · Painel da confeiteira' },
     ],
   },
 

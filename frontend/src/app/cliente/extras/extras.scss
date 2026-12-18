@@ -9,40 +9,64 @@
 .aviso a { text-decoration: underline; }
 
 .grupo h2 { margin-bottom: 2px; }
-.dica { margin: 0 0 12px; color: var(--chocolate-suave); font-weight: 700; font-size: 14px; }
+.dica { margin: 10px 0; color: var(--chocolate-suave); font-weight: 700; font-size: 14px; }
 
-/* O que já foi adicionado */
-.avulsos { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.avulso {
+/* As abas: Docinhos | Salgados */
+.abas { display: flex; gap: 4px; padding: 4px; background: var(--creme); border: 2px solid var(--chocolate); border-radius: 16px; }
+.aba {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  background: none;
+  color: var(--chocolate);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}
+.aba.ativa { background: var(--baunilha); border-color: var(--chocolate); box-shadow: 0 3px 0 var(--chocolate); }
+.aba__conta { min-width: 26px; padding: 1px 6px; font-size: 13px; background: var(--morango-forte); border: 2px solid var(--chocolate); border-radius: 99px; }
+
+/* A lista da aba: um item por linha, com o − e o + do lado */
+.itens { display: flex; flex-direction: column; gap: 8px; }
+.item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 6px 6px 14px;
-  background: var(--baunilha-clara);
-  border: 2px solid var(--chocolate);
+  gap: 10px;
+  padding: 6px 6px 6px 8px;
+  background: var(--branco);
+  border: 2px solid var(--linha-clara);
   border-radius: 16px;
 }
-.avulso__info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.avulso__info small { color: var(--chocolate-suave); font-weight: 700; }
+.item.tem { background: var(--baunilha-clara); border-color: var(--chocolate); }
+.item__icone { flex: none; display: grid; place-items: center; width: 44px; height: 44px; font-size: 22px; background: var(--morango); border: 2px solid var(--chocolate); border-radius: 12px; }
+.item__info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.item__info small { color: var(--chocolate-suave); font-weight: 700; }
 
-.contador { flex: none; display: flex; align-items: center; gap: 6px; }
-.contador span { min-width: 36px; text-align: center; font-family: var(--fonte-titulo); font-size: 20px; }
+.contador { flex: none; display: flex; align-items: center; gap: 4px; }
+.contador span { min-width: 34px; text-align: center; font-family: var(--fonte-titulo); font-size: 19px; }
 .contador button {
   width: 44px;
   height: 44px;
   background: var(--branco);
   color: var(--chocolate);
-  border: var(--contorno);
+  border: 2px solid var(--chocolate);
   border-radius: 12px;
   font-family: var(--fonte-titulo);
   font-size: 22px;
   font-weight: 700;
   cursor: pointer;
 }
-.contador button:active { transform: translateY(2px); }
+.contador .contador__mais { background: var(--baunilha); }
+.contador button:disabled { opacity: 0.35; cursor: default; }
+.contador button:active:not(:disabled) { transform: translateY(2px); }
 
-/* Botões de "+ Adicionar": tracejados, pra parecer um espaço vazio esperando algo */
-.adicionar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* "+ Adicionar restrição": tracejado, pra parecer um espaço vazio esperando algo */
 .mais {
   display: inline-flex;
   align-items: center;
@@ -61,13 +85,13 @@
   cursor: pointer;
 }
 .mais:hover { border-color: var(--chocolate); background: var(--baunilha-clara); }
-.mais.aberto { background: var(--baunilha); border: var(--contorno); box-shadow: 0 3px 0 var(--chocolate); }
 .mais--solto { width: 100%; }
-
-/* A listinha de "qual?" */
-.escolher { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-.escolher__titulo { font-weight: 800; }
-.escolher .opcao { min-height: 52px; }
 
 .detalhes { display: flex; flex-direction: column; gap: 14px; }
 .detalhes h2 { margin-bottom: 0; }
+
+/* A notinha do lado (PC): mais estreita e sem o desenho (o bolinho já está na barra de baixo) */
+.montagem { grid-template-columns: minmax(0, 1fr) 290px; }
+@media (max-width: 900px) {
+  .montagem { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,121 +1,160 @@
-:host { display: flex; flex-direction: column; gap: 24px; }
+:host { display: flex; flex-direction: column; gap: 20px; }
+.so-celular { display: none !important; }
 
-/* ----- Fundo: as fotos grandes, desfocadas e misturadas com a cor do site ----- */
-.fundo-fotos {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.fundo-fotos::after { /* uma "película" creme e rosa por cima das fotos, pro texto continuar fácil de ler */
+/* ----- Fundo: fotos pequenas e desfocadas nos cantos, misturadas com a cor do site ----- */
+.fundo-fotos { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fundo-fotos::after { /* uma "película" creme e rosa por cima, pro texto continuar fácil de ler */
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgb(255 246 236 / 0.55), rgb(255 224 236 / 0.6) 55%, rgb(255 246 236 / 0.7));
+  background: linear-gradient(160deg, rgb(255 246 236 / 0.5), rgb(255 224 236 / 0.55) 55%, rgb(255 246 236 / 0.65));
 }
 .fundo-fotos img {
   position: absolute;
-  width: clamp(220px, 30vw, 440px);
+  width: clamp(150px, 17vw, 250px);
   aspect-ratio: 1;
   object-fit: cover;
-  border: 10px solid var(--branco);
-  border-radius: 28px;
-  box-shadow: 0 10px 0 rgb(59 36 24 / 0.25);
-  filter: blur(3px) saturate(1.1);
-  opacity: 0.85;
+  border: 8px solid var(--branco);
+  border-radius: 24px;
+  box-shadow: 0 8px 0 rgb(59 36 24 / 0.2);
+  filter: blur(2px) saturate(1.1);
+  opacity: 0.8;
 }
-.f1 { top: 8%; left: -4%; transform: rotate(-8deg); }
-.f2 { top: 4%; right: -3%; transform: rotate(7deg); }
-.f3 { bottom: -6%; left: 14%; transform: rotate(5deg); }
-.f4 { bottom: 2%; right: 10%; transform: rotate(-6deg); }
+.f1 { top: 14%; left: 1%; transform: rotate(-8deg); }
+.f2 { top: 10%; right: 1%; transform: rotate(7deg); }
+.f3 { bottom: 4%; left: 3%; transform: rotate(5deg); }
+.f4 { bottom: 8%; right: 2%; transform: rotate(-6deg); }
 
-/* O destaque fica translúcido: dá pra ver as fotos desfocadas atrás */
+/* ----- O destaque: texto + uma foto de verdade ----- */
 .destaque {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
   align-items: center;
-  gap: 20px;
-  padding: 32px;
-  background: rgb(255 224 236 / 0.82);
+  gap: 24px;
+  padding: 24px 24px 24px 32px;
+  background: rgb(255 224 236 / 0.88);
   backdrop-filter: blur(8px);
 }
-.destaque__texto { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-.destaque h1 { font-size: 36px; line-height: 1.1; }
-.destaque p { margin: 0; font-size: 17px; font-weight: 600; max-width: 520px; }
+.destaque__foto {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--contorno);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  rotate: 2deg;
+}
+.destaque__texto { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.selo {
+  padding: 4px 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--morango-forte);
+  border: 2px solid var(--chocolate);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--chocolate);
+  rotate: -3deg;
+}
+.destaque h1 { font-size: 38px; line-height: 1.05; }
+.destaque p { margin: 0; font-size: 17px; font-weight: 600; max-width: 480px; }
 .destaque__botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
-.como-funciona { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+/* ----- Como funciona: 3 passinhos lado a lado ----- */
+.como-funciona { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .passo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
   background: var(--branco);
   border: 2px solid var(--chocolate);
   border-radius: 16px;
   font-weight: 700;
 }
-.passo strong {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  background: var(--baunilha);
-  border: 2px solid var(--chocolate);
-  border-radius: 50%;
-  font-family: var(--fonte-titulo);
-}
+.passo i { font-size: 24px; color: var(--rosa-escuro); }
 
 .secao { font-size: 28px; }
 
-/* Bolo na linha de cima; Docinhos e Salgados dividem a linha de baixo */
-.cardapio { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-
+/* ----- Cardápio: bolos com fotos em cima; docinhos e salgados lado a lado ----- */
+.cardapio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .produto--bolo {
   grid-column: 1 / -1;
-  display: flex;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   background: var(--baunilha-clara);
 }
-.produto--bolo > div { flex: 1; }
+.produto__fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.produto__fotos img, .categoria__topo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--chocolate);
+  border-radius: 14px;
+}
 .produto h3, .categoria h3 { font-size: 22px; }
 .produto p { margin: 4px 0 0; font-weight: 600; }
-.produto__icone {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  background: var(--branco);
-  border: var(--contorno);
-  border-radius: 20px;
-  font-size: 38px;
-}
 .produto__preco { color: var(--verde); font-weight: 800 !important; }
 
 .categoria { display: flex; flex-direction: column; gap: 8px; }
+.categoria__topo { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.categoria__topo img, .categoria__icone { flex: none; width: 64px; height: 64px; }
+.categoria__icone { display: grid; place-items: center; font-size: 32px; background: var(--menta); border: 2px solid var(--chocolate); border-radius: 14px; }
 .item { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; padding: 6px 0; border-bottom: 2px dashed var(--linha-clara); }
 .item__preco { flex: none; color: var(--verde); }
 .item__preco small { color: var(--chocolate-suave); }
 .minimo { color: var(--chocolate-suave); font-weight: 700; }
 
-@media (max-width: 560px) {
-  .destaque { padding: 20px; }
-  .destaque h1 { font-size: 28px; }
-  .destaque { flex-direction: column; align-items: stretch; }
-  .cardapio { grid-template-columns: 1fr; }
-  .destaque__botoes .botao { flex: 1 1 100%; }
-  .produto--bolo { flex-wrap: wrap; }
-  .produto--bolo .botao { flex: 1 1 100%; }
+/* ----- Tablet ----- */
+@media (max-width: 900px) {
+  .produto--bolo { grid-template-columns: minmax(0, 1fr); }
+  .produto--bolo .botao { justify-self: start; }
 }
 
-/* Celular: as fotos do fundo ficam maiores e mais pro centro (as margens são finas) */
+/* ----- Celular: foto grande em cima, botão principal na barra de baixo ----- */
 @media (max-width: 560px) {
-  .fundo-fotos img { width: 62vw; }
-  .f1 { top: 10%; left: -14%; }
-  .f2 { top: 34%; right: -16%; }
-  .f3 { bottom: 14%; left: -10%; }
-  .f4 { bottom: -4%; right: -8%; }
+  :host { gap: 16px; padding-bottom: 112px; } /* espaço pra barra de baixo */
+  .so-pc { display: none !important; }
+  .so-celular { display: flex !important; }
+
+  .destaque { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 12px 12px 18px; }
+  .destaque__foto { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 10; rotate: 0deg; border-radius: 16px; box-shadow: none; }
+  .destaque__texto { grid-row: 2; padding: 0 6px; }
+  .selo { margin-top: -30px; margin-left: auto; }
+  .destaque h1 { font-size: 29px; }
+  .destaque p { font-size: 15.5px; }
+
+  .como-funciona { gap: 6px; }
+  .passo { flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 13px; text-align: center; }
+  .passo strong { display: none; }
+
+  .cardapio { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+  /* fotos do fundo: menores e só nas beiradas */
+  .fundo-fotos img { width: 40vw; border-width: 6px; }
+  .f1 { top: 40%; left: -18%; }
+  .f2 { top: 62%; right: -18%; }
+  .f3 { bottom: -4%; left: -12%; }
+  .f4 { top: 6%; right: -22%; }
+
+  .barra-inicio {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px 16px 8px;
+    background: var(--branco);
+    border-top: var(--contorno);
+  }
+  .barra-inicio .botao { min-height: 54px; font-size: 18px; }
+  .link { min-height: 40px; background: none; border: 0; color: var(--chocolate); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 }

@@ -1,8 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PRODUTOS_AVULSOS } from '../../dados/cardapio-exemplo';
-import { ProdutoAvulso } from '../../dados/modelos';
 import { Etapas } from '../etapas/etapas';
 import { PedidoEmAndamento } from '../pedido-em-andamento';
 import { Previa } from '../previa/previa';
@@ -21,18 +20,12 @@ export class Extras {
   pedido = inject(PedidoEmAndamento);
 
   categorias: Categoria[] = ['Docinhos', 'Salgados'];
-  /** Como aparece no botão: "Adicionar docinho" / "Adicionar salgadinho" */
-  nomeNoBotao: Record<Categoria, string> = { Docinhos: 'docinho', Salgados: 'salgadinho' };
 
-  // Qual lista de "escolha um" está aberta (ou nenhuma). Tudo aqui é opcional,
-  // então a tela começa pequena: só a pergunta e os botões.
-  aberta = signal<Categoria | null>(null);
+  /** Qual aba está aberta: começa nos docinhos */
+  aba = signal<Categoria>('Docinhos');
 
   // Restrição e observação ficam fechadas, a não ser que já tenham algo escrito
   mostrarObservacoes = signal(this.pedido.restricoes() !== '' || this.pedido.observacoes() !== '');
-
-  /** Os docinhos e salgados que já estão no pedido (os que têm quantidade) */
-  adicionados = computed(() => PRODUTOS_AVULSOS.filter((produto) => this.quantidadeDe(produto.id) > 0));
 
   produtosDa(categoria: Categoria) {
     return PRODUTOS_AVULSOS.filter((produto) => produto.categoria === categoria);
@@ -42,15 +35,9 @@ export class Extras {
     return this.pedido.quantidades()[id] ?? 0;
   }
 
-  /** Abre a lista; se já estava aberta, fecha */
-  alternar(categoria: Categoria) {
-    this.aberta.update((atual) => (atual === categoria ? null : categoria));
-  }
-
-  /** Escolheu na lista: entra 1 pacote (25) e a lista fecha */
-  adicionar(produto: ProdutoAvulso) {
-    this.pedido.mudarQuantidade(produto, 1);
-    this.aberta.set(null);
+  /** Quantos itens (de 25 em 25) já tem naquela aba: aparece na bolinha da aba */
+  quantosNa(categoria: Categoria): number {
+    return this.produtosDa(categoria).reduce((soma, produto) => soma + this.quantidadeDe(produto.id), 0);
   }
 
   /** Pega o texto digitado num campo */

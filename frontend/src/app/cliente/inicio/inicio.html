@@ -1,4 +1,4 @@
-<!-- As fotos de verdade da LuAntunes, grandes e desfocadas no fundo da tela (só enfeite) -->
+<!-- As fotos de verdade da LuAntunes, desfocadas no fundo da tela (só enfeite) -->
 <div class="fundo-fotos" aria-hidden="true">
   <img class="f1" src="fotos/naked-cake-flores.webp" alt="" />
   <img class="f2" src="fotos/bolo-morango-redondo.webp" alt="" />
@@ -7,50 +7,69 @@
 </div>
 
 <section class="destaque caixa">
+  <img class="destaque__foto" src="fotos/naked-cake-flores.webp" alt="Bolo da LuAntunes com flores naturais" />
   <div class="destaque__texto">
+    <span class="selo">Feito sob encomenda</span>
     <h1>Monte o bolo da sua festa</h1>
-    <p>
-      Escolha tamanho, massa, recheio e decoração, veja o preço na hora e mande o pedido.
-      A confeiteira confere e você acompanha tudo por aqui.
-    </p>
-    <div class="destaque__botoes">
+    <p>Escolha tudo pelo celular e veja o preço na hora. A confeiteira confere e você acompanha por aqui.</p>
+    <!-- No PC os botões ficam aqui; no celular vão pra barra de baixo, perto do dedão -->
+    <div class="destaque__botoes so-pc">
       <button class="botao" type="button" (click)="montarBolo()"><i class="ph-bold ph-cake"></i> Montar meu bolo</button>
-      <button class="botao botao--secundario" type="button" (click)="soDocinhosESalgados()">
-        Só docinhos e salgados
-      </button>
+      <button class="botao botao--secundario" type="button" (click)="soDocinhosESalgados()">Só docinhos e salgados</button>
     </div>
   </div>
 </section>
 
-<section class="como-funciona">
-  <div class="passo"><strong>1</strong> Monte e envie o pedido</div>
-  <div class="passo"><strong>2</strong> A confeiteira confere e aceita</div>
-  <div class="passo"><strong>3</strong> Pague 50% de sinal no Pix</div>
+<!-- Como funciona: 3 passinhos curtos -->
+<section class="como-funciona" aria-label="Como funciona">
+  <div class="passo"><i class="ph-bold ph-cake"></i><span><strong>1.</strong> Monte e envie</span></div>
+  <div class="passo"><i class="ph-bold ph-check-circle"></i><span><strong>2.</strong> Ela confere</span></div>
+  <div class="passo"><i class="ph-bold ph-pix-logo"></i><span><strong>3.</strong> Sinal no Pix</span></div>
 </section>
 
 <h2 class="secao">Cardápio</h2>
 
 <div class="cardapio">
+  <!-- Os bolos: com as fotos de verdade, pra ver como ficam -->
   <article class="caixa produto produto--bolo">
-    <span class="produto__icone"><i class="ph-bold ph-cake"></i></span>
-    <div>
+    <div class="produto__fotos">
+      <img src="fotos/bolo-morango-redondo.webp" alt="Bolo redondo com morangos" />
+      <img src="fotos/bolo-morango-retangular.webp" alt="Bolo retangular com morangos" />
+      <img src="fotos/naked-cake-flores.webp" alt="Bolo com flores" />
+    </div>
+    <div class="produto__texto">
       <h3>Bolos personalizados</h3>
       <p>De 15 a 30 cm. Você escolhe a massa, o recheio, a cobertura e a decoração.</p>
       <p class="produto__preco">a partir de {{ precoMinimoBolo | currency: 'BRL' }}</p>
     </div>
-    <button class="botao" type="button" (click)="montarBolo()">Montar</button>
+    <button class="botao so-pc" type="button" (click)="montarBolo()">Montar</button>
   </article>
 
   @for (categoria of categorias; track categoria) {
     <article class="caixa categoria">
-      <h3>{{ categoria }}</h3>
+      <div class="categoria__topo">
+        @if (categoria === 'Docinhos') {
+          <img src="fotos/brigadeiros.webp" alt="Brigadeiros" />
+        } @else {
+          <span class="categoria__icone"><i class="ph-bold ph-bowl-food"></i></span>
+        }
+        <div>
+          <h3>{{ categoria }}</h3>
+          <small class="minimo">Vendidos de {{ produtosDa(categoria)[0].pacote }} em {{ produtosDa(categoria)[0].pacote }}</small>
+        </div>
+      </div>
       @for (produto of produtosDa(categoria); track produto.id) {
         <div class="item">
           <span>{{ produto.nome }}</span>
           <span class="item__preco">{{ produto.precoUnitario | currency: 'BRL' }} <small>cada</small></span>
         </div>
       }
-      <small class="minimo">Vendidos de {{ produtosDa(categoria)[0].pacote }} em {{ produtosDa(categoria)[0].pacote }}.</small>
     </article>
   }
+</div>
+
+<!-- Celular: o botão principal grudado embaixo, onde o dedão alcança -->
+<div class="barra-inicio so-celular">
+  <button class="botao" type="button" (click)="montarBolo()"><i class="ph-bold ph-cake"></i> Montar meu bolo</button>
+  <button class="link" type="button" (click)="soDocinhosESalgados()">Só docinhos e salgados</button>
 </div>

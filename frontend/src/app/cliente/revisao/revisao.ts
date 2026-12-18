@@ -1,4 +1,4 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Calendario } from '../calendario/calendario';
@@ -11,7 +11,7 @@ import { PedidoEmAndamento } from '../pedido-em-andamento';
 const DIAS_DE_ANTECEDENCIA = 3;
 
 @Component({
-  imports: [Calendario, CurrencyPipe, DesenhoDoBolo, Etapas, RouterLink],
+  imports: [Calendario, CurrencyPipe, DatePipe, DesenhoDoBolo, Etapas, RouterLink],
   selector: 'app-revisao',
   styleUrl: './revisao.scss',
   templateUrl: './revisao.html',
@@ -25,6 +25,25 @@ export class Revisao {
 
   // A data mais cedo que dá pra escolher (hoje + antecedência), no formato do campo: 2026-12-14
   dataMinima = this.formatarData(new Date(Date.now() + DIAS_DE_ANTECEDENCIA * 24 * 60 * 60 * 1000));
+
+  // ----- A fileira de dias (no lugar do calendário inteiro) -----
+  /** Os próximos 14 dias que dá pra pedir, a partir da data mínima */
+  dias = Array.from({ length: 14 }, (_, i) => {
+    const data = new Date(Date.now() + (DIAS_DE_ANTECEDENCIA + i) * 24 * 60 * 60 * 1000);
+    return {
+      texto: this.formatarData(data),
+      semana: data.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
+      dia: data.getDate(),
+      mes: data.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''),
+    };
+  });
+  /** "Outra data": abre o calendário inteiro, pra quem quer pedir com mais tempo */
+  mostrarCalendario = signal(false);
+  /** A data escolhida está fora da fileira? (escolheu pelo calendário) */
+  dataForaDaFileira = computed(() => !!this.pedido.data() && !this.dias.some((dia) => dia.texto === this.pedido.data()));
+
+  /** No celular o recibo começa fechadinho (toque pra abrir); no PC fica sempre aberto */
+  reciboAberto = signal(false);
 
   // ----- O bolo resumido numa linha -----
   private parteDoBolo(titulo: string): string {
@@ -63,6 +82,9 @@ export class Revisao {
   });
 
   temErro = computed(() => Object.values(this.erros()).some((erro) => erro !== ''));
+
+  /** O primeiro erro, pra mostrar na barra de baixo (ex.: "Escolha a data.") */
+  primeiroErro = computed(() => Object.values(this.erros()).find((erro) => erro !== '') ?? '');
 
   /** Pega o texto digitado num campo */
   texto(evento: Event): string {
