@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Protótipo · Cliente no celular · LuAntunes</title>
+<link rel="stylesheet" href="../../frontend/node_modules/@phosphor-icons/web/src/bold/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* Mesmas cores do sistema (styles.scss) */
+:root {
+  --creme: #fff6ec; --branco: #fff; --chocolate: #3b2418; --chocolate-suave: #6e4e3e;
+  --morango: #ffe0ec; --menta: #dcf5ec; --baunilha: #ffc94d; --baunilha-clara: #fff1cc;
+  --lilas: #ece3ff; --morango-forte: #ff8fb8; --rosa-escuro: #b8336a; --verde: #2e7d55;
+  --linha-clara: #ecd9c8; --contorno: 3px solid var(--chocolate); --sombra: 0 5px 0 var(--chocolate);
+  --titulo: 'Fredoka', sans-serif; --texto: 'Nunito', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3e6d8; color: var(--chocolate); font-family: var(--texto); }
+h1, h2, h3 { font-family: var(--titulo); margin: 0; }
+.ph-bold { line-height: 1; vertical-align: -0.125em; }
+
+/* ---------- A página do protótipo (fora dos celulares) ---------- */
+.cabeca { max-width: 1180px; margin: 0 auto; padding: 32px 24px 8px; }
+.cabeca h1 { font-size: 34px; }
+.cabeca p { max-width: 760px; font-size: 17px; line-height: 1.5; }
+.leis { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.leis li { padding: 6px 12px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 999px; font-size: 14px; }
+.leis b { color: var(--rosa-escuro); }
+
+.vitrine { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; max-width: 1240px; margin: 0 auto; padding: 24px; }
+.tela { width: 360px; }
+.tela > h2 { margin-bottom: 10px; font-size: 20px; }
+.tela > h2 span { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; background: var(--baunilha); border: 2px solid var(--chocolate); border-radius: 50%; font-size: 15px; }
+.notas { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; }
+.notas li { margin-bottom: 7px; }
+.notas b { display: inline-block; padding: 0 7px; margin-right: 4px; background: var(--lilas); border-radius: 6px; font-size: 12.5px; }
+
+/* ---------- O celular ---------- */
+.celular {
+  position: relative; width: 360px; height: 740px; overflow: hidden;
+  background: var(--creme); border: 10px solid #2a1a12; border-radius: 42px;
+  box-shadow: 0 14px 0 #2a1a12, 0 20px 40px rgb(0 0 0 / .18);
+  display: flex; flex-direction: column;
+}
+.status { flex: none; height: 26px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 12px; font-weight: 800; }
+.conteudo { flex: 1; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+
+/* Peças de interface */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px;
+  font: 700 17px var(--titulo); color: var(--chocolate); background: var(--baunilha);
+  border: var(--contorno); border-radius: 16px; box-shadow: var(--sombra); cursor: pointer;
+}
+.botao:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--chocolate); }
+.botao.largo { width: 100%; }
+.botao.claro { background: var(--branco); }
+.caixa { background: var(--branco); border: var(--contorno); border-radius: 20px; box-shadow: var(--sombra); }
+.barra-baixo {
+  flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px 18px;
+  background: var(--branco); border-top: var(--contorno);
+}
+.barra-baixo .valor { flex: 1; line-height: 1.15; }
+.barra-baixo small { display: block; font-size: 12px; font-weight: 700; color: var(--chocolate-suave); }
+.barra-baixo strong { font: 700 22px var(--titulo); }
+.progresso { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; color: var(--chocolate-suave); }
+.progresso .trilho { flex: 1; height: 10px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 99px; overflow: hidden; }
+.progresso .trilho i { display: block; height: 100%; background: var(--morango-forte); border-radius: 99px; transition: width .3s; }
+.topo-tela { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+.voltar { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 14px; font-size: 18px; }
+
+/* ---------- 1. Início ---------- */
+.capa { position: relative; height: 240px; margin: 0 -16px; flex: none; }
+.capa img.foto { width: 100%; height: 100%; object-fit: cover; border-radius: 0 0 36px 36px; border-bottom: var(--contorno); }
+.capa .logo { position: absolute; top: 12px; left: 50%; translate: -50%; width: 128px; padding: 6px 12px; background: rgb(255 255 255 / .88); border-radius: 16px; backdrop-filter: blur(6px); }
+.capa .selo { position: absolute; right: 16px; bottom: -18px; padding: 8px 14px; font: 700 14px var(--titulo); background: var(--morango-forte); border: var(--contorno); border-radius: 999px; box-shadow: 0 3px 0 var(--chocolate); rotate: -4deg; }
+.chamada h1 { margin-top: 12px; font-size: 30px; line-height: 1.05; }
+.chamada p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.4; color: var(--chocolate-suave); }
+.passos { display: flex; gap: 8px; }
+.passos div { flex: 1; padding: 8px 6px; text-align: center; font-size: 12.5px; font-weight: 800; line-height: 1.2; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 14px; }
+.passos i { display: block; margin-bottom: 3px; font-size: 22px; color: var(--rosa-escuro); }
+.carrossel { display: flex; gap: 10px; margin: 0 -16px; padding: 0 16px 6px; overflow: hidden; }
+.mini { flex: none; width: 124px; padding: 6px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 16px; font-size: 13px; font-weight: 800; }
+.mini img { display: block; width: 100%; height: 82px; object-fit: cover; border-radius: 10px; margin-bottom: 4px; }
+.mini span { display: block; font-weight: 700; color: var(--verde); font-size: 12.5px; }
+.titulo-sec { display: flex; justify-content: space-between; align-items: baseline; font: 700 18px var(--titulo); }
+.titulo-sec a { font: 800 13px var(--texto); color: var(--rosa-escuro); }
+.acoes-inicio { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 18px; }
+.link-sec { text-align: center; font-weight: 800; font-size: 15px; text-decoration: underline; padding: 8px; }
+
+/* ---------- 2. Montar o bolo (interativo) ---------- */
+.palco { position: relative; flex: none; height: 230px; margin: 0 -16px; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 60%, #fff 0 38%, transparent 39%), repeating-linear-gradient(45deg, #ffe9f1 0 14px, #ffe0ec 14px 28px); border-bottom: var(--contorno); }
+.palco svg { width: 260px; height: 225px; overflow: visible; }
+.palco .etiqueta-preco { position: absolute; top: 10px; right: 12px; padding: 4px 10px; font: 700 14px var(--titulo); background: var(--branco); border: 2px solid var(--chocolate); border-radius: 999px; }
+.fichas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ficha {
+  min-height: 64px; padding: 7px 8px; text-align: left; cursor: pointer; font-family: var(--texto);
+  background: var(--branco); border: 2px dashed #c9ad97; border-radius: 14px; color: var(--chocolate);
+}
+.ficha small { display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--chocolate-suave); }
+.ficha strong { display: block; margin-top: 3px; font-size: 14px; line-height: 1.15; }
+.ficha.vazia strong { color: #b39a88; }
+.ficha.feita { border: 2px solid var(--chocolate); background: var(--menta); }
+.ficha.feita small i.ok { margin-left: auto; color: var(--verde); }
+.ficha.atual { border: 3px solid var(--chocolate); background: var(--baunilha-clara); box-shadow: 0 3px 0 var(--chocolate); }
+.dica { margin: 0; font-size: 14px; font-weight: 700; color: var(--chocolate-suave); text-align: center; }
+
+/* A "gaveta" que sobe de baixo (padrão de app: Google Maps, iFood...) */
+.veu { position: absolute; inset: 0; background: rgb(59 36 24 / .35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 4; }
+.gaveta {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 72%;
+  padding: 10px 16px 18px; background: var(--branco); border-top: var(--contorno); border-radius: 26px 26px 0 0;
+  translate: 0 105%; transition: translate .25s ease-out; display: flex; flex-direction: column; gap: 8px;
+}
+.celular.aberta .veu { opacity: 1; pointer-events: auto; }
+.celular.aberta .gaveta { translate: 0 0; }
+.gaveta .alca { width: 44px; height: 5px; margin: 0 auto 4px; background: #d6c2b2; border-radius: 9px; }
+.gaveta h3 { display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
+.gaveta h3 small { font: 800 13px var(--texto); color: var(--chocolate-suave); }
+.opcoes { display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.opcao {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; cursor: pointer; text-align: left;
+  font-family: var(--texto); color: var(--chocolate); background: var(--branco); border: 2px solid var(--linha-clara); border-radius: 14px;
+}
+.opcao .cor { flex: none; width: 30px; height: 30px; border: 2px solid var(--chocolate); border-radius: 50%; }
+.opcao .cor.icone { display: grid; place-items: center; background: var(--baunilha-clara); font-size: 16px; }
+.opcao .nome { flex: 1; font-weight: 800; font-size: 16px; line-height: 1.2; }
+.opcao .nome small { display: block; font-weight: 600; font-size: 13px; color: var(--chocolate-suave); }
+.opcao .preco { font-weight: 800; font-size: 14px; color: var(--verde); white-space: nowrap; }
+.opcao.escolhida { border: 3px solid var(--chocolate); background: var(--baunilha-clara); }
+
+/* ---------- 3. Docinhos ---------- */
+.abas { display: flex; padding: 4px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 16px; }
+.abas span { flex: 1; min-height: 42px; display: grid; place-items: center; font-weight: 800; border-radius: 12px; }
+.abas span.on { background: var(--baunilha); border: 2px solid var(--chocolate); }
+.item { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 16px; }
+.item img, .item .sem-foto { flex: none; width: 58px; height: 58px; object-fit: cover; border-radius: 12px; border: 2px solid var(--chocolate); }
+.item .sem-foto { display: grid; place-items: center; font-size: 26px; background: var(--morango); }
+.item .info { flex: 1; line-height: 1.2; }
+.item .info strong { display: block; font-size: 15.5px; }
+.item .info small { font-size: 12.5px; font-weight: 700; color: var(--chocolate-suave); }
+.contador { display: flex; align-items: center; gap: 2px; }
+.contador b { min-width: 34px; text-align: center; font: 700 17px var(--titulo); }
+.contador button { width: 44px; height: 44px; font-size: 18px; background: var(--branco); border: 2px solid var(--chocolate); border-radius: 12px; cursor: pointer; }
+.contador button.mais { background: var(--baunilha); }
+.item.tem { background: var(--baunilha-clara); }
+.aviso-pacote { margin: 0; padding: 8px 12px; font-size: 13px; font-weight: 700; background: var(--lilas); border-radius: 12px; }
+
+/* ---------- 4. Revisão ---------- */
+.recibo { padding: 12px 14px; }
+.recibo summary { display: flex; align-items: center; gap: 10px; list-style: none; cursor: pointer; }
+.recibo summary::-webkit-details-marker { display: none; }
+.recibo summary .mini-bolo { width: 52px; height: 44px; flex: none; }
+.recibo summary div { flex: 1; line-height: 1.2; }
+.recibo summary strong { font: 700 17px var(--titulo); }
+.recibo summary small { display: block; font-size: 12.5px; font-weight: 700; color: var(--chocolate-suave); }
+.recibo summary .total { font: 700 19px var(--titulo); }
+.recibo .linhas { margin: 10px 0 0; padding: 10px 0 0; border-top: 2px dashed var(--linha-clara); font-size: 14px; }
+.recibo .linhas div { display: flex; justify-content: space-between; padding: 2px 0; }
+.bloco { padding: 12px 14px; }
+.bloco h3 { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 17px; }
+.bloco h3 .num { display: inline-grid; place-items: center; width: 24px; height: 24px; font-size: 13px; background: var(--baunilha); border: 2px solid var(--chocolate); border-radius: 50%; }
+.dias { display: flex; gap: 6px; min-width: 0; margin: 0 -14px; padding: 0 14px 2px; overflow: hidden; }
+.dia { flex: none; width: 52px; padding: 5px 0; text-align: center; background: var(--branco); border: 2px solid var(--linha-clara); border-radius: 12px; line-height: 1.1; }
+.dia small { display: block; font-size: 11px; font-weight: 800; color: var(--chocolate-suave); text-transform: uppercase; }
+.dia b { font: 700 19px var(--titulo); }
+.dia.off { opacity: .4; }
+.dia.on { background: var(--baunilha); border: 2px solid var(--chocolate); }
+.horas { display: flex; gap: 6px; margin-top: 8px; }
+.horas span { flex: 1; min-height: 40px; display: grid; place-items: center; font-weight: 800; font-size: 14px; border: 2px solid var(--linha-clara); border-radius: 12px; }
+.horas span.on { background: var(--baunilha); border-color: var(--chocolate); }
+.segmento { display: flex; gap: 6px; }
+.segmento span { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 14px; border: 2px solid var(--linha-clara); border-radius: 12px; }
+.segmento span.on { background: var(--menta); border-color: var(--chocolate); }
+.campo { display: block; margin-top: 8px; }
+.campo span { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 800; }
+.campo div { min-height: 46px; display: flex; align-items: center; padding: 0 12px; font-size: 15px; border: 2px solid var(--chocolate); border-radius: 12px; background: var(--branco); }
+.campo div.vazio { color: #a8917f; }
+
+/* ---------- 5. Acompanhar ---------- */
+.festa { position: relative; padding: 18px 16px 16px; text-align: center; background: var(--menta); }
+.festa .codigo { display: inline-block; padding: 2px 10px; font: 700 15px var(--titulo); background: var(--baunilha); border: 2px solid var(--chocolate); border-radius: 10px; }
+.festa h2 { margin: 10px 0 4px; font-size: 25px; }
+.festa p { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.festa svg.confete { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.linha-v { margin: 0; padding: 0 0 0 4px; list-style: none; }
+.linha-v li { position: relative; display: flex; gap: 12px; padding-bottom: 14px; }
+.linha-v li::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; border-left: 3px dashed var(--linha-clara); }
+.linha-v li:last-child::before { display: none; }
+.linha-v .bol { flex: none; display: grid; place-items: center; width: 34px; height: 34px; background: var(--branco); border: 2px solid var(--linha-clara); border-radius: 50%; font-size: 16px; color: #b39a88; }
+.linha-v .feito .bol { background: var(--menta); border-color: var(--chocolate); color: var(--verde); }
+.linha-v .agora .bol { background: var(--baunilha); border: 3px solid var(--chocolate); color: var(--chocolate); }
+.linha-v strong { display: block; font-size: 15.5px; }
+.linha-v small { font-size: 13px; font-weight: 600; color: var(--chocolate-suave); }
+.pix { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: var(--baunilha-clara); border: 2px solid var(--chocolate); border-radius: 14px; margin-top: 6px; }
+.pix i { font-size: 30px; }
+.pix div { flex: 1; font-size: 13.5px; line-height: 1.3; }
+
+/* ---------- Revisão no PC ---------- */
+.pc { width: 760px; }
+.monitor { min-height: 470px; padding: 18px; background: var(--creme); border: 10px solid #2a1a12; border-radius: 22px; box-shadow: 0 10px 0 #2a1a12; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; }
+.monitor .col { display: flex; flex-direction: column; gap: 12px; }
+.monitor .recibo-pc { padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.monitor .recibo-pc .linha { display: flex; justify-content: space-between; }
+.monitor .recibo-pc .total-pc { margin-top: auto; padding-top: 8px; border-top: 2px dashed var(--linha-clara); display: flex; justify-content: space-between; font: 700 20px var(--titulo); }
+</style>
+</head>
+<body>
+
+<header class="cabeca">
+  <h1>Protótipo: o cliente no celular</h1>
+  <p>Ideias pra gente olhar antes de mexer no sistema de verdade. Pensado <strong>primeiro pro celular</strong>; o PC só ganha mais espaço.
+     O celular 2 é clicável: toca nas fichinhas e escolhe, que o bolo se desenha sozinho. Embaixo de cada tela tem qual "lei" de UX ela segue.</p>
+  <ul class="leis">
+    <li><b>Fitts</b>: botão grande e perto do dedão é mais fácil de acertar</li>
+    <li><b>Hick</b>: menos opções de uma vez, decisão mais rápida</li>
+    <li><b>Jakob</b>: parecer com apps que a pessoa já usa (iFood, Maps)</li>
+    <li><b>Miller</b>: agrupar em pedacinhos</li>
+    <li><b>Gradiente de meta</b>: ver o progresso anima a terminar</li>
+    <li><b>Doherty</b>: resposta na hora a cada toque</li>
+    <li><b>Von Restorff</b>: o que importa se destaca</li>
+    <li><b>Pico-fim</b>: o final é o que a pessoa lembra</li>
+  </ul>
+</header>
+
+<main class="vitrine">
+
+  <!-- ===================== 1. INÍCIO ===================== -->
+  <section class="tela">
+    <h2><span>1</span>Início</h2>
+    <div class="celular">
+      <div class="status"><span>9:41</span><span><i class="ph-bold ph-wifi-high"></i> <i class="ph-bold ph-battery-full"></i></span></div>
+      <div class="conteudo">
+        <div class="capa">
+          <img class="foto" src="../../frontend/public/fotos/naked-cake-flores.webp" alt="" />
+          <img class="logo" src="../../frontend/public/fotos/logo-luantunes.png" alt="LuAntunes Doceria" />
+          <span class="selo">Feito sob encomenda</span>
+        </div>
+        <div class="chamada">
+          <h1>Monte o bolo<br />da sua festa</h1>
+          <p>Escolha tudo pelo celular e veja o preço na hora.</p>
+        </div>
+        <div class="passos">
+          <div><i class="ph-bold ph-cake"></i>Monte</div>
+          <div><i class="ph-bold ph-check-circle"></i>Ela confirma</div>
+          <div><i class="ph-bold ph-pix-logo"></i>Sinal no Pix</div>
+        </div>
+        <div class="titulo-sec">Cardápio <a>ver tudo</a></div>
+        <div class="carrossel">
+          <div class="mini"><img src="../../frontend/public/fotos/bolo-morango-redondo.webp" alt="" />Bolos<span>a partir de R$ 90</span></div>
+          <div class="mini"><img src="../../frontend/public/fotos/brigadeiros.webp" alt="" />Docinhos<span>R$ 1,80 cada</span></div>
+          <div class="mini"><img src="../../frontend/public/fotos/bolo-morango-retangular.webp" alt="" />Salgados<span>R$ 0,90 cada</span></div>
+        </div>
+      </div>
+      <div class="acoes-inicio">
+        <button class="botao largo"><i class="ph-bold ph-cake"></i> Montar meu bolo</button>
+        <a class="link-sec">Só docinhos e salgados</a>
+      </div>
+    </div>
+    <ul class="notas">
+      <li><b>Fitts</b> O botão principal fica embaixo, onde o dedão alcança, e ocupa a largura toda.</li>
+      <li><b>Von Restorff</b> Um só botão amarelo na tela: não tem dúvida do que fazer.</li>
+      <li><b>Jakob</b> Foto grande + cardápio que desliza pro lado, igual app de delivery.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 2. MONTAR (interativo) ===================== -->
+  <section class="tela">
+    <h2><span>2</span>Montar o bolo <small style="font: 700 13px var(--texto); color: var(--rosa-escuro)">(clicável!)</small></h2>
+    <div class="celular" id="montar">
+      <div class="status"><span>9:41</span><span><i class="ph-bold ph-wifi-high"></i> <i class="ph-bold ph-battery-full"></i></span></div>
+      <div class="conteudo">
+        <div class="topo-tela">
+          <span class="voltar"><i class="ph-bold ph-arrow-left"></i></span>
+          <div style="flex:1">
+            <h2 style="font-size:21px">Monte seu bolo</h2>
+            <div class="progresso"><span class="trilho"><i id="barra" style="width:0%"></i></span><span id="contagem">0 de 6</span></div>
+          </div>
+        </div>
+        <div class="palco">
+          <span class="etiqueta-preco" id="preco-palco">R$ 0,00</span>
+          <svg id="bolo" viewBox="0 0 270 225" aria-label="Desenho do bolo"></svg>
+        </div>
+        <div class="fichas" id="fichas"></div>
+        <p class="dica" id="dica">Toque numa fichinha pra escolher.</p>
+      </div>
+      <div class="barra-baixo">
+        <div class="valor"><small>Subtotal</small><strong id="subtotal">R$ 0,00</strong></div>
+        <button class="botao" id="continuar" style="opacity:.5">Continuar <i class="ph-bold ph-arrow-right"></i></button>
+      </div>
+      <div class="veu" id="veu"></div>
+      <div class="gaveta" id="gaveta">
+        <div class="alca"></div>
+        <h3><span id="gaveta-titulo">Tamanho</span><small id="gaveta-passo">1 de 6</small></h3>
+        <div class="opcoes" id="opcoes"></div>
+      </div>
+    </div>
+    <ul class="notas">
+      <li><b>Hick</b> Uma pergunta por vez, numa gaveta que sobe de baixo; ao escolher, já abre a próxima.</li>
+      <li><b>Doherty</b> O desenho muda na hora: massa, recheio, cobertura e decoração com as cores certas.</li>
+      <li><b>Gradiente de meta</b> Barrinha "3 de 6" em cima. As fichinhas viram verdes quando prontas.</li>
+      <li>Mantém tua ideia do bolo no meio, mas as fichas ficam embaixo dele (no celular, em volta ficava apertado).</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 3. DOCINHOS ===================== -->
+  <section class="tela">
+    <h2><span>3</span>Docinhos e salgados</h2>
+    <div class="celular">
+      <div class="status"><span>9:41</span><span><i class="ph-bold ph-wifi-high"></i> <i class="ph-bold ph-battery-full"></i></span></div>
+      <div class="conteudo">
+        <div class="topo-tela">
+          <span class="voltar"><i class="ph-bold ph-arrow-left"></i></span>
+          <div style="flex:1">
+            <h2 style="font-size:21px">Mais alguma coisa?</h2>
+            <div class="progresso"><span class="trilho"><i style="width:70%"></i></span><span>Opcional</span></div>
+          </div>
+        </div>
+        <div class="abas"><span class="on">Docinhos</span><span>Salgados</span></div>
+        <p class="aviso-pacote"><i class="ph-bold ph-package"></i> Vendidos de 25 em 25. Cada <b>+</b> põe mais 25.</p>
+        <div class="item tem"><img src="../../frontend/public/fotos/brigadeiros.webp" alt="" />
+          <div class="info"><strong>Brigadeiro</strong><small>R$ 1,80 cada · R$ 90 total</small></div>
+          <div class="contador"><button>−</button><b>50</b><button class="mais">+</button></div></div>
+        <div class="item"><span class="sem-foto"><i class="ph-bold ph-cookie"></i></span>
+          <div class="info"><strong>Beijinho</strong><small>R$ 1,80 cada</small></div>
+          <div class="contador"><button>−</button><b>0</b><button class="mais">+</button></div></div>
+        <div class="item"><span class="sem-foto"><i class="ph-bold ph-cookie"></i></span>
+          <div class="info"><strong>Bicho de pé</strong><small>R$ 1,80 cada</small></div>
+          <div class="contador"><button>−</button><b>0</b><button class="mais">+</button></div></div>
+        <div class="item"><span class="sem-foto" style="background:var(--menta)"><i class="ph-bold ph-hamburger"></i></span>
+          <div class="info"><strong>Mini hambúrguer</strong><small>R$ 2,50 cada · aba Salgados</small></div>
+          <div class="contador"><button>−</button><b>0</b><button class="mais">+</button></div></div>
+      </div>
+      <div class="barra-baixo">
+        <div class="valor"><small>Bolo + 50 docinhos</small><strong>R$ 280,00</strong></div>
+        <button class="botao">Revisar <i class="ph-bold ph-arrow-right"></i></button>
+      </div>
+    </div>
+    <ul class="notas">
+      <li><b>Miller</b> Docinhos e salgados em abas: nunca uma lista enorme.</li>
+      <li><b>Fitts</b> Botões − e + com 44 px, do tamanho do dedo.</li>
+      <li>Fotinho em cada item quando tiver (por enquanto, ícone).</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 4. REVISÃO ===================== -->
+  <section class="tela">
+    <h2><span>4</span>Revisão (uma coluna)</h2>
+    <div class="celular">
+      <div class="status"><span>9:41</span><span><i class="ph-bold ph-wifi-high"></i> <i class="ph-bold ph-battery-full"></i></span></div>
+      <div class="conteudo">
+        <div class="topo-tela">
+          <span class="voltar"><i class="ph-bold ph-arrow-left"></i></span>
+          <div style="flex:1">
+            <h2 style="font-size:21px">Quase lá!</h2>
+            <div class="progresso"><span class="trilho"><i style="width:90%"></i></span><span>Último passo</span></div>
+          </div>
+        </div>
+        <details class="caixa recibo">
+          <summary><svg class="mini-bolo" id="bolo-mini" viewBox="0 0 270 225"></svg>
+            <div><strong>Seu pedido</strong><small>Bolo 20 cm + 50 brigadeiros · ver tudo</small></div>
+            <span class="total">R$ 280</span></summary>
+          <div class="linhas">
+            <div><span>Bolo 20 cm, redondo</span><b>R$ 140,00</b></div>
+            <div><span>Ganache</span><b>R$ 20,00</b></div>
+            <div><span>Floral</span><b>R$ 30,00</b></div>
+            <div><span>50 brigadeiros</span><b>R$ 90,00</b></div>
+          </div>
+        </details>
+        <div class="caixa bloco">
+          <h3><span class="num">1</span> Quando?</h3>
+          <div class="dias">
+            <span class="dia off"><small>sex</small><b>18</b></span><span class="dia off"><small>sáb</small><b>19</b></span>
+            <span class="dia"><small>dom</small><b>20</b></span><span class="dia"><small>seg</small><b>21</b></span>
+            <span class="dia on"><small>ter</small><b>22</b></span><span class="dia"><small>qua</small><b>23</b></span>
+            <span class="dia"><small>qui</small><b>24</b></span>
+          </div>
+          <div class="horas"><span>9h</span><span>11h</span><span class="on">15h</span><span>17h</span></div>
+        </div>
+        <div class="caixa bloco">
+          <h3><span class="num">2</span> Como recebe?</h3>
+          <div class="segmento"><span class="on"><i class="ph-bold ph-storefront"></i> Retiro</span><span><i class="ph-bold ph-truck"></i> Entrega</span></div>
+        </div>
+        <div class="caixa bloco">
+          <h3><span class="num">3</span> Seus dados</h3>
+          <label class="campo"><div class="vazio">Seu nome</div></label>
+          <label class="campo"><div class="vazio">(47) 9 0000-0000</div></label>
+        </div>
+      </div>
+      <div class="barra-baixo">
+        <div class="valor"><small>Sem pagar agora</small><strong>R$ 280,00</strong></div>
+        <button class="botao" style="background:var(--morango-forte)">Enviar pedido <i class="ph-bold ph-paper-plane-tilt"></i></button>
+      </div>
+    </div>
+    <ul class="notas">
+      <li><b>Miller</b> Três blocos numerados (quando, como, quem), na ordem que a pessoa pensa.</li>
+      <li>O recibo fica fechadinho em cima (toque pra abrir: tá clicável). Libera espaço sem esconder o total.</li>
+      <li>Dias numa fileira que desliza, em vez do calendário inteiro (o calendário abre se tocar em "mais datas").</li>
+      <li>"Sem pagar agora" do lado do total: tira o medo de enviar.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 5. ACOMPANHAR ===================== -->
+  <section class="tela">
+    <h2><span>5</span>Acompanhar o pedido</h2>
+    <div class="celular">
+      <div class="status"><span>9:41</span><span><i class="ph-bold ph-wifi-high"></i> <i class="ph-bold ph-battery-full"></i></span></div>
+      <div class="conteudo" style="padding-top:8px">
+        <div class="caixa festa">
+          <svg class="confete" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="#3b2418" stroke-width="2">
+              <rect x="22" y="20" width="10" height="16" rx="3" fill="#ff8fb8" transform="rotate(-20 27 28)" />
+              <rect x="280" y="26" width="10" height="16" rx="3" fill="#ffc94d" transform="rotate(25 285 34)" />
+              <rect x="296" y="150" width="8" height="14" rx="3" fill="#ff8fb8" transform="rotate(40 300 157)" />
+              <rect x="12" y="150" width="8" height="14" rx="3" fill="#ffc94d" transform="rotate(-35 16 157)" />
+            </g>
+          </svg>
+          <span class="codigo">CS-21</span>
+          <h2>A confeiteira aceitou!</h2>
+          <p>Seu bolo de <b>terça, 22/12 às 15h</b> está quase garantido.</p>
+        </div>
+        <ol class="linha-v">
+          <li class="feito"><span class="bol"><i class="ph-bold ph-check"></i></span><div><strong>Pedido enviado</strong><small>hoje, 14:02</small></div></li>
+          <li class="feito"><span class="bol"><i class="ph-bold ph-check"></i></span><div><strong>Confeiteira conferiu</strong><small>hoje, 14:30</small></div></li>
+          <li class="agora"><span class="bol"><i class="ph-bold ph-pix-logo"></i></span><div style="flex:1"><strong>Pague o sinal: R$ 140,00</strong><small>50% agora, o resto na retirada</small>
+            <div class="pix"><i class="ph-bold ph-qr-code"></i><div><b>Pix copia e cola</b><br />toque pra copiar</div><i class="ph-bold ph-copy" style="font-size:22px"></i></div></div></li>
+          <li><span class="bol"><i class="ph-bold ph-calendar-check"></i></span><div><strong>Na agenda!</strong><small>aí é só esperar o dia</small></div></li>
+        </ol>
+      </div>
+      <div class="barra-baixo">
+        <button class="botao largo" style="background:#25d366"><i class="ph-bold ph-whatsapp-logo"></i> Falar com a confeiteira</button>
+      </div>
+    </div>
+    <ul class="notas">
+      <li><b>Pico-fim</b> Final com festa (confete, cor menta): é a parte que a pessoa lembra.</li>
+      <li>Linha do tempo em pé: cabe melhor no celular que a trilha deitada de agora.</li>
+      <li>Botão do WhatsApp sempre à mão, pra quem tiver dúvida.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 6. REVISÃO NO PC ===================== -->
+  <section class="tela pc">
+    <h2><span>6</span>E no PC? Revisão em 2 colunas</h2>
+    <div class="monitor">
+      <div class="col">
+        <h2 style="font-size:24px">Quase lá!</h2>
+        <div class="caixa bloco"><h3><span class="num">1</span> Quando?</h3>
+          <div class="dias" style="margin:0;padding:0">
+            <span class="dia"><small>dom</small><b>20</b></span><span class="dia"><small>seg</small><b>21</b></span><span class="dia on"><small>ter</small><b>22</b></span><span class="dia"><small>qua</small><b>23</b></span><span class="dia"><small>qui</small><b>24</b></span><span class="dia"><small>sex</small><b>25</b></span><span class="dia"><small>sáb</small><b>26</b></span>
+          </div>
+          <div class="horas"><span>9h</span><span>11h</span><span class="on">15h</span><span>17h</span></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="caixa bloco"><h3><span class="num">2</span> Como recebe?</h3><div class="segmento"><span class="on">Retiro</span><span>Entrega</span></div></div>
+          <div class="caixa bloco"><h3><span class="num">3</span> Seus dados</h3><label class="campo" style="margin:0"><div class="vazio">Seu nome</div></label></div>
+        </div>
+      </div>
+      <div class="caixa recibo-pc">
+        <svg viewBox="0 0 270 225" id="bolo-pc" style="height:110px"></svg>
+        <strong style="font:700 18px var(--titulo)">Seu pedido</strong>
+        <div class="linha"><span>Bolo 20 cm</span><b>R$ 140,00</b></div>
+        <div class="linha"><span>Ganache</span><b>R$ 20,00</b></div>
+        <div class="linha"><span>Floral</span><b>R$ 30,00</b></div>
+        <div class="linha"><span>50 brigadeiros</span><b>R$ 90,00</b></div>
+        <div class="total-pc"><span>Total</span><span>R$ 280,00</span></div>
+        <button class="botao largo" style="background:var(--morango-forte)">Enviar pedido</button>
+      </div>
+    </div>
+    <ul class="notas">
+      <li>No lugar das 3 colunas que crescem: <b>esquerda</b> o que a pessoa preenche, <b>direita</b> o recibo fixo com o botão. Padrão de "carrinho" de loja online <b>Jakob</b>.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+/* ---------- O cardápio do bolo (mesmo do sistema), com a cor de cada sabor ---------- */
+const GRUPOS = [
+  { id: 'tamanho', titulo: 'Tamanho', icone: 'ph-ruler', opcoes: [
+    { id: 15, nome: '15 cm', det: 'serve 10 pessoas', preco: 90 }, { id: 20, nome: '20 cm', det: 'serve 20 pessoas', preco: 140 },
+    { id: 25, nome: '25 cm', det: 'serve 30 pessoas', preco: 190 }, { id: 30, nome: '30 cm', det: 'serve 45 pessoas', preco: 250 } ] },
+  { id: 'formato', titulo: 'Formato', icone: 'ph-shapes', opcoes: [
+    { id: 'redondo', nome: 'Redondo', preco: 0, ic: 'ph-circle' }, { id: 'quadrado', nome: 'Quadrado', preco: 0, ic: 'ph-square' },
+    { id: 'retangular', nome: 'Retangular', preco: 20, ic: 'ph-rectangle' } ] },
+  { id: 'massa', titulo: 'Massa', icone: 'ph-bowl-food', opcoes: [
+    { id: 'baunilha', nome: 'Baunilha', preco: 0, cor: '#f7dc9a' }, { id: 'chocolate', nome: 'Chocolate', preco: 0, cor: '#7a4a2e' },
+    { id: 'cenoura', nome: 'Cenoura', preco: 0, cor: '#f2a54a' }, { id: 'red', nome: 'Red velvet', preco: 15, cor: '#b8323f' } ] },
+  { id: 'recheio', titulo: 'Recheio', icone: 'ph-drop', opcoes: [
+    { id: 'brigadeiro', nome: 'Brigadeiro', preco: 0, cor: '#4a2a1a' }, { id: 'ddl', nome: 'Doce de leite', preco: 0, cor: '#c98a3c' },
+    { id: 'ninho', nome: 'Ninho com morango', preco: 20, cor: '#ffc2d4' }, { id: 'nutella', nome: 'Nutella', preco: 25, cor: '#5a3320' } ] },
+  { id: 'cobertura', titulo: 'Cobertura', icone: 'ph-ice-cream', opcoes: [
+    { id: 'chantininho', nome: 'Chantininho', preco: 0, cor: '#fffaf2' }, { id: 'ganache', nome: 'Ganache', preco: 20, cor: '#4a2a1a' },
+    { id: 'pasta', nome: 'Pasta americana', preco: 40, cor: '#ffd3e3' }, { id: 'sem', nome: 'Sem cobertura', det: 'camadas à mostra', preco: 0, cor: null } ] },
+  { id: 'decoracao', titulo: 'Decoração', icone: 'ph-flower', opcoes: [
+    { id: 'simples', nome: 'Simples', det: 'confeitos e chantilly', preco: 0, ic: 'ph-sparkle' }, { id: 'floral', nome: 'Floral', det: 'flores de chantilly', preco: 30, ic: 'ph-flower' },
+    { id: 'tema', nome: 'Tema personalizado', det: 'você conta o tema', preco: 50, ic: 'ph-star' } ] },
+];
+const escolhas = {};
+let aberto = null;
+const real = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const $ = (id) => document.getElementById(id);
+
+/* ---------- O desenho do bolo (SVG feito na mão, contorno chocolate do estilo cartoon) ---------- */
+function desenharBolo(e) {
+  const C = '#3b2418', L = 'stroke="#3b2418" stroke-width="3" stroke-linejoin="round"';
+  const largura = { 15: 130, 20: 150, 25: 170, 30: 190 }[e.tamanho?.id] ?? 150;
+  const formato = e.formato?.id ?? 'redondo';
+  const w = formato === 'retangular' ? Math.min(largura * 1.25, 215) : largura;
+  const massa = e.massa?.cor ?? '#f3e4d4';
+  const recheio = e.recheio?.cor ?? '#e7d3c0';
+  const cob = e.cobertura ? e.cobertura.cor : null;     // null = sem cobertura (ou ainda não escolheu)
+  const semNada = !e.tamanho && !e.massa && !e.cobertura;
+  const corpo = cob ?? massa;
+  const x1 = 135 - w / 2, x2 = 135 + w / 2, yt = 92, yb = 178, ry = formato === 'redondo' ? 16 : 0;
+  let s = '';
+  // prato
+  s += `<ellipse cx="135" cy="${yb + 12}" rx="${w / 2 + 28}" ry="14" fill="#fff" ${L}/>`;
+  s += `<ellipse cx="135" cy="${yb + 10}" rx="${w / 2 + 14}" ry="8" fill="#f4ece4"/>`;
+  if (formato === 'redondo') {
+    s += `<path d="M${x1},${yt} L${x1},${yb} A${w / 2},${ry} 0 0 0 ${x2},${yb} L${x2},${yt} Z" fill="${corpo}" ${L}/>`;
+    if (!cob) { // camadas à mostra: massa / recheio / massa / recheio / massa
+      for (const y of [yt + 28, yt + 56]) s += `<path d="M${x1},${y} A${w / 2},${ry} 0 0 0 ${x2},${y} L${x2},${y + 9} A${w / 2},${ry} 0 0 1 ${x1},${y + 9} Z" fill="${recheio}" stroke="${C}" stroke-width="2"/>`;
+    }
+    s += `<ellipse cx="135" cy="${yt}" rx="${w / 2}" ry="${ry}" fill="${cob ? corpo : shade(massa, 12)}" ${L}/>`;
+    if (e.cobertura?.id === 'ganache') s += pingos(x1, x2, yt, ry, corpo);
+  } else {
+    const d = 22;
+    s += `<path d="M${x2},${yt} L${x2 + d},${yt - d * .7} L${x2 + d},${yb - d * .7} L${x2},${yb} Z" fill="${shade(corpo, -14)}" ${L}/>`;
+    s += `<rect x="${x1}" y="${yt}" width="${w}" height="${yb - yt}" fill="${corpo}" ${L}/>`;
+    if (!cob) for (const y of [yt + 28, yt + 56]) s += `<rect x="${x1}" y="${y}" width="${w}" height="9" fill="${recheio}" stroke="${C}" stroke-width="2"/>`;
+    s += `<path d="M${x1},${yt} L${x1 + d},${yt - d * .7} L${x2 + d},${yt - d * .7} L${x2},${yt} Z" fill="${cob ? shade(corpo, 8) : shade(massa, 12)}" ${L}/>`;
+    if (e.cobertura?.id === 'ganache') s += pingos(x1, x2, yt, 0, corpo);
+  }
+  if (e.cobertura?.id === 'chantininho') { // bolinhas de bico de confeitar na borda de baixo
+    for (let x = x1 + 10; x < x2; x += 16) s += `<circle cx="${x}" cy="${yb + (ry ? ry * Math.sqrt(Math.max(0, 1 - ((x - 135) / (w / 2)) ** 2)) : 0) - 2}" r="7" fill="#fff" stroke="${C}" stroke-width="2"/>`;
+  }
+  if (e.cobertura?.id === 'pasta') s += `<path d="M${x1 + 14},${yt + 22} Q${x1 + 18},${yt + 50} ${x1 + 14},${yt + 70}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  // decoração em cima
+  const topo = formato === 'redondo' ? yt : yt - 8, cx = formato === 'redondo' ? 135 : 146;
+  const dec = e.decoracao?.id;
+  if (dec === 'simples') {
+    const cores = ['#ff8fb8', '#ffc94d', '#8fd3b6', '#b9a2ff', '#fff'];
+    for (let i = 0; i < 16; i++) { const a = i * 2.4, r = (i % 4 + 1) / 4.5; const x = cx + Math.cos(a) * (w / 2 - 14) * r, y = topo + Math.sin(a) * 9 * r;
+      s += `<rect x="${x - 4}" y="${y - 1.5}" width="9" height="3.5" rx="2" fill="${cores[i % 5]}" stroke="${C}" stroke-width="1" transform="rotate(${i * 37} ${x} ${y})"/>`; }
+  } else if (dec === 'floral') {
+    const pos = [[-w / 4, 2, '#ff8fb8'], [0, -4, '#fff'], [w / 4, 2, '#b9a2ff'], [-w / 9, 8, '#ffc94d'], [w / 8, 8, '#ff8fb8']];
+    for (const [dx, dy, cor] of pos) { const x = cx + dx, y = topo + dy - 6; for (let k = 0; k < 5; k++) { const a = k * 1.2566;
+        s += `<circle cx="${x + Math.cos(a) * 7}" cy="${y + Math.sin(a) * 7}" r="6" fill="${cor}" stroke="${C}" stroke-width="2"/>`; }
+      s += `<circle cx="${x}" cy="${y}" r="4" fill="#ffc94d" stroke="${C}" stroke-width="2"/>`; }
+    s += `<path d="M${cx - w / 2.6},${topo + 4} q8,-10 16,0 M${cx + w / 3.2},${topo + 3} q8,-10 16,0" stroke="#2e7d55" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else if (dec === 'tema') {
+    s += `<line x1="${cx}" y1="${topo}" x2="${cx}" y2="${topo - 62}" stroke="${C}" stroke-width="4"/>`;
+    s += `<path d="M${cx},${topo - 92} l9,18 20,3 -14,14 3,20 -18,-9 -18,9 3,-20 -14,-14 20,-3 Z" fill="#ffc94d" ${L}/>`;
+    s += `<text x="${cx}" y="${topo - 62}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="${C}">?</text>`;
+  }
+  if (semNada) s += `<text x="135" y="222" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#8a6f5e">seu bolo aparece aqui</text>`;
+  return s;
+}
+function pingos(x1, x2, yt, ry, cor) {
+  let d = `M${x1},${yt}`; const passos = 9, w = x2 - x1;
+  for (let i = 0; i <= passos; i++) { const x = x1 + (w * i) / passos; const base = yt + (ry ? ry * Math.sqrt(Math.max(0, 1 - ((x - (x1 + w / 2)) / (w / 2)) ** 2)) : 0);
+    const fundo = base + (i % 2 ? 22 : 10); d += ` L${x - 4},${base} Q${x - 4},${fundo} ${x},${fundo} Q${x + 4},${fundo} ${x + 4},${base}`; }
+  d += ` L${x2},${yt} Z`;
+  return `<path d="${d}" fill="${cor}" stroke="#3b2418" stroke-width="3" stroke-linejoin="round"/>`;
+}
+function shade(hex, p) { // clareia (p>0) ou escurece (p<0) uma cor
+  const n = parseInt(hex.slice(1), 16), f = (c) => Math.max(0, Math.min(255, Math.round(c + (p > 0 ? (255 - c) : c) * p / 100)));
+  return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(f).map((c) => c.toString(16).padStart(2, '0')).join('');
+}
+
+/* ---------- Telinha interativa ---------- */
+function total() { return Object.values(escolhas).reduce((t, o) => t + o.preco, 0); }
+function render() {
+  const feitos = Object.keys(escolhas).length;
+  $('barra').style.width = (feitos / 6) * 100 + '%';
+  $('contagem').textContent = `${feitos} de 6`;
+  $('bolo').innerHTML = desenharBolo(escolhas);
+  $('preco-palco').textContent = $('subtotal').textContent = real(total());
+  $('continuar').style.opacity = feitos === 6 ? 1 : .5;
+  $('dica').textContent = feitos === 6 ? 'Pronto! Toque numa fichinha se quiser trocar.' : 'Toque numa fichinha pra escolher.';
+  $('fichas').innerHTML = GRUPOS.map((g) => {
+    const o = escolhas[g.id];
+    const cls = aberto === g.id ? 'atual' : o ? 'feita' : 'vazia';
+    return `<button class="ficha ${cls}" data-g="${g.id}"><small><i class="ph-bold ${g.icone}"></i>${g.titulo}${o ? '<i class="ph-bold ph-check ok"></i>' : ''}</small><strong>${o ? o.nome : 'escolher'}</strong></button>`;
+  }).join('');
+}
+function abrir(id) {
+  aberto = id;
+  const g = GRUPOS.find((x) => x.id === id), i = GRUPOS.indexOf(g);
+  $('gaveta-titulo').textContent = g.titulo;
+  $('gaveta-passo').textContent = `${i + 1} de 6`;
+  $('opcoes').innerHTML = g.opcoes.map((o) => {
+    const bolinha = o.cor !== undefined ? `<span class="cor" style="background:${o.cor ?? 'repeating-linear-gradient(0deg,#f7dc9a 0 6px,#c98a3c 6px 9px)'}"></span>`
+      : `<span class="cor icone"><i class="ph-bold ${o.ic ?? g.icone}"></i></span>`;
+    const preco = g.id === 'tamanho' ? real(o.preco) : o.preco ? '+ ' + real(o.preco) : 'incluso';
+    return `<button class="opcao ${escolhas[id]?.id === o.id ? 'escolhida' : ''}" data-o="${o.id}">${bolinha}<span class="nome">${o.nome}${o.det ? `<small>${o.det}</small>` : ''}</span><span class="preco">${preco}</span></button>`;
+  }).join('');
+  $('montar').classList.add('aberta');
+  render();
+}
+function fechar() { aberto = null; $('montar').classList.remove('aberta'); render(); }
+$('fichas').addEventListener('click', (ev) => { const b = ev.target.closest('.ficha'); if (b) abrir(b.dataset.g); });
+$('veu').addEventListener('click', fechar);
+$('opcoes').addEventListener('click', (ev) => {
+  const b = ev.target.closest('.opcao'); if (!b) return;
+  const g = GRUPOS.find((x) => x.id === aberto);
+  escolhas[g.id] = g.opcoes.find((o) => String(o.id) === b.dataset.o);
+  const proximo = GRUPOS.find((x) => !escolhas[x.id]);  // já abre o próximo que falta
+  if (proximo) setTimeout(() => abrir(proximo.id), 180); else fechar();
+  render();
+});
+render();
+
+/* Bolinho pronto (usado no recibo da revisão e no PC) */
+const exemplo = { tamanho: GRUPOS[0].opcoes[1], formato: GRUPOS[1].opcoes[0], massa: GRUPOS[2].opcoes[1], recheio: GRUPOS[3].opcoes[0], cobertura: GRUPOS[4].opcoes[1], decoracao: GRUPOS[5].opcoes[1] };
+$('bolo-mini').innerHTML = desenharBolo(exemplo);
+$('bolo-pc').innerHTML = desenharBolo(exemplo);
+</script>
+</body>
+</html>
