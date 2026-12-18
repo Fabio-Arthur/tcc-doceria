@@ -120,23 +120,23 @@ de fora ser só acabamento.
       → preparado em `.github/workflows/publicar-site.yml` (ainda fora do GitHub: o login do `gh`
       precisa da permissão `workflow`). Só publicar depois de separar o painel do site do cliente.
 
-## 18/12 · O que aconteceu de verdade (encontro 5 do TCC 1 no sistema do professor)
-O plano era começar o banco e a API, mas o professor e a mãe pediram uma mudança importante no
-fluxo do pedido, e a semana foi pra ela e pro site no celular.
+## 5 · 18/12 · Mudanças do professor e da mãe + site no celular ✅ (último encontro do TCC 1)
+**Pro sistema:** A confeiteira confirma o pedido antes do pagamento e o site do cliente foi refeito pro celular.
 - [x] A confeiteira confirma ANTES do cliente pagar: cartão "Pra conferir", Aceitar/Recusar no painel
 - [x] Protótipo do cliente no celular (docs/prototipos/cliente-celular.html) com as leis de UX
 - [x] Monte seu bolo com gaveta, desenho novo, docinhos em abas, revisão em blocos, início com foto
 - [x] Acompanhar o pedido: linha do tempo, link pro WhatsApp e botão no painel pra avisar o cliente
 - [x] Logo da LuAntunes no painel (sai o nome Confeite-se)
 - [x] Slides atualizados e diário do sistema do professor preenchido
-- [ ] **Atrasado:** desenho do banco, projeto FastAPI e conexão com o PostgreSQL (abaixo) →
-      adiantar nas férias, junto com a API do cardápio, antes de 20/01
+
+O TCC 1 era só o front-end. O banco e a API começam nas férias (gravando na câmera) e são o que
+mostro no primeiro encontro do TCC 2 (20/01).
 
 ---
 
 # TCC 2 · Back-end (Python) · prof. Francisco
 
-## 1 · 18/12 · Banco de dados e API rodando
+## Férias · Banco de dados e API rodando (mostro em 20/01)
 **Meta:** o desenho do banco pronto e a API Python conversando com ele.
 
 **Pro sistema:** Desenho do banco de dados (tabelas e relacionamentos). Projeto FastAPI criado e
