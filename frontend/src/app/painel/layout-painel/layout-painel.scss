@@ -24,10 +24,8 @@
   box-shadow: var(--sombra);
 }
 
-.marca { display: flex; align-items: center; gap: 10px; }
-.marca__logo { width: 48px; height: 48px; flex: none; }
-.marca__textos { display: flex; flex-direction: column; }
-.marca__nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 22px; color: var(--rosa-escuro); line-height: 1.1; }
+.marca { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.marca__logo { width: 150px; height: auto; flex: none; }
 .marca__sub { font-size: 12px; font-weight: 700; color: var(--chocolate-suave); }
 
 .novo { width: 100%; background: var(--morango-forte); }
@@ -72,8 +70,7 @@ nav a.sair { margin-top: 8px; color: var(--chocolate-suave); }
     border-radius: 20px;
   }
   .marca__sub { display: none; }
-  .marca__logo { width: 40px; height: 40px; }
-  .marca__nome { font-size: 20px; white-space: nowrap; }
+  .marca__logo { width: 110px; }
   .novo { justify-self: end; width: auto; min-height: 44px; padding: 0 14px; font-size: 15px; }
   /* Os 5 botões lado a lado, ícone em cima e nome embaixo (igual barra de app) */
   nav { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
